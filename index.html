@@ -4464,6 +4464,7 @@ let rainGain=null;
 let pagesGain=null;
 let pageTimer=null;
 let suspendTimer=null;
+let pendingSuspension=null;
 let audioMessage="";
 let lastLightingMinute=null;
 let lastButtonState="";
@@ -4725,7 +4726,7 @@ function syncAudio(allowStart=false){
  if(audible&&!audioContext&&allowStart)initializeAudio();
  if(!audioContext){renderStatus();return;}
  if(audible){
-  if(audioContext.state!=="running"&&allowStart){
+  if((audioContext.state!=="running"||pendingSuspension)&&allowStart){
    try{
     Promise.resolve(audioContext.resume()).then(()=>{
      audioMessage="";
@@ -4749,7 +4750,17 @@ function syncAudio(allowStart=false){
  }else stopPages();
  if(!audible){
   suspendTimer=setTimeout(()=>{
-   if(!hasAudibleSound()&&audioContext&&audioContext.state==="running")audioContext.suspend().catch(()=>{});
+   if(!hasAudibleSound()&&audioContext&&audioContext.state==="running"&&!pendingSuspension){
+    let suspension;
+    try{suspension=Promise.resolve(audioContext.suspend());}
+    catch{suspension=Promise.resolve();}
+    pendingSuspension=suspension;
+    suspension.catch(()=>{}).then(()=>{
+     pendingSuspension=null;
+     if(hasAudibleSound())syncAudio(true);
+     else renderStatus();
+    });
+   }
   },250);
  }
  renderStatus();
@@ -4813,7 +4824,11 @@ function resumeSavedAudio(){
 }
 for(const eventName of ["click","touchend","keydown"]){
  document.addEventListener(eventName,event=>{
-  if(event.target instanceof Element&&event.target.closest("#ambience input"))return;
+  if(event.target instanceof Element&&event.target.closest("#ambience input, #ambience label")){
+   // Let the control apply its new setting before resuming any remaining sound.
+   if(event.type==="click")setTimeout(resumeSavedAudio,0);
+   return;
+  }
   resumeSavedAudio();
  },true);
 }
