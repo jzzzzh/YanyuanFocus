@@ -349,8 +349,8 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 #mail #mailFutureLetters{width:100%;margin-top:12px;background:#f1e4c4;color:#274c3d;font-size:13px}
 @media(max-width:790px){#futureLetterButton{top:calc(var(--pad) + 137px)}#futureLetterNotice{top:calc(var(--pad) + 184px)}}
 @media(max-width:590px){
- #futureLetterButton{top:calc(var(--pad) + 95px);min-height:34px;padding:0 11px;font-size:12px}
- #futureLetterNotice{top:calc(var(--pad) + 143px);left:var(--pad);right:var(--pad);width:auto}
+ #futureLetterButton{top:calc(var(--pad) + 143px);min-height:34px;padding:0 11px;font-size:12px}
+ #futureLetterNotice{top:calc(var(--pad) + 185px);left:var(--pad);right:var(--pad);width:auto}
 }
 @media(max-height:620px) and (orientation:landscape){
  #futureLetterNotice{top:auto;bottom:72px;padding-top:9px;padding-bottom:9px}
@@ -4490,6 +4490,7 @@ let pendingDeleteId=null;
 let lastRenderSignature="";
 let dismissedLetters=new Set();
 let storageWarning="";
+let pendingInitialSeating=false;
 
 /** Return the storage key belonging to the active guest or signed-in account. */
 function getOwnerKey(){
@@ -4748,6 +4749,10 @@ function openCollection(){
 
 /** Unlock letters waiting for the next successful transition into a seat. */
 function handleSeating(){
+ if(futureLetterRestoring){
+  pendingInitialSeating=true;
+  return;
+ }
  synchronizeOwner();
  try{
   const letters=loadLetters();
@@ -4869,10 +4874,16 @@ setInterval(()=>render(),1000);
 synchronizeOwner();
 return {
  handleSeating,
+ /** Process restored seating after the active identity is known. */
+ finishRestoration(){
+  if(pendingInitialSeating&&Ue)handleSeating();
+  pendingInitialSeating=false;
+  render(true);
+ },
  /** Refresh the interface after an account or restoration change. */
  refresh(){render(true)}
 };
 })();
 
-id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>{futureLetterRestoring=false;ir(!1);futureLetterController.refresh()}));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh)}requestAnimationFrame(Kh);})();
+id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>{futureLetterRestoring=false;ir(!1);futureLetterController.finishRestoration()}));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh)}requestAnimationFrame(Kh);})();
 </script></body></html>
