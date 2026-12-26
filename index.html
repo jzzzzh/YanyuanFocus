@@ -479,6 +479,53 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 .sharedTableGesture{position:absolute;left:0;top:0;max-width:min(260px,80vw);padding:7px 11px;border-radius:14px;background:#fff9e9;color:#193e36;border:1px solid #d8bd83;box-shadow:0 3px 18px #2617084d;font-size:13px;text-align:center}
 @media(max-width:790px){#sharedTableBtn{top:calc(var(--pad) + 140px)}}
 @media(max-width:590px){#sharedTableBtn{top:calc(var(--pad) + 95px);left:var(--pad);min-height:34px;padding:0 11px;font-size:12px}}
+#recallBtn{position:absolute;left:var(--pad);top:calc(var(--pad) + 164px);z-index:5;font-size:13px;min-height:38px;padding:0 13px;gap:6px}
+#recallBtn svg{width:17px;height:17px}
+#recallPrompt{position:absolute;left:var(--pad);bottom:142px;z-index:6;width:min(310px,calc(100vw - 36px));padding:15px 16px 13px;background:#fff0b9;color:#3d3522;border-radius:5px 18px 5px 5px;box-shadow:0 10px 28px #211a123d;transform:rotate(-1deg)}
+#recallPrompt h2{font-size:18px;margin-bottom:5px}
+#recallPrompt p{font-size:13px;line-height:1.5;color:#5e5136;overflow-wrap:anywhere}
+#recallPrompt .recallActions{margin-top:11px}
+#recallPrompt button{font-size:13px;min-height:34px;padding:0 12px}
+#recallWrite{background:var(--dark);color:var(--milk)}
+#recallWrite:hover{background:#2f5d4e}
+#recallDialog{width:min(450px,94vw)}
+#recallDialog textarea{display:block;width:100%;min-height:130px;resize:vertical;user-select:text;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);padding:12px;background:#fff9df;border:1px solid #dfd3ad;border-radius:12px;outline-color:#518472}
+#recallDialog .recallMeta,#recallDialog .recallStorage{font-size:12px;color:#607066;line-height:1.6;overflow-wrap:anywhere}
+#recallDialog .recallActions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recallActions{display:flex;align-items:center;gap:8px}
+#recallDialog .recallSecondary{background:#eee9da;color:#294b3d;font-size:13px;padding:0 13px}
+#recallDialog button:disabled{opacity:.4;cursor:default}
+#recallDialog .primary{width:auto;padding:0 20px}
+#recallSave{flex:1}
+#recallCard{background:#fff5d5;border:1px solid #eadcb5;border-radius:6px 18px 18px 18px;padding:18px;margin:14px 0;min-height:190px;position:relative}
+#recallDialog #recallCardContent{font:18px/1.7 "Songti SC",STSong,"Noto Serif SC",serif;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;margin:14px 0}
+#recallDialog #recallEmpty{padding:28px 8px;text-align:center}
+#recallFilter{background:#ebe8dc;color:var(--ink);padding:7px 10px;border-radius:10px;font-size:13px;max-width:100%}
+#recallPendingBar{background:#e8efe3;border-radius:12px;padding:8px 10px;margin:10px 0;font-size:13px}
+#recallPendingBar p{margin:0!important}
+#recallPendingBar button{font-size:13px;color:#205646;padding:0 8px}
+#recallError{color:#9b412c!important;font-size:13px!important;margin-top:8px!important}
+#recallError:empty{display:none}
+#recallCount{font-size:12px;color:#607066;text-align:right;margin-top:4px}
+#recallDeleteConfirm{background:#f8e9df;padding:8px 10px;border-radius:12px;margin-top:8px}
+#recallDeleteConfirm p{margin-bottom:4px!important}
+#recallDelete{color:#a54426!important}
+#recallBookmark,#recallCardBookmark{margin:12px 0;padding:12px 14px;background:#fff3c9;border-left:4px solid #d8ad50;border-radius:5px 12px 12px 5px}
+#recallBookmark strong,#recallCardBookmark strong{display:block;font-size:13px;color:#6c5226;margin-bottom:5px;overflow-wrap:anywhere}
+#recallDialog p,#focus #recallBookmark p,#card #recallCardBookmark p{overflow-wrap:anywhere}
+#focus #recallBookmark p,#card #recallCardBookmark p{color:var(--ink);white-space:pre-wrap;margin:0;font-size:14px}
+#focus #recallReuse{font-size:12px;color:#205646;padding:0;min-height:28px;margin-top:3px;text-decoration:underline}
+#cardRecallBtn{margin-top:8px;width:100%;background:#e2ecde;color:#1b5446}
+@media(max-width:790px){#recallBtn{top:calc(var(--pad) + 143px)}}
+@media(max-width:590px){
+ #recallBtn{top:calc(var(--pad) + 95px);min-height:36px;padding:0 11px;font-size:12px}
+ #recallPrompt{left:12px;right:12px;width:auto;bottom:calc(132px + env(safe-area-inset-bottom));transform:none;padding:12px 14px}
+ #recallPrompt h2{font-size:17px}
+ #recallCard{min-height:150px;padding:14px}
+}
+@media(max-width:380px){#recallBtn{top:calc(var(--pad) + 141px)}}
+@media(max-height:620px){#recallPrompt{bottom:78px;padding:9px 12px}#recallPrompt p{display:none}#recallPrompt .recallActions{margin-top:5px}}
+#recallBadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#f8e8c7;color:#173e36;font-size:11px}
 </style></head><body>
 <svg viewBox="0 0 0 0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="tower" viewBox="0 0 48 48"><path d="M24 3l2 5Q33 14 42 14l-7 4H13l-7-4Q16 14 22 8ZM16 20h16l6 4H10ZM15 26h18l5 4H10ZM14 32h20l5 4H9ZM15 38h18v5H15Z" fill="currentColor"/></symbol>
@@ -530,6 +577,12 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <nav id="dock" class="glass">
 <button id="overview" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#all"/></svg>全景</button><button id="top"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#high"/></svg>俯瞰</button><button id="roof"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#sun"/></svg>穹顶</button><button id="desk"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>桌边</button><button id="eyes" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#eye"/></svg>坐姿</button>
 <i class="split"></i><button id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#chair"/></svg><span>选座入座</span></button></nav>
+<button id="recallBtn" class="glass" title="翻阅复习卡片" aria-label="复习卡片"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg><span>复习卡片</span><b id="recallBadge" hidden></b></button>
+<section id="recallPrompt" hidden aria-label="本轮回忆便签">
+<h2 id="recallPromptTitle">这一轮结束了</h2>
+<p id="recallPromptText">想记下这一轮记住了什么，或下次从哪里继续吗？</p>
+<div class="recallActions"><button id="recallWrite">写张便签</button><button id="recallSkip">跳过</button><button id="recallPromptBrowse">翻阅卡片</button></div>
+</section>
 <div id="follow" hidden></div><button type="button" id="studyDiaryButton" class="glass" aria-label="自习日记"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>自习日记</button></div>
 <button id="showui" class="glass round" hidden title="显示界面" aria-label="显示界面"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#eye"/></svg></button>
 <dialog id="chart"><header><h2>选一个座位</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><p id="seatsLeft"></p><section id="themeChoices" aria-label="主题长桌">
@@ -605,7 +658,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <button class="light" style="width:100%;margin-top:10px" id="myCard"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#personIcon"/></svg>查看我的资料</button></dialog>
 <dialog id="card"><header><h2>个人资料</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
 <div id="cardBody"><img id="cardPortrait" alt=""><div><b id="cardName"></b><p id="cardSeat"></p><p id="cardTime"></p></div></div>
-<div id="cardPet" hidden><img alt=""><span></span></div><h3>目标</h3><p id="goalValue"></p><p id="cardTask"></p><button class="primary" hidden id="directBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#envelope"/></svg>单独留言</button><p id="directHint"></p><button id="editCard" class="primary">编辑自习设置</button></dialog>
+<div id="cardPet" hidden><img alt=""><span></span></div><h3>目标</h3><p id="goalValue"></p><p id="cardTask"></p><div id="recallCardBookmark" hidden><strong id="recallCardBookmarkTitle"></strong><p id="recallCardBookmarkText"></p></div><button type="button" id="cardRecallBtn" hidden>翻阅我的复习卡片</button><button class="primary" hidden id="directBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#envelope"/></svg>单独留言</button><p id="directHint"></p><button id="editCard" class="primary">编辑自习设置</button></dialog>
 <dialog id="prefs"><form id="editProfile"><header><h2>自习设置</h2><button type="button" aria-label="关闭" class="close"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
 <div class="summary"><span>本轮 <b id="roundTime"></b></span><span id="myLevel"></span></div>
 <label class="field" for="nickname">昵称</label><input type="text" id="nickname" placeholder="燕园同学" maxlength="12" autocomplete="off">
@@ -622,7 +675,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <div id="checks"><label><input type="checkbox" id="nickFlag">昵称</label><label><input type="checkbox" id="timeFlag">本轮已专注</label><label><input type="checkbox" id="taskFlag">正在做的事</label></div>
 <p id="prefNote">访客记录保存在本机，登录后账号数据跨设备同步。点击人物查看资料卡。</p>
 <p id="prefError" role="status"></p><button class="primary" type="submit" id="savePrefs">保存设置</button></form></dialog>
-<dialog id="focus"><form id="focusForm"><header><h2>开始专注</h2><button type="button" class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><label class="fieldLabel" for="activity">正在做什么</label><input id="activity" type="text" maxlength="24" placeholder="例如，精读一篇论文" autocomplete="off">
+<dialog id="focus"><form id="focusForm"><header><h2>开始专注</h2><button type="button" class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><div id="recallBookmark" hidden><strong id="recallBookmarkTitle"></strong><p id="recallBookmarkText"></p><button type="button" id="recallReuse">沿用上次任务</button></div><label class="fieldLabel" for="activity">正在做什么</label><input id="activity" type="text" maxlength="24" placeholder="例如，精读一篇论文" autocomplete="off">
 <p id="sessionSummary"></p><div class="fieldLabel">学习方式</div><div class="choices" role="group" aria-label="学习方式"><button type="button" data-tool="1"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>看书</button><button type="button" data-tool="2"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pad"/></svg>平板</button><button type="button" data-tool="0"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pc"/></svg>电脑</button></div><div class="line"><label for="duration">本轮时长</label><select id="duration"><option value="25">25 分钟</option><option value="50">50 分钟</option><option value="90">90 分钟</option></select></div><p id="pauseHint" class="explain"></p><p id="focusError" role="status"></p><button type="submit" class="primary" id="begin">开始专注</button></form></dialog>
 <dialog id="confirm"><header><h2>本轮自习尚未结束</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><p>离座会结束本轮，已专注的时间会保留并计入宠物成长。</p><div class="line"><button id="exitSeat">结束并离座</button><button class="primary close2">继续自习</button></div></dialog>
 <dialog id="futureLetterDialog" aria-labelledby="futureLetterTitle">
@@ -698,6 +751,30 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <div class="soundRow"><label class="soundToggle"><input type="checkbox" id="ambience-rain">雨声</label><label class="soundVolume"><span>音量</span><input type="range" id="ambience-rain-volume" min="0" max="100" step="1" value="45" aria-label="雨声音量"><output id="ambience-rain-output" for="ambience-rain-volume">45%</output></label></div>
 <div class="soundRow"><label class="soundToggle"><input type="checkbox" id="ambience-pages">翻书声</label><label class="soundVolume"><span>音量</span><input type="range" id="ambience-pages-volume" min="0" max="100" step="1" value="40" aria-label="翻书声音量"><output id="ambience-pages-output" for="ambience-pages-volume">40%</output></label></div>
 <p id="ambienceStatus" role="status"></p><button type="button" class="primary close">完成</button></dialog>
+<dialog id="recallDialog" aria-labelledby="recallTitle">
+<header><h2 id="recallTitle">复习卡片</h2><button type="button" class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
+<section id="recallBrowse">
+<div id="recallPendingBar" class="line" hidden><p id="recallPendingText"></p><button type="button" id="recallResume">继续记录</button></div>
+<div class="line"><label for="recallFilter">显示</label><select id="recallFilter"><option value="all">全部卡片</option><option value="current">当前目标</option></select><span id="recallPosition" class="recallMeta" aria-live="polite"></span></div>
+<p id="recallEmpty" hidden>还没有复习卡片。完成一轮专注后，可以记下自己的回忆。</p>
+<article id="recallCard" hidden aria-live="polite">
+<p id="recallCardGoal" class="recallMeta"></p>
+<p id="recallCardContent"></p>
+<p id="recallCardMeta" class="recallMeta"></p>
+</article>
+<div id="recallNavigation" class="line" hidden><button type="button" class="recallSecondary" id="recallPrevious">上一张</button><div class="recallActions" style="margin:0"><button type="button" id="recallEdit" class="recallSecondary">编辑</button><button type="button" id="recallDelete" class="recallSecondary">删除</button></div><button type="button" class="recallSecondary" id="recallNext">下一张</button></div>
+<div id="recallDeleteConfirm" hidden><p>删除这张复习卡片？删除后无法恢复。</p><div class="recallActions"><button type="button" class="recallSecondary" id="recallDeleteCancel">取消</button><button type="button" class="recallSecondary" id="recallDeleteYes">确认删除</button></div></div>
+</section>
+<form id="recallForm" hidden>
+<p id="recallFormContext" class="recallMeta"></p>
+<label class="fieldLabel" for="recallInput">这一轮记住了什么，或下次从哪里继续？</label>
+<textarea id="recallInput" maxlength="200" rows="4" placeholder="例如：记住了差序格局的含义。下次从第三章继续。"></textarea>
+<div id="recallCount">0 / 200</div>
+<div class="recallActions"><button type="button" id="recallFormSkip" class="recallSecondary">跳过</button><button type="submit" id="recallSave" class="primary">保存为复习卡片</button></div>
+</form>
+<p id="recallError" role="alert"></p>
+<p id="recallStorage" class="recallStorage" style="margin-top:12px">仅自己可见，保存在当前浏览器中。</p>
+</dialog>
 <div id="boot"><em>燕园同桌</em><p id="status">正在布置阳光大厅…</p></div>
 <script>window.addEventListener('error',e=>{const msg=document.getElementById('status');if(msg){document.getElementById('boot').hidden=false;msg.textContent='场景无法显示。'+e.message}})</script>
 <script>
@@ -5619,7 +5696,7 @@ function zw(i,e){for(let t of Po){let n=We(i,t.x,0,t.z),r=4.16;ai(n,0,.005,0,6.4
     float light=1.-.21*(rim+lattice*smoothstep(1.0,3.,r));
     outgoingLight*=mix(vec3(.78,.81,.87),vec3(1.0,.989,.96),skylit)*bounce*(1.-.4*band*gallery);
     outgoingLight+=outgoingLight*vec3(.35,.27,.15)*sunDisk*light*(1.-smoothstep(3.,9.,atriumP.y));
-    #include <opaque_fragment>`)})}),{sky:c,player:l,tools:v,switchTool:P,showPeers:p,anim:E=>{a.visible?g(E):y(E),l.visible&&x(E)}}}function _m(i,e=0){let n=new Xn(192,192);n.texture.colorSpace=bn;let r=new xs(-.43,.43,.43,-.43,.02,8);r.position.set(.66,1.54,-2.85),r.lookAt(0,1.172,-.06),e&&(r.zoom=2.23,r.updateProjectionMatrix(),r.position.set(.46,.53,-2),r.lookAt(0,.118,0));let s=new bs,o=new Dr(16774106,2.08);o.position.set(-1,3,-3),s.add(new Ts(16775924,16766157,2.18),o);let a=We(s),l=i.getRenderTarget(),c=[];try{i.setRenderTarget(n);for(let u=0;u<(e?di.length:Ul.length);u++){let h=new kt,d=e?pm(h,u,e):Fh(h,u,0);d.head.rotation.x=.01,d.head.rotation.y=-.04,Ps(h,a,!1),s.background=new Ye([16771275,14807513,14478325,16113628,14872029,16244690,14872569,16375784,16771268,14934775,15462101,16638657,15392760,15266518,16769996][u]),i.render(s,r);let f=new Uint8Array(192*192*4);i.readRenderTargetPixels(n,0,0,192,192,f);let g=document.createElement("canvas");g.width=g.height=192;let y=g.getContext("2d"),m=y.createImageData(192,192);for(let p=0;p<192;p++)m.data.set(f.subarray(p*192*4,(p+1)*192*4),(191-p)*192*4);y.putImageData(m,0,0),c.push(g.toDataURL()),a.children.forEach(p=>p.dispose()),a.clear()}}finally{i.setRenderTarget(l),n.dispose(),i.shadowMap.needsUpdate=!0}return c}var A=i=>document.getElementById(i),Us=Math.PI,D1=2*Us,{sin:Uo,cos:Ds}=Math,kn=(i,e,t)=>Math.max(e,Math.min(t,i));var Mm=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#'+i+'"/></svg>',an=A("gl"),Em=an.getContext("webgl2",{alpha:!1,antialias:!0,powerPreference:"high-performance"});if(!Em)throw Error("\u8BF7\u5728\u542F\u7528\u4E86 WebGL 2 \u7684 Safari \u6216 Chrome \u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u3002");var qt=new ul({canvas:an,context:Em,antialias:!0});qt.shadowMap.enabled=!0;qt.shadowMap.type=ph;qt.shadowMap.autoUpdate=!1;qt.shadowMap.needsUpdate=!0;var Di=new bs,pn=new jt(57,1,.035,74);Di.background=new Ye(15916740);Di.fog=new hl(16113350,.014);var Xh=new Ts(15332095,16767941,1.64),Jn=new Dr(16769980,2.12),Nl=new Dr(13624575,.68);Nl.position.set(-6,9,-5);Jn.position.set(6,14,5);Jn.castShadow=!0;Jn.shadow.mapSize.set(2048,2048);Object.assign(Jn.shadow.camera,{top:11,bottom:-11,left:-11,right:11,near:1,far:35});Jn.shadow.camera.updateProjectionMatrix();Jn.shadow.bias=-21e-5;Jn.shadow.normalBias=.015;Di.add(Xh,Jn,Nl);var on=gm(Di),Jh=new wl(16762251,0,8);Jh.position.set(0,4,0);Di.add(Jh);var fn=!1;function Ww(){fn=!fn,Xh.color.set(fn?11912687:15332095),Xh.intensity=fn?1.13:1.64,Jn.position.set(...fn?[-11,9,6]:[6,14,5]),Jn.color.set(fn?16759422:16769980),Jn.intensity=fn?1.99:2.12,Nl.color.set(fn?16764592:13624575),Nl.intensity=fn?.44:.68,Jh.intensity=fn?13:0,on.sky.color.set(fn?14985947:16777215),Di.fog.color.set(fn?15246963:16113350),qt.shadowMap.needsUpdate=!0,A("light").innerHTML=Mm(fn?"moon":"sun")+"<span>"+(fn?"\u508D\u665A":"\u5348\u540E")+"</span>"}var Ns=new Ot(new Ir(.314,.019,8,40),new Ri({color:16766326,depthWrite:!1}));Ns.rotation.x=-Us/2;Ns.visible=!1;Di.add(Ns);var Ue=null,Ii="overview",Tn=!1,mn=null,Zh=null,ut={x:0,y:1.05,z:0,yaw:.75,pitch:.57,dist:14.68,fov:58},Qh=["overview","top","roof","desk","eyes"];function qw(i){let e=innerWidth/innerHeight<1.08;if(i==="overview")return{x:0,y:1.54,z:0,yaw:.782,pitch:e?.638:.508,dist:e?15.36:14.39,fov:e?75:59};if(i==="top")return{x:0,y:.35,z:0,yaw:0,pitch:1.569,dist:12.85,fov:kn(2*Math.atan(9.92/10.7/Math.min(1,pn.aspect))*180/Us,73,121)};if(i==="roof")return{x:0,y:5.12,z:0,yaw:.684,pitch:-.18,dist:10.7,fov:e?78:82};if(i==="eyes")return{x:Ue.x,y:1.348,z:Ue.z-Ue.side*.052,yaw:(Ue.side===1?0:Us)+Math.sign(Ue.x)*Ue.side*.268,pitch:.185,dist:0,fov:e?85:77};if(Ue){let t=Ue.side,n=Ue.x>0?1:-1;return{x:Ue.x-.04*n,y:1.034,z:Ue.z-t*.27,yaw:(t===1?0:Us)+1.065,pitch:.69,dist:e?1.98:1.87,fov:e?69:56}}return{x:3.27,y:1.12,z:2.45,yaw:1.87,pitch:.24,dist:2.61,fov:e?66:52}}function Nn(i,e=!1){if(i==="eyes"&&!Ue)return;Ii=i,Tn=Ii==="eyes",on.player.visible=!!Ue&&!Tn,Qh.forEach(r=>A(r).classList.toggle("active",r===i));let t=qw(i),n=t.yaw-ut.yaw;t.yaw=ut.yaw+Math.atan2(Uo(n),Ds(n)),e||window.matchMedia("(prefers-reduced-motion: reduce)").matches?(ut=t,mn=null):mn={from:{...ut},to:t,start:performance.now(),ms:Math.abs(t.dist-ut.dist)>4?900:590},Rn()}function Xw(i){if(mn){let d=kn((i-mn.start)/mn.ms,0,1),f=d*d*(3-2*d);for(let g in ut)ut[g]=Wp.lerp(mn.from[g],mn.to[g],f);d===1&&(mn=null)}let{x:e,y:t,z:n,dist:r,yaw:s,pitch:o,fov:a}=ut,l=Uo(s)*Ds(o),c=Ds(s)*Ds(o),u=Uo(o),h=r;for(let[d,f,g,y]of[[e,l,-10.55,9.04],[n,c,-9.04,9.04],[t,u,.32,11.04]])Math.abs(f)>1e-5&&(h=Math.min(h,((f>0?y:g)-d)/f));pn.position.set(e+l*h,t+u*h,n+c*h),pn.lookAt(e-l,t-u,n-c),Math.abs(pn.fov-a)>.001&&(pn.fov=a,pn.updateProjectionMatrix()),pn.updateMatrixWorld()}function Tm(){qt.setPixelRatio(Math.min(devicePixelRatio||1,1.75,Math.sqrt(34e5/(innerWidth*innerHeight)))),qt.setSize(innerWidth,innerHeight,!1),pn.aspect=innerWidth/innerHeight,pn.updateProjectionMatrix(),(Ii==="top"||Ii==="overview"||Ii==="desk"||Ii==="eyes")&&Nn(Ii,!0)}Tm();window.addEventListener("resize",Tm);var ed=[],Vh=new Sl;for(let i of sn){let e=new Ot(new $n(.59,i.busy?1.49:.93,.611));e.position.set(i.x,i.busy?.755:.492,i.z),e.updateMatrixWorld(),e.userData.seat=i,ed.push(e)}var $h;function mt(i,e=4200){clearTimeout($h),A("info").textContent=i,A("info").style.opacity=1,$h=setTimeout(()=>{A("info").style.opacity=0},e)}function Rn(){Zh=null,A("follow").hidden=!0,Ns.visible=!1,an.style.cursor="grab"}function Am(i,e){if(Tn||mn)return null;Vh.setFromCamera({x:2*i/innerWidth-1,y:1-2*e/innerHeight},pn);let t=Vh.intersectObjects(ed,!1)[0];if(!t)return null;let n=pn.position,r=Vh.ray.direction,s=t.distance,o=kn(-(n.x*r.x+n.z*r.z)/(r.x**2+r.z**2+1e-6),0,s);return Math.hypot(n.x+r.x*o,n.z+r.z*o)<.815&&n.y+r.y*o<5.28?null:t.object.userData.seat}function $w(i,e){let t=Am(i,e);if(!t||A("overlay").hidden)return Rn();Zh=t,an.style.cursor="pointer",A("follow").hidden=!1,A("follow").textContent=t.id+(getTableTheme(t.table).key==="free"?"":" · "+getTableTheme(t.table).name)+(t===Ue?" \xB7 \u6211\u7684\u8D44\u6599":t.busy?" \xB7 \u70B9\u51FB\u67E5\u770B\u8D44\u6599":" \xB7 \u70B9\u51FB\u5165\u5EA7"),A("follow").style.left=kn(i,75,innerWidth-75)+"px",A("follow").style.top=Math.max(e-10,52)+"px",Ns.visible=!t.busy,Ns.position.set(t.x,.515,t.z)}var li=new Map,Li=null,td=!1;function Bo(){mn&&(ut={...mn.to},mn=null),Tn||(Ii="free",Qh.forEach(i=>A(i).classList.remove("active"))),Rn()}function Yh(i,e){if(Tn)return;let t=ut.dist*.00165;ut.x=kn(ut.x+(-Ds(ut.yaw)*i-Uo(ut.yaw)*e)*t,-8.28,8.28),ut.z=kn(ut.z+(Uo(ut.yaw)*i-Ds(ut.yaw)*e)*t,-8.21,8.21)}function Os(i){Bo(),Tn?ut.fov=kn(ut.fov*i,36,102):ut.dist=kn(ut.dist*i,.57,18.6)}function nd(i){Bo(),Tn?ut.pitch=kn(ut.pitch-i*.17,-1.45,1.2):ut.y=kn(ut.y+i*.465,.48,9.3)}function Rm(i,e){Bo(),ut.yaw-=i*.0053*(Tn?-1:1),ut.pitch=kn(ut.pitch+(Tn?-1:1)*e*.0045,Tn?-1.46:-1.16,1.569)}an.oncontextmenu=i=>i.preventDefault();an.addEventListener("pointerdown",i=>{an.setPointerCapture(i.pointerId),li.set(i.pointerId,i),Li=li.size===1&&i.button===0?i:null,td=!1,Rn()});function ym(){let[i,e]=[...li.values()];return Math.max(4,Math.hypot(i.clientX-e.clientX,i.clientY-e.clientY))}an.addEventListener("pointermove",i=>{let e=li.get(i.pointerId);if(!e){i.pointerType==="mouse"&&$w(i.clientX,i.clientY);return}let t=i.clientX-e.clientX,n=i.clientY-e.clientY;if(li.size===2){let r=ym();li.set(i.pointerId,i),Os(r/ym()),Yh(t/2,n/2);return}Li&&Math.hypot(i.clientX-Li.clientX,i.clientY-Li.clientY)<5||(Li=null,td=!0,li.set(i.pointerId,i),(i.buttons&2||i.shiftKey)&&!Tn?(Bo(),Yh(t,n)):Rm(t,n),an.style.cursor="grabbing")});an.addEventListener("pointerup",i=>{if(Li&&!td&&Li.pointerId===i.pointerId&&!A("overlay").hidden){let e=Am(i.clientX,i.clientY);e&&(e.busy||e===Ue?Xm(e):cd(e))}Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointercancel",i=>{Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointerleave",Rn);an.addEventListener("wheel",i=>{i.preventDefault(),Os(Math.exp(kn(i.deltaY*(i.deltaMode?24:1)*.0014,-.37,.37)))},{passive:!1});var Cm=A("grid");Po.forEach(i=>{let e=document.createElement("div");e.className="desk",Cm.append(e),i.seats.forEach((t,n)=>{if(n===4){let s=document.createElement("i");s.textContent=i.id,e.append(s)}let r=document.createElement("button");r.textContent=String(t.num).padStart(2,"0"),r.disabled=t.busy,r.setAttribute("aria-label",t.id+(t.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7")),r.title=t.id,r.onclick=()=>{t.busy||(A("chart").close(),cd(t))},e.append(r),t.button=r})});Cm.insertAdjacentHTML("beforeend",'<svg class="towericon" viewBox="0 0 48 48" aria-hidden="true"><use href="#tower"/></svg>');
+    #include <opaque_fragment>`)})}),{sky:c,player:l,tools:v,switchTool:P,showPeers:p,anim:E=>{a.visible?g(E):y(E),l.visible&&x(E)}}}function _m(i,e=0){let n=new Xn(192,192);n.texture.colorSpace=bn;let r=new xs(-.43,.43,.43,-.43,.02,8);r.position.set(.66,1.54,-2.85),r.lookAt(0,1.172,-.06),e&&(r.zoom=2.23,r.updateProjectionMatrix(),r.position.set(.46,.53,-2),r.lookAt(0,.118,0));let s=new bs,o=new Dr(16774106,2.08);o.position.set(-1,3,-3),s.add(new Ts(16775924,16766157,2.18),o);let a=We(s),l=i.getRenderTarget(),c=[];try{i.setRenderTarget(n);for(let u=0;u<(e?di.length:Ul.length);u++){let h=new kt,d=e?pm(h,u,e):Fh(h,u,0);d.head.rotation.x=.01,d.head.rotation.y=-.04,Ps(h,a,!1),s.background=new Ye([16771275,14807513,14478325,16113628,14872029,16244690,14872569,16375784,16771268,14934775,15462101,16638657,15392760,15266518,16769996][u]),i.render(s,r);let f=new Uint8Array(192*192*4);i.readRenderTargetPixels(n,0,0,192,192,f);let g=document.createElement("canvas");g.width=g.height=192;let y=g.getContext("2d"),m=y.createImageData(192,192);for(let p=0;p<192;p++)m.data.set(f.subarray(p*192*4,(p+1)*192*4),(191-p)*192*4);y.putImageData(m,0,0),c.push(g.toDataURL()),a.children.forEach(p=>p.dispose()),a.clear()}}finally{i.setRenderTarget(l),n.dispose(),i.shadowMap.needsUpdate=!0}return c}var A=i=>document.getElementById(i),Us=Math.PI,D1=2*Us,{sin:Uo,cos:Ds}=Math,kn=(i,e,t)=>Math.max(e,Math.min(t,i));var Mm=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#'+i+'"/></svg>',an=A("gl"),Em=an.getContext("webgl2",{alpha:!1,antialias:!0,powerPreference:"high-performance"});if(!Em)throw Error("\u8BF7\u5728\u542F\u7528\u4E86 WebGL 2 \u7684 Safari \u6216 Chrome \u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u3002");var qt=new ul({canvas:an,context:Em,antialias:!0});qt.shadowMap.enabled=!0;qt.shadowMap.type=ph;qt.shadowMap.autoUpdate=!1;qt.shadowMap.needsUpdate=!0;var Di=new bs,pn=new jt(57,1,.035,74);Di.background=new Ye(15916740);Di.fog=new hl(16113350,.014);var Xh=new Ts(15332095,16767941,1.64),Jn=new Dr(16769980,2.12),Nl=new Dr(13624575,.68);Nl.position.set(-6,9,-5);Jn.position.set(6,14,5);Jn.castShadow=!0;Jn.shadow.mapSize.set(2048,2048);Object.assign(Jn.shadow.camera,{top:11,bottom:-11,left:-11,right:11,near:1,far:35});Jn.shadow.camera.updateProjectionMatrix();Jn.shadow.bias=-21e-5;Jn.shadow.normalBias=.015;Di.add(Xh,Jn,Nl);var on=gm(Di),Jh=new wl(16762251,0,8);Jh.position.set(0,4,0);Di.add(Jh);var fn=!1;function Ww(){fn=!fn,Xh.color.set(fn?11912687:15332095),Xh.intensity=fn?1.13:1.64,Jn.position.set(...fn?[-11,9,6]:[6,14,5]),Jn.color.set(fn?16759422:16769980),Jn.intensity=fn?1.99:2.12,Nl.color.set(fn?16764592:13624575),Nl.intensity=fn?.44:.68,Jh.intensity=fn?13:0,on.sky.color.set(fn?14985947:16777215),Di.fog.color.set(fn?15246963:16113350),qt.shadowMap.needsUpdate=!0,A("light").innerHTML=Mm(fn?"moon":"sun")+"<span>"+(fn?"\u508D\u665A":"\u5348\u540E")+"</span>"}var Ns=new Ot(new Ir(.314,.019,8,40),new Ri({color:16766326,depthWrite:!1}));Ns.rotation.x=-Us/2;Ns.visible=!1;Di.add(Ns);var Ue=null,Ii="overview",Tn=!1,mn=null,Zh=null,ut={x:0,y:1.05,z:0,yaw:.75,pitch:.57,dist:14.68,fov:58},Qh=["overview","top","roof","desk","eyes"];function qw(i){let e=innerWidth/innerHeight<1.08;if(i==="overview")return{x:0,y:1.54,z:0,yaw:.782,pitch:e?.638:.508,dist:e?15.36:14.39,fov:e?75:59};if(i==="top")return{x:0,y:.35,z:0,yaw:0,pitch:1.569,dist:12.85,fov:kn(2*Math.atan(9.92/10.7/Math.min(1,pn.aspect))*180/Us,73,121)};if(i==="roof")return{x:0,y:5.12,z:0,yaw:.684,pitch:-.18,dist:10.7,fov:e?78:82};if(i==="eyes")return{x:Ue.x,y:1.348,z:Ue.z-Ue.side*.052,yaw:(Ue.side===1?0:Us)+Math.sign(Ue.x)*Ue.side*.268,pitch:.185,dist:0,fov:e?85:77};if(Ue){let t=Ue.side,n=Ue.x>0?1:-1;return{x:Ue.x-.04*n,y:1.034,z:Ue.z-t*.27,yaw:(t===1?0:Us)+1.065,pitch:.69,dist:e?1.98:1.87,fov:e?69:56}}return{x:3.27,y:1.12,z:2.45,yaw:1.87,pitch:.24,dist:2.61,fov:e?66:52}}function Nn(i,e=!1){if(i==="eyes"&&!Ue)return;Ii=i,Tn=Ii==="eyes",on.player.visible=!!Ue&&!Tn,Qh.forEach(r=>A(r).classList.toggle("active",r===i));let t=qw(i),n=t.yaw-ut.yaw;t.yaw=ut.yaw+Math.atan2(Uo(n),Ds(n)),e||window.matchMedia("(prefers-reduced-motion: reduce)").matches?(ut=t,mn=null):mn={from:{...ut},to:t,start:performance.now(),ms:Math.abs(t.dist-ut.dist)>4?900:590},Rn()}function Xw(i){if(mn){let d=kn((i-mn.start)/mn.ms,0,1),f=d*d*(3-2*d);for(let g in ut)ut[g]=Wp.lerp(mn.from[g],mn.to[g],f);d===1&&(mn=null)}let{x:e,y:t,z:n,dist:r,yaw:s,pitch:o,fov:a}=ut,l=Uo(s)*Ds(o),c=Ds(s)*Ds(o),u=Uo(o),h=r;for(let[d,f,g,y]of[[e,l,-10.55,9.04],[n,c,-9.04,9.04],[t,u,.32,11.04]])Math.abs(f)>1e-5&&(h=Math.min(h,((f>0?y:g)-d)/f));pn.position.set(e+l*h,t+u*h,n+c*h),pn.lookAt(e-l,t-u,n-c),Math.abs(pn.fov-a)>.001&&(pn.fov=a,pn.updateProjectionMatrix()),pn.updateMatrixWorld()}function Tm(){qt.setPixelRatio(Math.min(devicePixelRatio||1,1.75,Math.sqrt(34e5/(innerWidth*innerHeight)))),qt.setSize(innerWidth,innerHeight,!1),pn.aspect=innerWidth/innerHeight,pn.updateProjectionMatrix(),(Ii==="top"||Ii==="overview"||Ii==="desk"||Ii==="eyes")&&Nn(Ii,!0)}Tm();window.addEventListener("resize",Tm);var ed=[],Vh=new Sl;for(let i of sn){let e=new Ot(new $n(.59,i.busy?1.49:.93,.611));e.position.set(i.x,i.busy?.755:.492,i.z),e.updateMatrixWorld(),e.userData.seat=i,ed.push(e)}var $h;function mt(i,e=4200){clearTimeout($h),A("info").textContent=i,A("info").style.opacity=1,$h=setTimeout(()=>{A("info").style.opacity=0},e)}function Rn(){Zh=null,A("follow").hidden=!0,Ns.visible=!1,an.style.cursor="grab"}function Am(i,e){if(Tn||mn)return null;Vh.setFromCamera({x:2*i/innerWidth-1,y:1-2*e/innerHeight},pn);let t=Vh.intersectObjects(ed,!1)[0];if(!t)return null;let n=pn.position,r=Vh.ray.direction,s=t.distance,o=kn(-(n.x*r.x+n.z*r.z)/(r.x**2+r.z**2+1e-6),0,s);return Math.hypot(n.x+r.x*o,n.z+r.z*o)<.815&&n.y+r.y*o<5.28?null:t.object.userData.seat}function $w(i,e){let t=Am(i,e);if(!t||A("overlay").hidden)return Rn();Zh=t,an.style.cursor="pointer",A("follow").hidden=!1,A("follow").textContent=t.id+(getTableTheme(t.table).key==="free"?"":" · "+getTableTheme(t.table).name)+(t===Ue?" \xB7 \u6211\u7684\u8D44\u6599":t.busy?" \xB7 \u70B9\u51FB\u67E5\u770B\u8D44\u6599":" \xB7 \u70B9\u51FB\u5165\u5EA7"),A("follow").style.left=kn(i,75,innerWidth-75)+"px",A("follow").style.top=Math.max(e-10,52)+"px",Ns.visible=!t.busy,Ns.position.set(t.x,.515,t.z)}var li=new Map,Li=null,td=!1;function Bo(){mn&&(ut={...mn.to},mn=null),Tn||(Ii="free",Qh.forEach(i=>A(i).classList.remove("active"))),Rn()}function Yh(i,e){if(Tn)return;let t=ut.dist*.00165;ut.x=kn(ut.x+(-Ds(ut.yaw)*i-Uo(ut.yaw)*e)*t,-8.28,8.28),ut.z=kn(ut.z+(Uo(ut.yaw)*i-Ds(ut.yaw)*e)*t,-8.21,8.21)}function Os(i){Bo(),Tn?ut.fov=kn(ut.fov*i,36,102):ut.dist=kn(ut.dist*i,.57,18.6)}function nd(i){Bo(),Tn?ut.pitch=kn(ut.pitch-i*.17,-1.45,1.2):ut.y=kn(ut.y+i*.465,.48,9.3)}function Rm(i,e){Bo(),ut.yaw-=i*.0053*(Tn?-1:1),ut.pitch=kn(ut.pitch+(Tn?-1:1)*e*.0045,Tn?-1.46:-1.16,1.569)}an.oncontextmenu=i=>i.preventDefault();an.addEventListener("pointerdown",i=>{an.setPointerCapture(i.pointerId),li.set(i.pointerId,i),Li=li.size===1&&i.button===0?i:null,td=!1,Rn()});function ym(){let[i,e]=[...li.values()];return Math.max(4,Math.hypot(i.clientX-e.clientX,i.clientY-e.clientY))}an.addEventListener("pointermove",i=>{let e=li.get(i.pointerId);if(!e){i.pointerType==="mouse"&&$w(i.clientX,i.clientY);return}let t=i.clientX-e.clientX,n=i.clientY-e.clientY;if(li.size===2){let r=ym();li.set(i.pointerId,i),Os(r/ym()),Yh(t/2,n/2);return}Li&&Math.hypot(i.clientX-Li.clientX,i.clientY-Li.clientY)<5||(Li=null,td=!0,li.set(i.pointerId,i),(i.buttons&2||i.shiftKey)&&!Tn?(Bo(),Yh(t,n)):Rm(t,n),an.style.cursor="grabbing")});an.addEventListener("pointerup",i=>{if(Li&&!td&&Li.pointerId===i.pointerId&&!A("overlay").hidden){if(recallReady&&recallBridge.click(i)){Li=null,li.delete(i.pointerId),Rn();return}let e=Am(i.clientX,i.clientY);e&&(e.busy||e===Ue?Xm(e):cd(e))}Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointercancel",i=>{Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointerleave",Rn);an.addEventListener("wheel",i=>{i.preventDefault(),Os(Math.exp(kn(i.deltaY*(i.deltaMode?24:1)*.0014,-.37,.37)))},{passive:!1});var Cm=A("grid");Po.forEach(i=>{let e=document.createElement("div");e.className="desk",Cm.append(e),i.seats.forEach((t,n)=>{if(n===4){let s=document.createElement("i");s.textContent=i.id,e.append(s)}let r=document.createElement("button");r.textContent=String(t.num).padStart(2,"0"),r.disabled=t.busy,r.setAttribute("aria-label",t.id+(t.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7")),r.title=t.id,r.onclick=()=>{t.busy||(A("chart").close(),cd(t))},e.append(r),t.button=r})});Cm.insertAdjacentHTML("beforeend",'<svg class="towericon" viewBox="0 0 48 48" aria-hidden="true"><use href="#tower"/></svg>');
 /** List seats at a table that are available to the current user. */
 function listAvailableThemeSeats(table){return table.seats.filter(seat=>!seat.busy&&seat!==Ue)}
 
@@ -5748,7 +5825,7 @@ function showThemedSeatLabel(seat){
  label.title=seat.id+" 座 · "+theme.name;
 }
 
-function Vl(i){const wasSeated=!!Ue;!i||i.busy||(!Ke&&Ie.duration&&Ie.seat!==i.id&&Oi({...Ie,seat:i.id}),Ke&&Fs("yanyuan.seat."+ct.id,i.id),Ue=i,ad(),on.player.position.set(i.x,0,i.z),on.player.rotation.y=i.side===1?0:Us,on.player.visible=!0,on.tools.visible=!0,on.tools.position.copy(on.player.position),on.tools.rotation.copy(on.player.rotation),qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u6362\u5EA7",A("eyes").hidden=!1,A("clock").hidden=!1,showThemedSeatLabel(i),studyDiary&&studyDiary.synchronize(),Nn("desk"),mt("\u5DF2\u5165\u5EA7 "+i.id+"  \xB7  "+(getTableTheme(i.table).key==="free"?"\u8BD5\u8BD5\u300C\u5750\u59FF\u300D\u73AF\u987E\u5927\u5385":getTableTheme(i.table).name+(i.table===QUIET_TABLE_ID?"，请保持安静":"")),3600),!wasSeated&&futureLetterController?.handleSeating())}var Hl=om(A("tags"),sn),Gl="yanyuan.profile.v1",ud="yanyuan.clock.v1",hd=["\u7528\u7535\u8111\u5B66\u4E60","\u770B\u4E66","\u5E73\u677F\u7B14\u8BB0"],ko=["nickFlag","timeFlag","taskFlag"],Hh=["auto","all","self","others"],Fl=(i,e)=>typeof i=="string"?i.trim().slice(0,e):"",Om=[...document.querySelectorAll("[data-tool]")],Yw=A("prefNote").textContent,zo=mf(navigator),ct,Ke=!1,Fn=!1,Lo=!1,Gh=!1,rr=!1,km,xm=0;try{isSecureContext&&crypto.randomUUID&&/^https?:$/.test(location.protocol)&&(ct=new pa(sessionStorage,zo))}catch{}function Fm(){zl=!0,A("prefNote").textContent="\u6D4F\u89C8\u5668\u9650\u5236\u4E86\u672C\u5730\u5B58\u50A8\uFF0C\u8BBF\u5BA2\u8BBE\u7F6E\u548C\u65F6\u957F\u53EA\u5728\u672C\u9875\u6709\u6548\u3002"}function Fo(i){try{return JSON.parse(localStorage.getItem(i))}catch{return Fm(),null}}function Fs(i,e){try{localStorage.setItem(i,JSON.stringify(e))}catch{Fm()}}function Vo(i=Fo(Gl)||{}){let e=[...Hh,"none"].includes(i.range)?i.range:"auto",t=ko.map((n,r)=>i.flags?.[r]!==!1);return{nick:Fl(i.nick,12)||"\u71D5\u56ED\u540C\u5B66",goal:Fl(i.goal,80),tool:[0,1,2].includes(i.tool)?i.tool:0,avatar:Ul[i.avatar]&&Number.isInteger(i.avatar)?i.avatar:0,pet:Rd(i.pet),flags:[...t,!1],range:t.some(Boolean)?e:"none",lastRange:Hh.includes(e)?e:Hh.includes(i.lastRange)?i.lastRange:"auto"}}function dd(){let i=im(Fo(ud),e=>!!rd(e));return i.duration&&(i.task=Fl(i.task??Fo(Gl)?.activity,24)),i}var ze=Vo(),Ie=dd(),Or=ze.tool,Dl=ze.avatar,ks=ze.pet,Wl=()=>Ie.duration?Ie.task||hd[ze.tool]:"";var studyDiary=null;function Oi(i){let previousTimer=Ie;Ie=i,Ke||Fs(ud,Ie);studyDiary&&studyDiary.synchronize(previousTimer,true)}var bm="",wm="",Ls=0,Bl="",Wh=new Map;function nr(i=0){return Wh.has(i)||Wh.set(i,_m(qt,i)),Wh.get(i)}function Bm(i,e,t,n,r){i.replaceChildren(),e.forEach((s,o)=>{let a=document.createElement("button");if(a.type="button",a.setAttribute("aria-pressed",String(o===n)),t[o]){let l=new Image;l.alt="",l.src=t[o],a.append(l)}else{let l=document.createElement("span");l.setAttribute("aria-hidden","true"),l.textContent="\u2205",a.append(l)}i.id==="avatars"?a.setAttribute("aria-label",s):a.append(s),a.onclick=()=>{for(let l of i.children)l.setAttribute("aria-pressed",String(l===a));r(o)},i.append(a)})}function jh(){if(!A("petBox").querySelector("details").open)return;let i=Bi(Mn(Ie).total).level,e=ks===-1?Fi[0]:ks;A("stages").replaceChildren(),zs.forEach((t,n)=>{let r=document.createElement("div"),s=new Image;r.classList.toggle("earned",n<i),s.src=nr(n+1)[e],s.alt="",r.append("Lv."+(n+1),s,t,document.createElement("br"),n<i?"\u5DF2\u89E3\u9501":Bs[n]+" \u70B9"),A("stages").append(r)})}A("petBox").querySelector("details").ontoggle=jh;function zm(i){if(A("myLevel").textContent="\u4F19\u4F34 Lv."+i.level+" \xB7 "+i.xp+" \u70B9\u7ECF\u9A8C",A("xp").textContent=i.next?i.xp+" / "+i.next+" \u70B9":"\u5DF2\u6EE1\u7EA7",A("progress").firstElementChild.style.width=i.progress*100+"%",A("nextGift").textContent=i.next?"\u518D\u4E13\u6CE8 "+(i.next-i.xp)+" \u5206\u949F\uFF0C\u89E3\u9501\u300C"+zs[i.level]+"\u300D":"\u5168\u90E8\u88C5\u626E\u5DF2\u89E3\u9501 \xB7 \u661F\u5149\u738B\u51A0",Bl!==i.level){Bl=i.level;let e=nr(i.level);Bm(A("pets"),Fi.map(t=>di[t]||"\u4E0D\u4F69\u6234"),Fi.map(t=>e[t]),Fi.indexOf(ks),t=>{ks=Fi[t],jh()}),jh()}}function Ho(){A("prefsBtn").querySelector("use").setAttribute("href","#"+["pc","near","pad"][ze.tool]);let i=ze.range!=="none",e=i?"\u9690\u85CF\u540D\u724C":"\u663E\u793A\u540D\u724C";A("toggleTags").title=e+" \xB7 N",A("toggleTags").setAttribute("aria-pressed",String(i)),A("toggleTags").setAttribute("aria-label",e),A("tagsText").textContent=e,A("toggleTags").querySelector("use").setAttribute("href",i?"#tag":"#eye"),ui(!0)}async function fd(i,e){let t=Vo(i);return Ke?qo("save",{prefs:t,rev:e}):((t.tool!==ze.tool||t.avatar!==ze.avatar||t.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),ze=t,Fs(Gl,ze),Ho(),Ni(),!0)}function pd(i){Or=i;for(let e of Om)e.setAttribute("aria-pressed",String(+e.dataset.tool===Or));A("sessionSummary").textContent="\u7559\u7A7A\u65F6\u5C06\u663E\u793A\u300C"+hd[Or]+"\u300D"}Om.forEach(i=>i.onclick=()=>pd(+i.dataset.tool));A("prefsBtn").onclick=()=>{Rn(),pd(ze.tool),km=Ke?ct.state.rev:null,A("nickname").value=ze.nick,A("goal").value=ze.goal,Dl=ze.avatar,ks=ze.pet,Bl="",Bm(A("avatars"),Ul,nr(),Dl,i=>{Dl=i}),zm(Bi(Mn(Ie).total)),A("range").value=ze.range,ko.forEach((i,e)=>A(i).checked=ze.flags[e]),A("prefError").textContent="",zl||(A("prefNote").textContent=Yw),A("prefs").showModal(),A("prefs").scrollTop=0};A("editProfile").onsubmit=async i=>{i.preventDefault();let e={...ze,nick:A("nickname").value,goal:A("goal").value,avatar:Dl,pet:ks,tool:Or,flags:ko.map(t=>A(t).checked),range:A("range").value};if(!await fd(e,km)){A("prefError").textContent=rr?"\u6682\u672A\u4FDD\u5B58\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5176\u4ED6\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u8BBE\u7F6E\u540E\u518D\u8BD5\u3002";return}A("prefs").close(),mt(!Ke&&zl?"\u8BBE\u7F6E\u5DF2\u5E94\u7528\uFF0C\u672C\u9875\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002":Ue?"\u81EA\u4E60\u8BBE\u7F6E\u5DF2\u4FDD\u5B58":"\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9009\u4E2A\u7A7A\u5EA7\u770B\u770B\u81EA\u5DF1\u5427\u3002",2500)};A("range").onchange=()=>{A("range").value!=="none"&&!ko.some(i=>A(i).checked)&&ko.forEach(i=>A(i).checked=!0)};function Vm(){if(Fn)return;let i={...ze,range:ze.range==="none"?ze.lastRange:"none"};ze.flags.slice(0,3).some(Boolean)||(i.flags=[!0,!0,!0,!1]),fd(i,ct?.state?.rev)}A("toggleTags").onclick=Vm;function ql(){sharedTableController?.handleSeatCleared();Ue=null,ad(),ui(!0),on.player.visible=!1,on.tools.visible=!1,qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u9009\u5EA7\u5165\u5EA7",A("eyes").hidden=!0,A("clock").hidden=!0,Nn("overview")}function ui(i=!1){let e=Date.now(),t=Mn(Ie,e),n=t.done;n&&((sharedTableController?sharedTableController.recordCompletion(Ie):sharedTableCompletedTimers.push({...Ie})),Oi(Rs(Ie,e)),t=Mn(Ie,e),Ke&&setTimeout($l,0),A("confirm").open&&A("confirm").close());studyDiary&&studyDiary.synchronize();let r=Ie.duration?(t.running?"\u6682\u505C ":"\u7EE7\u7EED ")+Ci(t.left,!1):"\u5F00\u59CB\u4E13\u6CE8";bm!==r&&(bm=r,A("pause").innerHTML=Mm("focusIcon")+r,document.title=Ie.duration?r.slice(3)+" \xB7 \u71D5\u56ED\u540C\u684C":"\u71D5\u56ED\u540C\u684C \xB7 \u9633\u5149\u5927\u5385 3D");let s=[Math.floor(e/1e3),Math.floor(t.elapsed/1e3),Math.floor(t.total/1e3)].join("-");if(!i&&s===wm)return;wm=s;let o=Bi(t.total);o.level!==Ls||i?(on.switchTool(ze.tool,ze.avatar,ze.pet,o.level),Ls&&o.level>Ls&&ze.pet!==-1?mt((n?"\u672C\u8F6E\u5B8C\u6210 \xB7 ":"")+di[ze.pet]+"\u5347\u5230 Lv."+o.level+"\uFF0C\u89E3\u9501"+zs[o.level]+"\uFF01",5200):n&&mt("\u672C\u8F6E\u5B8C\u6210\uFF01\u5DF2\u83B7\u5F97 "+o.xp+" \u70B9\u603B\u7ECF\u9A8C\u3002",4600),Ls!==o.level&&(qt.shadowMap.needsUpdate=!0),Ls=o.level):n&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF01",4600),A("roundTime").textContent=Ci(t.elapsed),A("prefs").open&&zm(o),A("account").open&&Ke&&Gm(),Hl.update(ze,Wl(),t,!!Ie.duration&&!t.running)}A("pause").onclick=async()=>{if(!Fn){if(!Ie.duration){A("activity").value="",A("focusError").textContent="",pd(ze.tool),A("pauseHint").textContent=zo?"\u5207\u51FA\u9875\u9762\u6216\u9501\u5C4F\u4F1A\u81EA\u52A8\u6682\u505C\uFF0C\u56DE\u6765\u540E\u70B9\u300C\u7EE7\u7EED\u300D\u3002":"\u6BCF\u4E13\u6CE8\u6EE1 1 \u5206\u949F\uFF0C\u80A9\u5BA0\u5C31\u83B7\u5F97 1 \u70B9\u7ECF\u9A8C\u3002",A("focus").showModal(),A("activity").focus();return}if(Mn(Ie).done){ui(!0);return}if(Ke){await qo(Ie.deadline?"pause":"resume");return}Oi(Rl(Ie)),ui(!0),Ni()}};A("focusForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!Ue||Ie.duration)return;let e=Number(A("duration").value),t=Fl(A("activity").value,24)||hd[Or];if(Ke){if(!await qo("begin",{task:t,minutes:e,tool:Or,seat:Ue.id})){A("focusError").textContent=rr?"\u6682\u65F6\u65E0\u6CD5\u5F00\u59CB\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5DF2\u540C\u6B65\u53E6\u4E00\u53F0\u8BBE\u5907\u7684\u8FDB\u5EA6\u3002";return}}else studyDiary&&studyDiary.prepareStart(t,Or,Ue.id),Oi({...rm(Ie,Ue.id,e*6e4),task:t}),await fd({...ze,tool:Or});A("focus").close(),mt(!Ke&&zl?"\u8BA1\u65F6\u4E2D\uFF0C\u672C\u9875\u5173\u95ED\u540E\u8BB0\u5F55\u4F1A\u4E22\u5931\u3002":"\u4E13\u6CE8\u5F00\u59CB \xB7 "+t,2800)};A("leave").onclick=()=>{ui(!0),Ie.duration?A("confirm").showModal():Nm()};A("exitSeat").onclick=()=>{A("confirm").close(),Nm()};function Go(i){if(!gf(zo,i,Ie,Ke?ct.state:null))return;let e=Rl(Ie);Ke&&e.duration&&ct.hide(e.remaining),Oi(e),ui(!0),Ni()}function Hm(){if(document.hidden){Go(!0);return}ui(!0),$l()}document.addEventListener("visibilitychange",Hm);document.addEventListener("freeze",()=>Go(!0));window.addEventListener("pagehide",()=>Go(!0));window.addEventListener("pageshow",i=>{i.persisted&&Hm()});window.addEventListener("storage",i=>{Ke||(i.key===Gl&&(ze=Vo(),Ho(),Ni()),i.key===ud&&!je&&(Ie=dd(),Xl(),ui(!0)))});function Xl(){if(!je&&Ie.duration&&!Ue){let i=Ke?Fo("yanyuan.seat."+ct.id):null;Vl(vm.find(e=>e.id===(i||Ie.seat))||vm[0])}!Ie.duration&&A("confirm").open&&A("confirm").close(),Ie.duration&&A("focus").open&&A("focus").close()}function Gm(){let i=Mn(Ie),e=Bi(i.total);A("accountAvatar").src=nr()[ze.avatar],A("authName").textContent=ct.name,A("authTime").textContent="\u4F19\u4F34 Lv."+e.level+" \xB7 "+e.xp+" \u70B9\u7ECF\u9A8C",A("syncLabel").textContent=rr?"\u8FDE\u63A5\u5F02\u5E38\uFF0C\u6B63\u5728\u91CD\u8BD5":"\u5DF2\u540C\u6B65 \xB7 "+(Ie.duration?Ie.deadline?ct.state.mine?"\u672C\u673A\u8BA1\u65F6\u4E2D":"\u5176\u4ED6\u8BBE\u5907\u8BA1\u65F6\u4E2D":"\u5DF2\u6682\u505C":"\u6682\u65E0\u8FDB\u884C\u4E2D\u7684\u4E13\u6CE8"),A("activeSummary").textContent=Ie.duration?Wl()+" \xB7 \u5269\u4F59 "+Ci(i.left,!1):"\u5165\u5EA7\u540E\u70B9\u300C\u5F00\u59CB\u4E13\u6CE8\u300D\u586B\u5199\u672C\u8F6E\u4EFB\u52A1\u3002"}function Wo(){A("accountText").textContent=Ke?"\u6211\u7684":"\u767B\u5F55",A("accountBtn").title=Ke?"\u6211\u7684\u8D26\u53F7":"\u767B\u5F55\u6216\u6CE8\u518C",A("accountBtn").setAttribute("aria-label",Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u767B\u5F55"),A("accountBtn").classList.toggle("synced",Ke),A("accountBtn").classList.toggle("problem",rr),A("accountTitle").textContent=Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u540C\u6B65",A("accessForm").hidden=Ke,A("signedPanel").hidden=!Ke,Ke&&A("account").open&&Gm(),futureLetterController?.refresh()}function ir(i){Fn=i;for(let e of["submitAccess","forceSync","signout","loginMode","registerMode","pause","begin","savePrefs","leave","exitSeat","toggleTags"])A(e).disabled=i;A("connect").disabled=i||On,A("submitAccess").disabled=i||!ct}function md(i){let e=ze,t=Ie;ze=Vo(i.prefs),Ie=_f(i),rr=!1;studyDiary&&studyDiary.synchronize(t,true,true);(e.avatar!==ze.avatar||e.tool!==ze.tool||e.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),Ie.duration&&zo&&document.hidden&&Go(!0),Xl(),Ho(),Wo(),t.duration&&!Ie.duration&&t.deadline&&Mn(t).left<2e3&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF0C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65\u3002",4e3)}function Wm(){sharedTableController?.prepareAccountSwitch();Yl.reset(),je&&(je.stop(),je=null,ql(),Oo(null),A("liveDialog").open&&A("liveDialog").close());for(let i of["focus","prefs","confirm","card"])A(i).open&&A(i).close();Ls=0,Bl="",rr=!1,qt.shadowMap.needsUpdate=!0}async function qm(i=!1){let importedMilliseconds=i?Ie.total:0,e=await ct.send("init",i?{prefs:ze,importMs:importedMilliseconds}:{},!document.hidden);Ie.deadline&&Oi(Rl(Ie)),Wm(),Ke=!0,id(),Ue&&Fs("yanyuan.seat."+ct.id,Ue.id);studyDiary&&studyDiary.prepareImport(importedMilliseconds);md(e),Yl.arrival(null,!0)}async function qo(i,e={}){if(!Ke||Fn)return!1;ir(!0);try{let t=await ct.send(i,{rev:ct.state.rev,...e},!document.hidden);if(studyDiary&&i==="begin"&&t.code==="ok")studyDiary.prepareStart(e.task,e.tool,e.seat);try{md(t)}finally{studyDiary&&studyDiary.cancelStart()}return Ni(),t.code!=="ok"?(mt("\u53E6\u4E00\u53F0\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u5DF2\u540C\u6B65\u6700\u65B0\u8FDB\u5EA6\u3002"),!1):!0}catch(t){return rr=!0,Wo(),mt(t.message==="expired"?"\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002":"\u672A\u6536\u5230\u540C\u6B65\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"),!1}finally{ir(!1)}}async function $l(){if(!Ke||Gh||Fn||document.hidden)return;let i=ct.serial;Gh=!0;try{let e=await ct.send("read");Ke&&ct.serial===i&&!Fn&&md(e)}catch(e){Ke&&ct.serial===i&&(rr=!0,Wo(),e.message==="expired"&&(A("accountHint").textContent="\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002"))}finally{Gh=!1}}function gd(i){Lo=i,A("loginMode").classList.toggle("selected",!i),A("registerMode").classList.toggle("selected",i),A("signupFields").hidden=!i,A("confirmPassword").required=i,A("accountPassword").autocomplete=i?"new-password":"current-password",A("accountPassword").placeholder=i?"\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u5EFA\u8BAE\u4F7F\u7528\u72EC\u7ACB\u5BC6\u7801":"\u8F93\u5165\u8D26\u53F7\u5BC6\u7801",A("submitAccess").textContent=i?"\u6CE8\u518C\u5E76\u767B\u5F55":"\u767B\u5F55\u5E76\u540C\u6B65",A("accountHint").textContent=ct?"":"\u8BF7\u4F7F\u7528 HTTPS \u7F51\u9875\u5E76\u5141\u8BB8\u6807\u7B7E\u9875\u5B58\u50A8\uFF0C\u5F53\u524D\u53EF\u7528\u8BBF\u5BA2\u6A21\u5F0F\u3002",A("submitAccess").disabled=Fn||!ct}A("loginMode").onclick=()=>gd(!1);A("registerMode").onclick=()=>gd(!0);A("accountBtn").onclick=()=>{Rn(),gd(!1),A("account").showModal(),Wo(),Ke&&$l()};A("account").onclose=()=>{A("accessForm").reset()};A("accessForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!ct||Ke||On||An)return;let e=A("accountName").value.trim().toLowerCase(),t=A("accountPassword").value,n=Lo&&A("importLocal").checked,r=A("accountHint");if(!ma(e)){r.textContent="\u8BF7\u586B\u5199\u6709\u6548\u7684\u90AE\u7BB1\u5730\u5740\u3002";return}if(Lo&&(!t.trim()||t.length<10||new TextEncoder().encode(t).length>72)){r.textContent="\u5BC6\u7801\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u6700\u591A 72 \u5B57\u8282\u3002";return}if(Lo&&t!==A("confirmPassword").value){r.textContent="\u4E24\u6B21\u5BC6\u7801\u4E0D\u4E00\u81F4\u3002";return}ir(!0),r.textContent="\u6B63\u5728\u8FDE\u63A5\u2026";try{await ct.sign(e,t,Lo),await qm(n),r.textContent="",A("accessForm").reset(),mt("\u5DF2\u767B\u5F55 \xB7 \u4E2A\u4EBA\u8BBE\u7F6E\u548C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65")}catch(s){ct.id&&!Ke&&await ct.logout().catch(()=>{});let o={login:"\u90AE\u7BB1\u6216\u5BC6\u7801\u6709\u8BEF\u3002",unavailable:"\u6B64\u90AE\u7BB1\u65E0\u6CD5\u518D\u6B21\u6CE8\u518C\uFF0C\u8BF7\u5C1D\u8BD5\u767B\u5F55\u3002",weak:"\u8BF7\u4F7F\u7528\u66F4\u5F3A\u7684\u5BC6\u7801\u3002",created:"\u6CE8\u518C\u6210\u529F\uFF0C\u8BF7\u5207\u6362\u5230\u767B\u5F55\u540E\u91CD\u8BD5\u3002",limit:"\u5C1D\u8BD5\u6B21\u6570\u8F83\u591A\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",invalid:"\u8BF7\u68C0\u67E5\u90AE\u7BB1\u548C\u5BC6\u7801\u683C\u5F0F\u3002"};r.textContent=o[s.message]||"\u6682\u65F6\u65E0\u6CD5\u540C\u6B65\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"}finally{ir(!1)}};A("forceSync").onclick=async()=>{await qo("read")&&(A("accountHint").textContent="\u5DF2\u66F4\u65B0\u81F3\u6700\u65B0\u8FDB\u5EA6\u3002")};A("signout").onclick=async()=>{if(!(!Ke||Fn||On||An)){ir(!0),zo&&Go(!0),Wm(),Ke=!1,id(),ze=Vo(),Ie=dd(),Xl(),Ho(),Wo();for(let i of["authName","authTime","syncLabel","activeSummary","cardName","cardTask","goalValue"])A(i).textContent="";for(let i of["goal","nickname","activity"])A(i).value="";A("account").close();try{await ct.logout()}catch{mt("\u672C\u673A\u5DF2\u9000\u51FA\uFF0C\u7F51\u7EDC\u5F02\u5E38\uFF0C\u8BF7\u7A0D\u540E\u68C0\u67E5\u5176\u4ED6\u8BBE\u5907\u3002")}finally{ir(!1)}}};A("myCard").onclick=()=>{A("account").close(),Xm(Ue,!0)};A("editCard").onclick=()=>{A("card").close(),A("prefsBtn").click()};async function Xm(i,e=i===Ue){let t=++xm,n=je,r=!e&&!je,s=e?ze:r?Hl.simInfo(i):Ui.find(f=>f.id===i.id);if(!s)return;let o=Bi(Mn(Ie).total),{pet:a,level:l}=e?{pet:ze.pet,level:o.level}:r?Yo(i.index):s,c=e?Mn(Ie).elapsed:s.elapsed;A("cardName").textContent=s.nick||"\u540C\u5B66",A("cardSeat").textContent=(i?i.id+" \u5EA7 \xB7 "+getTableTheme(i.table).name+" \xB7 ":"")+(e?"\u6211":r?"\u6A21\u62DF\u540C\u5B66":"\u5728\u7EBF\u540C\u5B66"),A("cardPortrait").hidden=r,r||(A("cardPortrait").src=nr()[s.avatar||0]),A("cardTime").textContent=c==null||e&&!Ie.duration?"":"\u672C\u8F6E\u5DF2\u4E13\u6CE8 "+Ci(c);let u=!!di[a];A("cardPet").hidden=!u,u&&(A("cardPet").querySelector("img").src=nr(l||1)[a],A("cardPet").querySelector("span").textContent=di[a]+" \xB7 Lv."+(l||1)+" "+zs[(l||1)-1]+(e?" \xB7 "+o.xp+" \u70B9\u7ECF\u9A8C":""));let h=e?Wl():s.task;A("cardTask").textContent=h?"\u672C\u8F6E\u4EFB\u52A1\u3000"+h:"",A("editCard").hidden=!e,Yl.card(!e&&!r?s:null);let d=A("goalValue");if(d.textContent=e?ze.goal||"\u8FD8\u6CA1\u6709\u8BBE\u7F6E\u76EE\u6807":r?["\u6BCF\u5468\u8BFB\u4E00\u672C\u4E66","\u575A\u6301\u6BCF\u5929\u81EA\u4E60","\u5B8C\u6210\u8FD9\u5B66\u671F\u7684\u8BFE\u7A0B\u9879\u76EE"][i.index%3]:n?.mine?"\u6B63\u5728\u67E5\u770B\u2026":"\u5165\u5EA7\u540E\u53EF\u67E5\u770B\u5BF9\u65B9\u5206\u4EAB\u7684\u76EE\u6807",Rn(),A("card").showModal(),!e&&n?.mine){let f=await Ko(n.token,"card",i.id).catch(()=>null);t===xm&&A("card").open&&je===n&&(d.textContent=f?f.goal||"\u5BF9\u65B9\u672A\u5206\u4EAB\u76EE\u6807":"\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u76EE\u6807")}}var Yl=Ad({session:()=>Ke?{cloud:ct,guest:je?.mine?je.token:null}:null,portrait:i=>nr()[i]||nr()[0]});var futureLetterRestoring=!!ct;
+function Vl(i){const wasSeated=!!Ue;!i||i.busy||(!Ke&&Ie.duration&&Ie.seat!==i.id&&Oi({...Ie,seat:i.id}),Ke&&Fs("yanyuan.seat."+ct.id,i.id),Ue=i,ad(),on.player.position.set(i.x,0,i.z),on.player.rotation.y=i.side===1?0:Us,on.player.visible=!0,on.tools.visible=!0,on.tools.position.copy(on.player.position),on.tools.rotation.copy(on.player.rotation),qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u6362\u5EA7",A("eyes").hidden=!1,A("clock").hidden=!1,showThemedSeatLabel(i),studyDiary&&studyDiary.synchronize(),Nn("desk"),mt("\u5DF2\u5165\u5EA7 "+i.id+"  \xB7  "+(getTableTheme(i.table).key==="free"?"\u8BD5\u8BD5\u300C\u5750\u59FF\u300D\u73AF\u987E\u5927\u5385":getTableTheme(i.table).name+(i.table===QUIET_TABLE_ID?"，请保持安静":"")),3600),!wasSeated&&futureLetterController?.handleSeating())}var Hl=om(A("tags"),sn),Gl="yanyuan.profile.v1",ud="yanyuan.clock.v1",hd=["\u7528\u7535\u8111\u5B66\u4E60","\u770B\u4E66","\u5E73\u677F\u7B14\u8BB0"],ko=["nickFlag","timeFlag","taskFlag"],Hh=["auto","all","self","others"],Fl=(i,e)=>typeof i=="string"?i.trim().slice(0,e):"",Om=[...document.querySelectorAll("[data-tool]")],Yw=A("prefNote").textContent,zo=mf(navigator),ct,Ke=!1,Fn=!1,Lo=!1,Gh=!1,rr=!1,km,xm=0;try{isSecureContext&&crypto.randomUUID&&/^https?:$/.test(location.protocol)&&(ct=new pa(sessionStorage,zo))}catch{}function Fm(){zl=!0,A("prefNote").textContent="\u6D4F\u89C8\u5668\u9650\u5236\u4E86\u672C\u5730\u5B58\u50A8\uFF0C\u8BBF\u5BA2\u8BBE\u7F6E\u548C\u65F6\u957F\u53EA\u5728\u672C\u9875\u6709\u6548\u3002"}function Fo(i){try{return JSON.parse(localStorage.getItem(i))}catch{return Fm(),null}}function Fs(i,e){try{localStorage.setItem(i,JSON.stringify(e))}catch{Fm()}}function Vo(i=Fo(Gl)||{}){let e=[...Hh,"none"].includes(i.range)?i.range:"auto",t=ko.map((n,r)=>i.flags?.[r]!==!1);return{nick:Fl(i.nick,12)||"\u71D5\u56ED\u540C\u5B66",goal:Fl(i.goal,80),tool:[0,1,2].includes(i.tool)?i.tool:0,avatar:Ul[i.avatar]&&Number.isInteger(i.avatar)?i.avatar:0,pet:Rd(i.pet),flags:[...t,!1],range:t.some(Boolean)?e:"none",lastRange:Hh.includes(e)?e:Hh.includes(i.lastRange)?i.lastRange:"auto"}}function dd(){let i=im(Fo(ud),e=>!!rd(e));return i.duration&&(i.task=Fl(i.task??Fo(Gl)?.activity,24)),i}var ze=Vo(),Ie=dd(),Or=ze.tool,Dl=ze.avatar,ks=ze.pet,Wl=()=>Ie.duration?Ie.task||hd[ze.tool]:"";function Oi(i){let previousTimer=Ie;Ie=i,Ke||Fs(ud,Ie);studyDiary&&studyDiary.synchronize(previousTimer,true);if(recallReady)recallBridge.transition(previousTimer,i)}var bm="",wm="",Ls=0,Bl="",Wh=new Map;function nr(i=0){return Wh.has(i)||Wh.set(i,_m(qt,i)),Wh.get(i)}function Bm(i,e,t,n,r){i.replaceChildren(),e.forEach((s,o)=>{let a=document.createElement("button");if(a.type="button",a.setAttribute("aria-pressed",String(o===n)),t[o]){let l=new Image;l.alt="",l.src=t[o],a.append(l)}else{let l=document.createElement("span");l.setAttribute("aria-hidden","true"),l.textContent="\u2205",a.append(l)}i.id==="avatars"?a.setAttribute("aria-label",s):a.append(s),a.onclick=()=>{for(let l of i.children)l.setAttribute("aria-pressed",String(l===a));r(o)},i.append(a)})}function jh(){if(!A("petBox").querySelector("details").open)return;let i=Bi(Mn(Ie).total).level,e=ks===-1?Fi[0]:ks;A("stages").replaceChildren(),zs.forEach((t,n)=>{let r=document.createElement("div"),s=new Image;r.classList.toggle("earned",n<i),s.src=nr(n+1)[e],s.alt="",r.append("Lv."+(n+1),s,t,document.createElement("br"),n<i?"\u5DF2\u89E3\u9501":Bs[n]+" \u70B9"),A("stages").append(r)})}A("petBox").querySelector("details").ontoggle=jh;function zm(i){if(A("myLevel").textContent="\u4F19\u4F34 Lv."+i.level+" \xB7 "+i.xp+" \u70B9\u7ECF\u9A8C",A("xp").textContent=i.next?i.xp+" / "+i.next+" \u70B9":"\u5DF2\u6EE1\u7EA7",A("progress").firstElementChild.style.width=i.progress*100+"%",A("nextGift").textContent=i.next?"\u518D\u4E13\u6CE8 "+(i.next-i.xp)+" \u5206\u949F\uFF0C\u89E3\u9501\u300C"+zs[i.level]+"\u300D":"\u5168\u90E8\u88C5\u626E\u5DF2\u89E3\u9501 \xB7 \u661F\u5149\u738B\u51A0",Bl!==i.level){Bl=i.level;let e=nr(i.level);Bm(A("pets"),Fi.map(t=>di[t]||"\u4E0D\u4F69\u6234"),Fi.map(t=>e[t]),Fi.indexOf(ks),t=>{ks=Fi[t],jh()}),jh()}}function Ho(){A("prefsBtn").querySelector("use").setAttribute("href","#"+["pc","near","pad"][ze.tool]);let i=ze.range!=="none",e=i?"\u9690\u85CF\u540D\u724C":"\u663E\u793A\u540D\u724C";A("toggleTags").title=e+" \xB7 N",A("toggleTags").setAttribute("aria-pressed",String(i)),A("toggleTags").setAttribute("aria-label",e),A("tagsText").textContent=e,A("toggleTags").querySelector("use").setAttribute("href",i?"#tag":"#eye"),ui(!0)}async function fd(i,e){let t=Vo(i);return Ke?qo("save",{prefs:t,rev:e}):((t.tool!==ze.tool||t.avatar!==ze.avatar||t.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),ze=t,Fs(Gl,ze),Ho(),Ni(),!0)}function pd(i){Or=i;for(let e of Om)e.setAttribute("aria-pressed",String(+e.dataset.tool===Or));A("sessionSummary").textContent="\u7559\u7A7A\u65F6\u5C06\u663E\u793A\u300C"+hd[Or]+"\u300D"}Om.forEach(i=>i.onclick=()=>pd(+i.dataset.tool));A("prefsBtn").onclick=()=>{Rn(),pd(ze.tool),km=Ke?ct.state.rev:null,A("nickname").value=ze.nick,A("goal").value=ze.goal,Dl=ze.avatar,ks=ze.pet,Bl="",Bm(A("avatars"),Ul,nr(),Dl,i=>{Dl=i}),zm(Bi(Mn(Ie).total)),A("range").value=ze.range,ko.forEach((i,e)=>A(i).checked=ze.flags[e]),A("prefError").textContent="",zl||(A("prefNote").textContent=Yw),A("prefs").showModal(),A("prefs").scrollTop=0};A("editProfile").onsubmit=async i=>{i.preventDefault();let e={...ze,nick:A("nickname").value,goal:A("goal").value,avatar:Dl,pet:ks,tool:Or,flags:ko.map(t=>A(t).checked),range:A("range").value};if(!await fd(e,km)){A("prefError").textContent=rr?"\u6682\u672A\u4FDD\u5B58\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5176\u4ED6\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u8BBE\u7F6E\u540E\u518D\u8BD5\u3002";return}A("prefs").close(),mt(!Ke&&zl?"\u8BBE\u7F6E\u5DF2\u5E94\u7528\uFF0C\u672C\u9875\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002":Ue?"\u81EA\u4E60\u8BBE\u7F6E\u5DF2\u4FDD\u5B58":"\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9009\u4E2A\u7A7A\u5EA7\u770B\u770B\u81EA\u5DF1\u5427\u3002",2500)};A("range").onchange=()=>{A("range").value!=="none"&&!ko.some(i=>A(i).checked)&&ko.forEach(i=>A(i).checked=!0)};function Vm(){if(Fn)return;let i={...ze,range:ze.range==="none"?ze.lastRange:"none"};ze.flags.slice(0,3).some(Boolean)||(i.flags=[!0,!0,!0,!1]),fd(i,ct?.state?.rev)}A("toggleTags").onclick=Vm;function ql(){sharedTableController?.handleSeatCleared();Ue=null,ad(),ui(!0),on.player.visible=!1,on.tools.visible=!1,qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u9009\u5EA7\u5165\u5EA7",A("eyes").hidden=!0,A("clock").hidden=!0,Nn("overview")}function ui(i=!1){let e=Date.now(),t=Mn(Ie,e),n=t.done;n&&((sharedTableController?sharedTableController.recordCompletion(Ie):sharedTableCompletedTimers.push({...Ie})),Oi(Rs(Ie,e)),t=Mn(Ie,e),Ke&&setTimeout($l,0),A("confirm").open&&A("confirm").close());studyDiary&&studyDiary.synchronize();let r=Ie.duration?(t.running?"\u6682\u505C ":"\u7EE7\u7EED ")+Ci(t.left,!1):"\u5F00\u59CB\u4E13\u6CE8";bm!==r&&(bm=r,A("pause").innerHTML=Mm("focusIcon")+r,document.title=Ie.duration?r.slice(3)+" \xB7 \u71D5\u56ED\u540C\u684C":"\u71D5\u56ED\u540C\u684C \xB7 \u9633\u5149\u5927\u5385 3D");let s=[Math.floor(e/1e3),Math.floor(t.elapsed/1e3),Math.floor(t.total/1e3)].join("-");if(!i&&s===wm)return;wm=s;let o=Bi(t.total);o.level!==Ls||i?(on.switchTool(ze.tool,ze.avatar,ze.pet,o.level),Ls&&o.level>Ls&&ze.pet!==-1?mt((n?"\u672C\u8F6E\u5B8C\u6210 \xB7 ":"")+di[ze.pet]+"\u5347\u5230 Lv."+o.level+"\uFF0C\u89E3\u9501"+zs[o.level]+"\uFF01",5200):n&&mt("\u672C\u8F6E\u5B8C\u6210\uFF01\u5DF2\u83B7\u5F97 "+o.xp+" \u70B9\u603B\u7ECF\u9A8C\u3002",4600),Ls!==o.level&&(qt.shadowMap.needsUpdate=!0),Ls=o.level):n&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF01",4600),A("roundTime").textContent=Ci(t.elapsed),A("prefs").open&&zm(o),A("account").open&&Ke&&Gm(),Hl.update(ze,Wl(),t,!!Ie.duration&&!t.running)}A("pause").onclick=async()=>{if(!Fn){if(!Ie.duration){A("activity").value="",A("focusError").textContent="",recallBridge.bookmark(),pd(ze.tool),A("pauseHint").textContent=zo?"\u5207\u51FA\u9875\u9762\u6216\u9501\u5C4F\u4F1A\u81EA\u52A8\u6682\u505C\uFF0C\u56DE\u6765\u540E\u70B9\u300C\u7EE7\u7EED\u300D\u3002":"\u6BCF\u4E13\u6CE8\u6EE1 1 \u5206\u949F\uFF0C\u80A9\u5BA0\u5C31\u83B7\u5F97 1 \u70B9\u7ECF\u9A8C\u3002",A("focus").showModal(),A("activity").focus();return}if(Mn(Ie).done){ui(!0);return}if(Ke){await qo(Ie.deadline?"pause":"resume");return}Oi(Rl(Ie)),ui(!0),Ni()}};A("focusForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!Ue||Ie.duration)return;let e=Number(A("duration").value),t=Fl(A("activity").value,24)||hd[Or];if(Ke){recallBridge.setStarting(!0);let recallStarted=false;try{recallStarted=await qo("begin",{task:t,minutes:e,tool:Or,seat:Ue.id});}finally{recallBridge.setStarting(!1);}if(!recallStarted){A("focusError").textContent=rr?"\u6682\u65F6\u65E0\u6CD5\u5F00\u59CB\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5DF2\u540C\u6B65\u53E6\u4E00\u53F0\u8BBE\u5907\u7684\u8FDB\u5EA6\u3002";return}}else studyDiary&&studyDiary.prepareStart(t,Or,Ue.id),Oi({...rm(Ie,Ue.id,e*6e4),task:t}),await fd({...ze,tool:Or});A("focus").close(),mt(!Ke&&zl?"\u8BA1\u65F6\u4E2D\uFF0C\u672C\u9875\u5173\u95ED\u540E\u8BB0\u5F55\u4F1A\u4E22\u5931\u3002":"\u4E13\u6CE8\u5F00\u59CB \xB7 "+t,2800)};A("leave").onclick=()=>{ui(!0),Ie.duration?A("confirm").showModal():Nm()};A("exitSeat").onclick=()=>{A("confirm").close(),Nm()};function Go(i){if(!gf(zo,i,Ie,Ke?ct.state:null))return;let e=Rl(Ie);Ke&&e.duration&&ct.hide(e.remaining),Oi(e),ui(!0),Ni()}function Hm(){if(document.hidden){Go(!0);return}ui(!0),$l()}document.addEventListener("visibilitychange",Hm);document.addEventListener("freeze",()=>Go(!0));window.addEventListener("pagehide",()=>Go(!0));window.addEventListener("pageshow",i=>{i.persisted&&Hm()});window.addEventListener("storage",i=>{Ke||(i.key===Gl&&(ze=Vo(),Ho(),Ni()),i.key===ud&&!je&&(Ie=dd(),Xl(),ui(!0)))});function Xl(){if(!je&&Ie.duration&&!Ue){let i=Ke?Fo("yanyuan.seat."+ct.id):null;Vl(vm.find(e=>e.id===(i||Ie.seat))||vm[0])}!Ie.duration&&A("confirm").open&&A("confirm").close(),Ie.duration&&A("focus").open&&A("focus").close()}function Gm(){let i=Mn(Ie),e=Bi(i.total);A("accountAvatar").src=nr()[ze.avatar],A("authName").textContent=ct.name,A("authTime").textContent="\u4F19\u4F34 Lv."+e.level+" \xB7 "+e.xp+" \u70B9\u7ECF\u9A8C",A("syncLabel").textContent=rr?"\u8FDE\u63A5\u5F02\u5E38\uFF0C\u6B63\u5728\u91CD\u8BD5":"\u5DF2\u540C\u6B65 \xB7 "+(Ie.duration?Ie.deadline?ct.state.mine?"\u672C\u673A\u8BA1\u65F6\u4E2D":"\u5176\u4ED6\u8BBE\u5907\u8BA1\u65F6\u4E2D":"\u5DF2\u6682\u505C":"\u6682\u65E0\u8FDB\u884C\u4E2D\u7684\u4E13\u6CE8"),A("activeSummary").textContent=Ie.duration?Wl()+" \xB7 \u5269\u4F59 "+Ci(i.left,!1):"\u5165\u5EA7\u540E\u70B9\u300C\u5F00\u59CB\u4E13\u6CE8\u300D\u586B\u5199\u672C\u8F6E\u4EFB\u52A1\u3002"}function Wo(){A("accountText").textContent=Ke?"\u6211\u7684":"\u767B\u5F55",A("accountBtn").title=Ke?"\u6211\u7684\u8D26\u53F7":"\u767B\u5F55\u6216\u6CE8\u518C",A("accountBtn").setAttribute("aria-label",Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u767B\u5F55"),A("accountBtn").classList.toggle("synced",Ke),A("accountBtn").classList.toggle("problem",rr),A("accountTitle").textContent=Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u540C\u6B65",A("accessForm").hidden=Ke,A("signedPanel").hidden=!Ke,Ke&&A("account").open&&Gm(),futureLetterController?.refresh()}function ir(i){Fn=i;for(let e of["submitAccess","forceSync","signout","loginMode","registerMode","pause","begin","savePrefs","leave","exitSeat","toggleTags"])A(e).disabled=i;A("connect").disabled=i||On,A("submitAccess").disabled=i||!ct}function md(i){let e=ze,t=Ie;ze=Vo(i.prefs),Ie=_f(i),rr=!1;studyDiary&&studyDiary.synchronize(t,true,true);if(recallReady){recallBridge.beforeAccount(recallBridge.login?null:t);recallBridge.account(i);}(e.avatar!==ze.avatar||e.tool!==ze.tool||e.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),Ie.duration&&zo&&document.hidden&&Go(!0),Xl(),Ho(),Wo(),t.duration&&!Ie.duration&&t.deadline&&Mn(t).left<2e3&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF0C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65\u3002",4e3)}function Wm(){sharedTableController?.prepareAccountSwitch();Yl.reset(),je&&(je.stop(),je=null,ql(),Oo(null),A("liveDialog").open&&A("liveDialog").close());for(let i of["focus","prefs","confirm","card"])A(i).open&&A(i).close();if(recallReady)recallBridge.reset();Ls=0,Bl="",rr=!1,qt.shadowMap.needsUpdate=!0}async function qm(i=!1){let importedMilliseconds=i?Ie.total:0,e=await ct.send("init",i?{prefs:ze,importMs:importedMilliseconds}:{},!document.hidden);Ie.deadline&&Oi(Rl(Ie)),Wm(),Ke=!0,id(),Ue&&Fs("yanyuan.seat."+ct.id,Ue.id);studyDiary&&studyDiary.prepareImport(importedMilliseconds);recallBridge.login=!0;try{md(e)}finally{recallBridge.login=!1}Yl.arrival(null,!0)}async function qo(i,e={}){if(!Ke||Fn)return!1;ir(!0);try{let t=await ct.send(i,{rev:ct.state.rev,...e},!document.hidden);if(studyDiary&&i==="begin"&&t.code==="ok")studyDiary.prepareStart(e.task,e.tool,e.seat);try{md(t)}finally{studyDiary&&studyDiary.cancelStart()}return Ni(),t.code!=="ok"?(mt("\u53E6\u4E00\u53F0\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u5DF2\u540C\u6B65\u6700\u65B0\u8FDB\u5EA6\u3002"),!1):!0}catch(t){return rr=!0,Wo(),mt(t.message==="expired"?"\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002":"\u672A\u6536\u5230\u540C\u6B65\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"),!1}finally{ir(!1)}}async function $l(){if(!Ke||Gh||Fn||document.hidden)return;let i=ct.serial;Gh=!0;try{let e=await ct.send("read");Ke&&ct.serial===i&&!Fn&&md(e)}catch(e){Ke&&ct.serial===i&&(rr=!0,Wo(),e.message==="expired"&&(A("accountHint").textContent="\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002"))}finally{Gh=!1}}function gd(i){Lo=i,A("loginMode").classList.toggle("selected",!i),A("registerMode").classList.toggle("selected",i),A("signupFields").hidden=!i,A("confirmPassword").required=i,A("accountPassword").autocomplete=i?"new-password":"current-password",A("accountPassword").placeholder=i?"\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u5EFA\u8BAE\u4F7F\u7528\u72EC\u7ACB\u5BC6\u7801":"\u8F93\u5165\u8D26\u53F7\u5BC6\u7801",A("submitAccess").textContent=i?"\u6CE8\u518C\u5E76\u767B\u5F55":"\u767B\u5F55\u5E76\u540C\u6B65",A("accountHint").textContent=ct?"":"\u8BF7\u4F7F\u7528 HTTPS \u7F51\u9875\u5E76\u5141\u8BB8\u6807\u7B7E\u9875\u5B58\u50A8\uFF0C\u5F53\u524D\u53EF\u7528\u8BBF\u5BA2\u6A21\u5F0F\u3002",A("submitAccess").disabled=Fn||!ct}A("loginMode").onclick=()=>gd(!1);A("registerMode").onclick=()=>gd(!0);A("accountBtn").onclick=()=>{Rn(),gd(!1),A("account").showModal(),Wo(),Ke&&$l()};A("account").onclose=()=>{A("accessForm").reset()};A("accessForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!ct||Ke||On||An)return;let e=A("accountName").value.trim().toLowerCase(),t=A("accountPassword").value,n=Lo&&A("importLocal").checked,r=A("accountHint");if(!ma(e)){r.textContent="\u8BF7\u586B\u5199\u6709\u6548\u7684\u90AE\u7BB1\u5730\u5740\u3002";return}if(Lo&&(!t.trim()||t.length<10||new TextEncoder().encode(t).length>72)){r.textContent="\u5BC6\u7801\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u6700\u591A 72 \u5B57\u8282\u3002";return}if(Lo&&t!==A("confirmPassword").value){r.textContent="\u4E24\u6B21\u5BC6\u7801\u4E0D\u4E00\u81F4\u3002";return}ir(!0),r.textContent="\u6B63\u5728\u8FDE\u63A5\u2026";try{await ct.sign(e,t,Lo),await qm(n),r.textContent="",A("accessForm").reset(),mt("\u5DF2\u767B\u5F55 \xB7 \u4E2A\u4EBA\u8BBE\u7F6E\u548C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65")}catch(s){ct.id&&!Ke&&await ct.logout().catch(()=>{});let o={login:"\u90AE\u7BB1\u6216\u5BC6\u7801\u6709\u8BEF\u3002",unavailable:"\u6B64\u90AE\u7BB1\u65E0\u6CD5\u518D\u6B21\u6CE8\u518C\uFF0C\u8BF7\u5C1D\u8BD5\u767B\u5F55\u3002",weak:"\u8BF7\u4F7F\u7528\u66F4\u5F3A\u7684\u5BC6\u7801\u3002",created:"\u6CE8\u518C\u6210\u529F\uFF0C\u8BF7\u5207\u6362\u5230\u767B\u5F55\u540E\u91CD\u8BD5\u3002",limit:"\u5C1D\u8BD5\u6B21\u6570\u8F83\u591A\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",invalid:"\u8BF7\u68C0\u67E5\u90AE\u7BB1\u548C\u5BC6\u7801\u683C\u5F0F\u3002"};r.textContent=o[s.message]||"\u6682\u65F6\u65E0\u6CD5\u540C\u6B65\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"}finally{ir(!1)}};A("forceSync").onclick=async()=>{await qo("read")&&(A("accountHint").textContent="\u5DF2\u66F4\u65B0\u81F3\u6700\u65B0\u8FDB\u5EA6\u3002")};A("signout").onclick=async()=>{if(!(!Ke||Fn||On||An)){ir(!0),zo&&Go(!0),Wm(),Ke=!1,id(),ze=Vo(),Ie=dd(),Xl(),Ho(),Wo();for(let i of["authName","authTime","syncLabel","activeSummary","cardName","cardTask","goalValue"])A(i).textContent="";for(let i of["goal","nickname","activity"])A(i).value="";A("account").close();try{await ct.logout()}catch{mt("\u672C\u673A\u5DF2\u9000\u51FA\uFF0C\u7F51\u7EDC\u5F02\u5E38\uFF0C\u8BF7\u7A0D\u540E\u68C0\u67E5\u5176\u4ED6\u8BBE\u5907\u3002")}finally{ir(!1)}}};A("myCard").onclick=()=>{A("account").close(),Xm(Ue,!0)};A("editCard").onclick=()=>{A("card").close(),A("prefsBtn").click()};async function Xm(i,e=i===Ue){let t=++xm,n=je,r=!e&&!je,s=e?ze:r?Hl.simInfo(i):Ui.find(f=>f.id===i.id);if(!s)return;let o=Bi(Mn(Ie).total),{pet:a,level:l}=e?{pet:ze.pet,level:o.level}:r?Yo(i.index):s,c=e?Mn(Ie).elapsed:s.elapsed;A("cardName").textContent=s.nick||"\u540C\u5B66",A("cardSeat").textContent=(i?i.id+" \u5EA7 \xB7 "+getTableTheme(i.table).name+" \xB7 ":"")+(e?"\u6211":r?"\u6A21\u62DF\u540C\u5B66":"\u5728\u7EBF\u540C\u5B66"),A("cardPortrait").hidden=r,r||(A("cardPortrait").src=nr()[s.avatar||0]),A("cardTime").textContent=c==null||e&&!Ie.duration?"":"\u672C\u8F6E\u5DF2\u4E13\u6CE8 "+Ci(c);let u=!!di[a];A("cardPet").hidden=!u,u&&(A("cardPet").querySelector("img").src=nr(l||1)[a],A("cardPet").querySelector("span").textContent=di[a]+" \xB7 Lv."+(l||1)+" "+zs[(l||1)-1]+(e?" \xB7 "+o.xp+" \u70B9\u7ECF\u9A8C":""));let h=e?Wl():s.task;A("cardTask").textContent=h?"\u672C\u8F6E\u4EFB\u52A1\u3000"+h:"",A("editCard").hidden=!e,recallBridge.profile(e),Yl.card(!e&&!r?s:null);let d=A("goalValue");if(d.textContent=e?ze.goal||"\u8FD8\u6CA1\u6709\u8BBE\u7F6E\u76EE\u6807":r?["\u6BCF\u5468\u8BFB\u4E00\u672C\u4E66","\u575A\u6301\u6BCF\u5929\u81EA\u4E60","\u5B8C\u6210\u8FD9\u5B66\u671F\u7684\u8BFE\u7A0B\u9879\u76EE"][i.index%3]:n?.mine?"\u6B63\u5728\u67E5\u770B\u2026":"\u5165\u5EA7\u540E\u53EF\u67E5\u770B\u5BF9\u65B9\u5206\u4EAB\u7684\u76EE\u6807",Rn(),A("card").showModal(),!e&&n?.mine){let f=await Ko(n.token,"card",i.id).catch(()=>null);t===xm&&A("card").open&&je===n&&(d.textContent=f?f.goal||"\u5BF9\u65B9\u672A\u5206\u4EAB\u76EE\u6807":"\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u76EE\u6807")}}var Yl=Ad({session:()=>Ke?{cloud:ct,guest:je?.mine?je.token:null}:null,portrait:i=>nr()[i]||nr()[0]});var futureLetterRestoring=!!ct;
 var futureLetterController=(()=>{
 /** Create and manage private bookmark letters for the current guest or account. */
 const findElement=identifier=>document.getElementById(identifier);
@@ -6249,6 +6326,572 @@ studyDiary=createStudyDiary({
  /** Settle the existing timer before displaying the diary. */
  refreshTimer(){ui(true);}
 });
+
+/* Private recall notes and review cards. Stored separately from existing profiles and timers. */
+var recallReady=false,recallBridge={};
+(function initializeRecallNotes(){
+  const RECALL_PREFIX="yanyuan.recall.v1.";
+  const RECALL_LIMIT=200;
+  const recallCache=new Map();
+  const recallUnpersisted=new Set();
+  const recallCorrupt=new Set();
+  let recallEditor=null;
+  let recallIndex=0;
+  let recallOwner=null;
+  let recallSignature="";
+  let recallStarting=false;
+
+  /** Return the storage key for the current guest or signed-in account. */
+  function getRecallOwner(){
+    return RECALL_PREFIX+(Ke&&ct?.id?"user."+ct.id:"guest");
+  }
+
+  /** Normalize goals and tasks for matching across sessions. */
+  function normalizeRecallText(value){
+    return typeof value==="string"?value.trim().normalize("NFKC").replace(/\s+/g," ").toLowerCase():"";
+  }
+
+  /** Create an empty collection of recall notes. */
+  function createEmptyRecallState(){
+    return {active:null,pending:[],cards:[],lastEnded:null,awaitingServer:null};
+  }
+
+  /** Check whether a stored recall entry has the required fields. */
+  function isRecallEntry(entry){
+    return !!entry&&typeof entry==="object"&&typeof entry.id==="string"&&typeof entry.goal==="string"&&typeof entry.task==="string";
+  }
+
+  /** Load recall notes, preserving unreadable stored data and supporting memory-only use. */
+  function loadRecallState(owner=getRecallOwner(),refresh=false){
+    if(recallUnpersisted.has(owner))return recallCache.get(owner);
+    if(!refresh&&recallCache.has(owner))return recallCache.get(owner);
+    let state=createEmptyRecallState();
+    try{
+      const raw=localStorage.getItem(owner);
+      if(raw!==null){
+        try{
+          const parsed=JSON.parse(raw);
+          if(!parsed||typeof parsed!=="object"||!Array.isArray(parsed.cards)||!Array.isArray(parsed.pending))throw Error("invalid");
+          state={
+            active:isRecallEntry(parsed.active)?parsed.active:null,
+            pending:parsed.pending.filter(isRecallEntry),
+            cards:parsed.cards.filter(entry=>isRecallEntry(entry)&&typeof entry.content==="string"),
+            lastEnded:typeof parsed.lastEnded==="string"?parsed.lastEnded:null,
+            awaitingServer:typeof parsed.awaitingServer==="string"?parsed.awaitingServer:null
+          };
+          recallCorrupt.delete(owner);
+        }catch{
+          recallCorrupt.add(owner);
+        }
+      }
+    }catch{
+      recallUnpersisted.add(owner);
+      state=recallCache.get(owner)||state;
+    }
+    recallCache.set(owner,state);
+    return state;
+  }
+
+  /** Persist a recall collection without changing existing profile or timer data. */
+  function saveRecallState(state,owner=getRecallOwner()){
+    recallCache.set(owner,state);
+    if(recallCorrupt.has(owner)){
+      recallUnpersisted.add(owner);
+      return false;
+    }
+    try{
+      localStorage.setItem(owner,JSON.stringify(state));
+      recallUnpersisted.delete(owner);
+      return true;
+    }catch{
+      recallUnpersisted.add(owner);
+      return false;
+    }
+  }
+
+  /** Apply a change to the latest stored collection for one owner. */
+  function updateRecallState(change,owner=getRecallOwner()){
+    const state=JSON.parse(JSON.stringify(loadRecallState(owner,true)));
+    const result=change(state);
+    if(result===false)return true;
+    const saved=saveRecallState(state,owner);
+    recallSignature="";
+    return saved;
+  }
+
+  /** Identify a timer session across pauses, seat changes, and account synchronization. */
+  function getRecallFingerprint(timer){
+    return JSON.stringify([timer.id??timer.roundId??null,timer.total??0,timer.duration??0,timer.task??""]);
+  }
+
+  /** Create a unique identifier for a recall entry. */
+  function createRecallId(){
+    return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+  }
+
+  /** Capture the timing needed to determine whether a session completed. */
+  function getRecallTiming(timer){
+    return {deadline:Number(timer.deadline)||0,duration:Number(timer.duration)||0,baseTotal:Number(timer.total)||0};
+  }
+
+  /** Capture the goal, task, and timing associated with a focus session. */
+  function createRecallSession(timer){
+    return {id:createRecallId(),goal:ze.goal||"",task:timer.task||hd[ze.tool]||"专注学习",fingerprint:getRecallFingerprint(timer),...getRecallTiming(timer)};
+  }
+
+  /** Persist changes to an active session's timing after pausing, resuming, or synchronizing. */
+  function updateRecallTiming(timer){
+    const active=loadRecallState().active;
+    if(!active||active.fingerprint!==getRecallFingerprint(timer))return;
+    const timing=getRecallTiming(timer);
+    const deadlineChanged=!!active.deadline!==!!timing.deadline||Math.abs((active.deadline||0)-timing.deadline)>1000;
+    if(!deadlineChanged&&active.duration===timing.duration&&active.baseTotal===timing.baseTotal)return;
+    updateRecallState(state=>{
+      if(!state.active)return false;
+      Object.assign(state.active,timing);
+    });
+  }
+
+  /** Move an active session into the optional notes waiting to be written. */
+  function finishRecallSession(state,session,completed){
+    state.pending.push({id:session.id,goal:session.goal,task:session.task,endedAt:Date.now(),completed:!!completed,draft:""});
+    state.lastEnded=session.fingerprint;
+    state.active=null;
+  }
+
+  /** Determine whether a synchronized account session completed, including while offline. */
+  function hasRecallAccountSessionCompleted(session){
+    if(session.completed||recallPreviousCompleted)return true;
+    if(session.duration>0&&Number.isFinite(session.baseTotal)&&Number.isFinite(Ie.total)){
+      if(Ie.total>=session.baseTotal+session.duration)return true;
+    }
+    return !!session.deadline&&Date.now()>=session.deadline;
+  }
+
+  /** Record transitions made by the local focus timer. */
+  recallBridge.transition=function recordRecallTransition(previous,next){
+    if(!!previous.duration===!!next.duration){
+      if(next.duration)updateRecallTiming(next);
+      return;
+    }
+    updateRecallState(state=>{
+      if(next.duration){
+        if(state.active)finishRecallSession(state,state.active,false);
+        state.active=createRecallSession(next);
+        state.awaitingServer=null;
+      }else{
+        const fingerprint=getRecallFingerprint(previous);
+        if(!state.active&&state.lastEnded===fingerprint)return false;
+        const session=state.active||createRecallSession(previous);
+        finishRecallSession(state,session,Mn(previous).done);
+        if(Ke)state.awaitingServer=fingerprint;
+      }
+    });
+    renderRecallNotes();
+  };
+
+  /** Synchronize recall notes with a signed-in account's focus session. */
+  recallBridge.account=function syncRecallAccount(response){
+    const owner=getRecallOwner();
+    const current=loadRecallState(owner,true);
+    const active=!!Ie.duration;
+    const fingerprint=active?getRecallFingerprint(Ie):null;
+    const started=recallStarting&&response?.code==="ok";
+    if(active&&!started&&!current.active&&current.awaitingServer===fingerprint){
+      renderRecallNotes();
+      return;
+    }
+    if(active&&current.active&&current.active.fingerprint===fingerprint){
+      updateRecallTiming(Ie);
+      renderRecallNotes();
+      return;
+    }
+    if(!active&&!current.active){
+      if(current.awaitingServer)updateRecallState(state=>{state.awaitingServer=null;},owner);
+      renderRecallNotes();
+      return;
+    }
+    updateRecallState(state=>{
+      if(state.active){
+        finishRecallSession(state,state.active,hasRecallAccountSessionCompleted(state.active));
+      }
+      state.awaitingServer=null;
+      if(active)state.active=createRecallSession(Ie);
+    },owner);
+    renderRecallNotes();
+  };
+
+  let recallPreviousCompleted=false;
+  /** Remember whether the previous account timer had reached its end. */
+  recallBridge.beforeAccount=function captureRecallAccountEnd(previous){
+    recallPreviousCompleted=!!(Ke&&previous?.duration&&previous.deadline&&previous.deadline-Date.now()<2000);
+  };
+
+  /** Mark an explicitly requested account session so it is treated as a new round. */
+  recallBridge.setStarting=function setRecallStarting(value){
+    recallStarting=value;
+  };
+
+  /** Find the most recent note relevant to the next focus session. */
+  function findRecallBookmark(task=""){
+    const cards=loadRecallState().cards;
+    const goal=normalizeRecallText(ze.goal);
+    const matching=cards.filter(card=>normalizeRecallText(card.goal)===goal);
+    if(!goal&&normalizeRecallText(task)){
+      const taskMatch=[...matching].reverse().find(card=>normalizeRecallText(card.task)===normalizeRecallText(task));
+      if(taskMatch)return taskMatch;
+    }
+    return matching.length?matching[matching.length-1]:null;
+  }
+
+  /** Display the previous note when preparing to start another focus session. */
+  function renderRecallBookmark(){
+    const card=findRecallBookmark(A("activity").value);
+    A("recallBookmark").hidden=!card;
+    if(card){
+      A("recallBookmarkTitle").textContent="上次的书签 · "+(card.goal||card.task);
+      A("recallBookmarkText").textContent=card.content;
+      A("recallReuse").hidden=A("activity").value===card.task;
+    }
+  }
+  recallBridge.bookmark=renderRecallBookmark;
+
+  /** Show private recall information only on the current user's profile card. */
+  recallBridge.profile=function renderRecallProfile(own){
+    A("cardRecallBtn").hidden=!own;
+    const card=own?findRecallBookmark():null;
+    A("recallCardBookmark").hidden=!card;
+    A("recallCardBookmarkTitle").textContent=card?"上次的书签 · "+(card.goal||card.task):"";
+    A("recallCardBookmarkText").textContent=card?card.content:"";
+  };
+
+  /** Return cards in newest-first order for the selected review filter. */
+  function listRecallCards(){
+    const cards=[...loadRecallState().cards].reverse();
+    if(A("recallFilter").value==="current"){
+      const goal=normalizeRecallText(ze.goal);
+      return cards.filter(card=>normalizeRecallText(card.goal)===goal);
+    }
+    return cards;
+  }
+
+  /** Format a saved timestamp for display. */
+  function formatRecallDate(timestamp){
+    const date=new Date(timestamp);
+    return Number.isNaN(date.getTime())?"":date.toLocaleString("zh-CN",{year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  }
+
+  /** Render the saved card currently selected for review. */
+  function renderRecallCards(){
+    const state=loadRecallState();
+    const cards=listRecallCards();
+    recallIndex=Math.max(0,Math.min(recallIndex,cards.length-1));
+    const card=cards[recallIndex];
+    A("recallEmpty").hidden=!!card;
+    A("recallEmpty").textContent=state.cards.length?"当前目标还没有复习卡片，可以切换到「全部卡片」查看。":"还没有复习卡片。完成一轮专注后，可以记下自己的回忆。";
+    A("recallCard").hidden=!card;
+    A("recallNavigation").hidden=!card;
+    A("recallPosition").textContent=card?(recallIndex+1)+" / "+cards.length:"0 张";
+    A("recallDeleteConfirm").hidden=true;
+    if(card){
+      A("recallCardGoal").textContent=card.goal?"目标 · "+card.goal:"未设置目标";
+      A("recallCardContent").textContent=card.content;
+      A("recallCardMeta").textContent=[card.task,formatRecallDate(card.createdAt),card.completed===false?"提前结束":""].filter(Boolean).join(" · ");
+      A("recallPrevious").disabled=recallIndex===0;
+      A("recallNext").disabled=recallIndex===cards.length-1;
+    }
+    const pending=state.pending[state.pending.length-1];
+    A("recallPendingBar").hidden=!pending;
+    if(pending)A("recallPendingText").textContent="还有 "+state.pending.length+" 轮专注可以记录";
+    renderRecallStorage();
+  }
+
+  /** Explain where private notes are stored and warn about storage failures. */
+  function renderRecallStorage(){
+    const owner=getRecallOwner();
+    A("recallStorage").textContent=recallCorrupt.has(owner)?
+      "当前浏览器中的复习卡片数据无法读取，原数据已保留。新记录仅在本页有效。":
+      recallUnpersisted.has(owner)?"浏览器无法保存复习卡片，当前记录仅在本页有效。":
+      "仅自己可见，保存在当前浏览器中。"+(Ke?"访客和不同账号的卡片分别保存。":"");
+  }
+
+  /** Open the recall dialog, replacing another open dialog if necessary. */
+  function showRecallDialog(){
+    if(Fn)return;
+    for(const id of ["focus","card"])if(A(id).open)A(id).close();
+    A("recallError").textContent="";
+    renderRecallStorage();
+    if(!A("recallDialog").open)A("recallDialog").showModal();
+  }
+
+  /** Open the review card browser. */
+  function openRecallCards(filter="all"){
+    if(Fn)return;
+    recallEditor=null;
+    recallIndex=0;
+    A("recallFilter").value=filter;
+    A("recallTitle").textContent="复习卡片";
+    A("recallForm").hidden=true;
+    A("recallBrowse").hidden=false;
+    renderRecallCards();
+    showRecallDialog();
+  }
+
+  /** Open the editor for a pending session or an existing review card. */
+  function openRecallEditor(entry,editing=false){
+    if(!entry||Fn)return;
+    recallEditor={owner:getRecallOwner(),id:entry.id,editing};
+    A("recallTitle").textContent=editing?"编辑复习卡片":"记录这一轮";
+    A("recallBrowse").hidden=true;
+    A("recallForm").hidden=false;
+    A("recallFormContext").textContent=(entry.goal?"目标 · "+entry.goal+"　":"")+"本轮任务 · "+entry.task;
+    A("recallInput").value=editing?entry.content:(entry.draft||"");
+    A("recallCount").textContent=A("recallInput").value.length+" / "+RECALL_LIMIT;
+    A("recallFormSkip").textContent=editing?"取消":"跳过";
+    showRecallDialog();
+    A("recallInput").focus();
+  }
+
+  /** Return the latest session waiting for an optional note. */
+  function getLatestRecallPending(){
+    const pending=loadRecallState().pending;
+    return pending[pending.length-1]||null;
+  }
+
+  /** Discard one pending note without creating a review card. */
+  function skipRecallNote(id){
+    const saved=updateRecallState(state=>{
+      state.pending=state.pending.filter(entry=>entry.id!==id);
+    });
+    renderRecallNotes();
+    if(!saved)mt("浏览器无法保存更改，本次更改仅在本页有效。",3500);
+  }
+
+  /** Check that an editor still belongs to the current user. */
+  function isRecallEditorValid(){
+    return !!recallEditor&&recallEditor.owner===getRecallOwner()&&!Fn;
+  }
+
+  A("recallBtn").onclick=()=>openRecallCards();
+  A("recallPromptBrowse").onclick=()=>openRecallCards();
+  A("recallWrite").onclick=()=>openRecallEditor(getLatestRecallPending());
+  A("recallResume").onclick=()=>openRecallEditor(getLatestRecallPending());
+  A("recallSkip").onclick=()=>{
+    const pending=getLatestRecallPending();
+    if(pending)skipRecallNote(pending.id);
+  };
+  A("cardRecallBtn").onclick=()=>openRecallCards();
+  A("activity").addEventListener("input",renderRecallBookmark);
+  A("recallReuse").onclick=()=>{
+    const card=findRecallBookmark(A("activity").value);
+    if(card){
+      A("activity").value=card.task;
+      renderRecallBookmark();
+      A("activity").focus();
+    }
+  };
+  A("recallInput").addEventListener("input",()=>{
+    const value=A("recallInput").value;
+    A("recallCount").textContent=value.length+" / "+RECALL_LIMIT;
+    A("recallError").textContent="";
+    if(isRecallEditorValid()&&!recallEditor.editing){
+      const id=recallEditor.id;
+      updateRecallState(state=>{
+        const pending=state.pending.find(entry=>entry.id===id);
+        if(!pending)return false;
+        pending.draft=value.slice(0,RECALL_LIMIT);
+      },recallEditor.owner);
+      renderRecallStorage();
+    }
+  });
+  A("recallForm").onsubmit=event=>{
+    event.preventDefault();
+    if(!isRecallEditorValid())return;
+    const content=A("recallInput").value.trim().slice(0,RECALL_LIMIT);
+    if(!content){
+      A("recallError").textContent="请写下一句话，或选择跳过。";
+      A("recallInput").focus();
+      return;
+    }
+    const editor={...recallEditor};
+    let missing=false;
+    const saved=updateRecallState(state=>{
+      if(editor.editing){
+        const card=state.cards.find(entry=>entry.id===editor.id);
+        if(!card){missing=true;return false;}
+        card.content=content;
+      }else{
+        const pending=state.pending.find(entry=>entry.id===editor.id);
+        if(!pending){missing=true;return false;}
+        state.cards.push({id:pending.id,goal:pending.goal,task:pending.task,content,createdAt:Date.now(),completed:pending.completed!==false});
+        state.pending=state.pending.filter(entry=>entry.id!==pending.id);
+      }
+    },editor.owner);
+    if(missing){
+      A("recallError").textContent="这条记录已在其他页面处理，请关闭后重新查看。";
+      return;
+    }
+    recallEditor=null;
+    renderRecallNotes();
+    if(editor.editing){
+      const selected=recallIndex;
+      openRecallCards(A("recallFilter").value);
+      recallIndex=selected;
+      renderRecallCards();
+    }else{
+      A("recallDialog").close();
+    }
+    mt(saved?"已保存为复习卡片":"卡片已保留在本页，浏览器无法持久保存。",3000);
+  };
+  A("recallFormSkip").onclick=()=>{
+    if(!isRecallEditorValid())return;
+    if(recallEditor.editing){
+      const selected=recallIndex;
+      openRecallCards(A("recallFilter").value);
+      recallIndex=selected;
+      renderRecallCards();
+    }else{
+      skipRecallNote(recallEditor.id);
+      A("recallDialog").close();
+    }
+    recallEditor=null;
+  };
+
+  /** Move through review cards by the given offset. */
+  function moveRecallCard(offset){
+    recallIndex+=offset;
+    renderRecallCards();
+  }
+  A("recallPrevious").onclick=()=>moveRecallCard(-1);
+  A("recallNext").onclick=()=>moveRecallCard(1);
+  A("recallFilter").onchange=()=>{recallIndex=0;renderRecallCards();};
+  A("recallEdit").onclick=()=>openRecallEditor(listRecallCards()[recallIndex],true);
+  A("recallDelete").onclick=()=>{A("recallDeleteConfirm").hidden=false;};
+  A("recallDeleteCancel").onclick=()=>{A("recallDeleteConfirm").hidden=true;};
+  A("recallDeleteYes").onclick=()=>{
+    const card=listRecallCards()[recallIndex];
+    if(!card||Fn)return;
+    const saved=updateRecallState(state=>{state.cards=state.cards.filter(entry=>entry.id!==card.id);});
+    renderRecallCards();
+    renderRecallNotes();
+    if(!saved)mt("浏览器无法保存更改，本次更改仅在本页有效。",3500);
+  };
+  A("recallDialog").addEventListener("keydown",event=>{
+    if(A("recallBrowse").hidden||event.target.matches("input,textarea,select"))return;
+    if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+      event.preventDefault();
+      moveRecallCard(event.key==="ArrowLeft"?-1:1);
+    }
+  });
+
+  const recallTexture=En(256,256,(context,width,height)=>{
+    context.fillStyle="#ffe99e";
+    context.fillRect(0,0,width,height);
+    context.fillStyle="#f3d77e";
+    context.fillRect(0,0,width,30);
+    context.fillStyle="#594923";
+    context.textAlign="center";
+    context.font="bold 42px sans-serif";
+    context.fillText("本轮回忆",width/2,112);
+    context.font="28px sans-serif";
+    context.fillText("写下一句话",width/2,164);
+  });
+  const recallGroup=new kt();
+  const recallMesh=new Ot(new vs(.23,.21),new Ri({map:recallTexture,side:2}));
+  recallMesh.rotation.x=-.85;
+  recallMesh.position.set(.32,.88,-.73);
+  recallMesh.name="recall-note";
+  recallGroup.add(recallMesh);
+  recallGroup.visible=false;
+  Di.add(recallGroup);
+
+  /** Determine whether the timer represents a focus session that has not already ended locally. */
+  function isRecallFocusActive(){
+    if(!Ie.duration)return false;
+    if(Ke){
+      const state=loadRecallState();
+      if(!state.active&&state.awaitingServer===getRecallFingerprint(Ie))return false;
+    }
+    return true;
+  }
+
+  /** Update the position and visibility of the note on the user's desk. */
+  recallBridge.layout=function layoutRecallNote(){
+    const visible=!!Ue&&!isRecallFocusActive()&&loadRecallState().pending.length>0;
+    recallGroup.visible=visible;
+    if(visible){
+      recallGroup.position.copy(on.tools.position);
+      recallGroup.rotation.copy(on.tools.rotation);
+    }
+  };
+
+  /** Open the pending note when the user clicks its three-dimensional representation. */
+  recallBridge.click=function clickRecallNote(event){
+    if(!recallGroup.visible||mn)return false;
+    Vh.setFromCamera({x:2*event.clientX/innerWidth-1,y:1-2*event.clientY/innerHeight},pn);
+    if(!Vh.intersectObject(recallMesh,false).length)return false;
+    const pending=getLatestRecallPending();
+    const owner=getRecallOwner();
+    // Open after the current click finishes so it cannot dismiss the new dialog.
+    setTimeout(()=>{
+      if(owner===getRecallOwner()&&pending&&loadRecallState().pending.some(entry=>entry.id===pending.id)&&!document.querySelector("dialog[open]")){
+        openRecallEditor(loadRecallState().pending.find(entry=>entry.id===pending.id));
+      }
+    },0);
+    return true;
+  };
+
+  /** Clear private dialog content before switching between users. */
+  recallBridge.reset=function resetRecallDialogs(){
+    if(A("recallDialog").open)A("recallDialog").close();
+    recallEditor=null;
+    A("recallInput").value="";
+    for(const id of ["recallCardContent","recallCardGoal","recallCardMeta","recallBookmarkText","recallCardBookmarkText","recallFormContext"])A(id).textContent="";
+    recallSignature="";
+  };
+
+  /** Refresh recall controls when the user, timer, goal, or stored notes change. */
+  function renderRecallNotes(force=false){
+    if(!recallReady&&!force)return;
+    const owner=getRecallOwner();
+    if(recallOwner!==null&&recallOwner!==owner)recallBridge.reset();
+    recallOwner=owner;
+    const state=loadRecallState(owner);
+    const signature=JSON.stringify([owner,isRecallFocusActive(),ze.goal,state.pending.map(entry=>entry.id),state.cards.length,Fn]);
+    if(!force&&signature===recallSignature)return;
+    recallSignature=signature;
+    const pending=state.pending[state.pending.length-1];
+    A("recallPrompt").hidden=!pending||isRecallFocusActive();
+    if(pending){
+      A("recallPromptTitle").textContent=pending.completed===false?"给这一轮留张便签":"这一轮结束了";
+      A("recallPromptText").textContent="「"+pending.task+"」— 记下这一轮记住了什么，或下次从哪里继续。";
+    }
+    A("recallPromptBrowse").hidden=!state.cards.length;
+    A("recallBadge").hidden=!state.cards.length;
+    A("recallBadge").textContent=state.cards.length>99?"99+":String(state.cards.length);
+    A("recallBtn").disabled=!!Fn;
+    renderRecallBookmark();
+  }
+
+  window.addEventListener("storage",event=>{
+    if(event.key===null||event.key.startsWith(RECALL_PREFIX)){
+      for(const owner of [...recallCache.keys()]){
+        if((event.key===null||event.key===owner)&&!recallUnpersisted.has(owner))loadRecallState(owner,true);
+      }
+      renderRecallNotes(true);
+      if(A("recallDialog").open&&!A("recallBrowse").hidden)renderRecallCards();
+    }
+  });
+
+  // Capture an existing session from before this feature was installed.
+  if(Ie.duration&&!loadRecallState().active){
+    updateRecallState(state=>{state.active=createRecallSession(Ie);});
+  }
+  recallReady=true;
+  renderRecallNotes(true);
+  setInterval(()=>renderRecallNotes(),300);
+})();
+
 id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>{futureLetterRestoring=false;ir(!1);futureLetterController.finishRestoration()}));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});
 /* Local lighting and ambient sound preferences. */
 (()=>{
@@ -6683,7 +7326,7 @@ setInterval(()=>updateLighting(false),1000);
 updateLighting(true);
 renderSoundControls();
 })();
-var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),sharedTableController?.animate(),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh);}requestAnimationFrame(Kh);
+var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),recallReady&&recallBridge.layout(),on.anim(i/1e3),sharedTableController?.animate(),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh);}requestAnimationFrame(Kh);
 /** Create the shared reading sessions, table decorations, and quiet encouragement controls. */
 function createSharedTableController() {
   const FOCUS_DURATION = 25 * 60 * 1000;
