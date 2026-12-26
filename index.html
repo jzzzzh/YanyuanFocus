@@ -4539,6 +4539,7 @@ void main() {
     }catch{
       try{
         localStorage.setItem(key+".backup."+Date.now(),raw);
+        localStorage.setItem(key,JSON.stringify(createEmptyLibrary()));
         storageWarning="原有书架记录无法读取，已保留备份。";
       }catch{
         storageWarning="原有书架记录无法读取，新的书架记录只在本页有效。";
@@ -4583,6 +4584,10 @@ void main() {
     const minutes=Math.floor(seconds/60);
     const remainder=seconds%60;
     if(!minutes)return remainder+" 秒";
+    if(minutes>=60){
+      const hours=Math.floor(minutes/60);
+      return hours+" 小时"+(minutes%60?" "+minutes%60+" 分钟":"");
+    }
     return remainder?minutes+" 分 "+remainder+" 秒":minutes+" 分钟";
   }
 
@@ -4830,7 +4835,7 @@ void main() {
       <div class="personalBookHeading"><span>长期目标</span><button type="button" id="personalBookEditGoal">修改</button></div>
       <h3 id="personalBookGoal"></h3>
       <p id="personalBookProfileNote"></p>
-      <form id="personalBookGoalForm">
+      <form id="personalBookGoalForm" hidden>
         <label for="personalBookGoalInput">我的长期目标</label>
         <input id="personalBookGoalInput" type="text" maxlength="80" placeholder="例如，读完《乡土中国》" autocomplete="off" required>
         <div class="personalBookActions"><button type="submit" class="primary">保存目标</button><button type="button" id="personalBookCancelGoal">取消</button></div>
@@ -4931,8 +4936,8 @@ void main() {
   /** Add a canvas-based text label to a three-dimensional object. */
   function addLabel(parent,lines,width,height,x,y,z,options={}){
     const canvas=document.createElement("canvas");
-    canvas.width=options.vertical?128:512;
-    canvas.height=options.vertical?512:256;
+    canvas.width=options.vertical?Math.max(64,Math.round(512*width/height)):512;
+    canvas.height=options.vertical?512:Math.max(64,Math.round(512*height/width));
     const context=canvas.getContext("2d");
     context.fillStyle=options.background||"#fffaf0";
     context.fillRect(0,0,canvas.width,canvas.height);
@@ -4941,9 +4946,9 @@ void main() {
     context.textBaseline="middle";
     if(options.vertical){
       const characters=[...lines.join("")].slice(0,8);
-      context.font="bold 65px sans-serif";
+      context.font="bold "+Math.min(90,canvas.width-24)+"px sans-serif";
       characters.forEach((character,index)=>{
-        context.fillText(character,64,65+index*(390/Math.max(characters.length,1)),100);
+        context.fillText(character,canvas.width/2,65+index*(390/Math.max(characters.length,1)),canvas.width-24);
       });
     }else{
       const fontSize=options.fontSize||42;
@@ -5003,8 +5008,9 @@ void main() {
     if(!deskBook.visible)return;
     deskBook.position.copy(on.tools.position);
     deskBook.rotation.copy(on.tools.rotation);
-    deskContent.position.x=ze.tool===1?.36:.35;
-    deskContent.position.z=ze.tool===1?-.37:-.43;
+    deskContent.position.x=ze.tool===1?-.35:.35;
+    deskContent.position.z=-.49;
+    deskContent.rotation.y=ze.tool===1?Math.PI/2-.12:-Math.PI/2+.12;
     const signature=JSON.stringify([owner,goal,state.current]);
     if(signature!==deskSignature){
       deskSignature=signature;
@@ -5023,16 +5029,16 @@ void main() {
     shelfSignature=signature;
     clearGroup(shelfContent);
 
-    addBox(shelfContent,12,.12,8,0,-.12,0,0xcbb795);
-    addBox(shelfContent,3.5,2.85,.12,0,1.4,-.3,0x493c2e);
-    addBox(shelfContent,3.5,2.7,.08,0,1.4,-.22,0x244c40);
+    addBox(shelfContent,40,.12,40,0,-.12,0,0xcbb795);
+    addBox(shelfContent,3.5,2.55,.12,0,1.55,-.3,0x493c2e);
+    addBox(shelfContent,3.5,2.5,.08,0,1.55,-.22,0x244c40);
     for(const x of [-1.75,1.75])addBox(shelfContent,.13,2.95,.65,x,1.43,0,0x805735);
     for(let row=0;row<=2;row++){
       addBox(shelfContent,3.65,.12,.72,0,.35+row*1.22,0,0x9b6d43);
     }
     addBox(shelfContent,3.8,.16,.8,0,2.86,0,0x805735);
     for(const x of [-1.5,1.5])addBox(shelfContent,.18,.35,.5,x,.16,0,0x69472e);
-    addLabel(shelfContent,[getGoal()||"我的个人书架"],2.5,.32,0,2.86,.415,{background:"#244c40",color:"#fff1ce",fontSize:48});
+    addLabel(shelfContent,[getGoal()||"我的个人书架"],2.5,.24,0,3.06,.415,{background:"#244c40",color:"#fff1ce",fontSize:34});
 
     const end=state.books.length-shelfPage*shelfCapacity;
     const start=Math.max(0,end-shelfCapacity);
@@ -5123,8 +5129,8 @@ void main() {
     }
     A("personalBookContent").hidden=!goal;
     const profileNote=A("personalBookProfileNote");
-    profileNote.textContent=goal&&ze.goal!==goal
-      ?(ze.goal?"自习设置中的目标是「"+ze.goal+"」。":"")+"个人书架继续记录这里的长期目标。修改名称会保留已有进度。"
+    profileNote.textContent=goal&&ze.goal&&ze.goal!==goal
+      ?"自习设置中的目标是「"+ze.goal+"」。个人书架继续记录这里的长期目标。修改名称会保留已有进度。"
       :"";
     A("personalBookWarning").textContent=storageWarning;
 
@@ -5287,9 +5293,9 @@ void main() {
     shelfCamera.fov=40;
     const vertical=Math.tan(shelfCamera.fov*Math.PI/360);
     const horizontal=vertical*aspect;
-    const distance=Math.max(3.65/(2*vertical),4.65/(2*horizontal));
-    shelfCamera.position.set(.25,1.65+distance*.19,distance);
-    shelfCamera.lookAt(.25,1.35,.15);
+    const distance=Math.max(4.35/(2*vertical),4.9/(2*horizontal));
+    shelfCamera.position.set(.25,1.85+distance*.19,distance);
+    shelfCamera.lookAt(.25,1.65,.15);
     shelfCamera.updateProjectionMatrix();
 
     qt.setScissorTest(false);
