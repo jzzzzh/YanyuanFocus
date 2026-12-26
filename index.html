@@ -4488,9 +4488,10 @@ let currentView="home";
 let currentLetterId=null;
 let pendingDeleteId=null;
 let lastRenderSignature="";
+let lastListSignature="";
 let dismissedLetters=new Set();
 let storageWarning="";
-let pendingInitialSeating=false;
+const pendingInitialSeating=new Set();
 
 /** Return the storage key belonging to the active guest or signed-in account. */
 function getOwnerKey(){
@@ -4524,31 +4525,88 @@ function formatTimestamp(timestamp){
  return new Date(timestamp).toLocaleString("zh-CN",{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
 }
 
-/** Load letters without changing or discarding stored data when it cannot be read. */
+/** Check whether a stored value is a valid bookmark letter. */
+function isValidLetter(letter){
+ return Boolean(letter&&typeof letter==="object"&&typeof letter.id==="string"&&typeof letter.content==="string"&&Number.isFinite(letter.createdAt)&&Number.isFinite(new Date(letter.createdAt).getTime())&&(letter.condition==="seat"||letter.condition==="date"&&isValidCalendarDate(letter.date)));
+}
+
+/** Return the independent storage key for a letter or one of its state changes. */
+function getLetterStorageKey(owner,kind,letterId){
+ return owner+":"+kind+":"+encodeURIComponent(letterId);
+}
+
+/** Load legacy letters and independent records without discarding unreadable data. */
 function loadLetters(owner=getOwnerKey()){
  try{
   const stored=localStorage.getItem(owner);
-  if(stored===null)return [];
-  const letters=JSON.parse(stored);
-  if(!Array.isArray(letters)||!letters.every(letter=>letter&&typeof letter==="object"&&typeof letter.id==="string"&&typeof letter.content==="string"&&Number.isFinite(letter.createdAt)&&Number.isFinite(new Date(letter.createdAt).getTime())&&(letter.condition==="seat"||letter.condition==="date"&&isValidCalendarDate(letter.date))))throw new Error("invalid letters");
-  return letters;
+  const legacy=stored===null?[]:JSON.parse(stored);
+  if(!Array.isArray(legacy)||!legacy.every(isValidLetter))throw new Error("invalid letters");
+  const letters=new Map(legacy.map(letter=>[letter.id,{...letter}]));
+  const prefix=owner+":letter:";
+  for(let index=0;index<localStorage.length;index++){
+   const key=localStorage.key(index);
+   if(key&&key.startsWith(prefix)){
+    const value=localStorage.getItem(key);
+    if(value===null)continue;
+    const letter=JSON.parse(value);
+    if(!isValidLetter(letter)||key!==getLetterStorageKey(owner,"letter",letter.id))throw new Error("invalid letter");
+    letters.set(letter.id,letter);
+   }
+  }
+  for(const [letterId,letter] of letters){
+   if(localStorage.getItem(getLetterStorageKey(owner,"deleted",letterId))!==null){
+    letters.delete(letterId);
+    continue;
+   }
+   for(const [kind,field] of [["available","availableAt"],["read","readAt"]]){
+    const value=localStorage.getItem(getLetterStorageKey(owner,kind,letterId));
+    if(value!==null){
+     const timestamp=JSON.parse(value);
+     if(!Number.isFinite(timestamp))throw new Error("invalid letter state");
+     letter[field]=timestamp;
+    }
+   }
+  }
+  return [...letters.values()];
  }catch(error){
   throw new Error("无法读取书签信，请检查浏览器存储。原有记录未被更改。");
  }
 }
 
-/** Persist letters and report an error if the browser rejects the write. */
-function saveLetters(owner,letters){
+/** Persist one letter or state change without overwriting changes from other tabs. */
+function saveLetterRecord(owner,kind,letterId,value){
  try{
-  localStorage.setItem(owner,JSON.stringify(letters));
+  localStorage.setItem(getLetterStorageKey(owner,kind,letterId),JSON.stringify(value));
  }catch(error){
   throw new Error("书签信未能保存，请检查浏览器存储空间或权限后重试。");
  }
 }
 
+/** Remove a letter while preserving all other letters and preventing deleted legacy letters from returning. */
+function removeLetterRecord(owner,letterId){
+ try{
+  const stored=localStorage.getItem(owner);
+  const legacy=stored===null?[]:JSON.parse(stored);
+  if(!Array.isArray(legacy)||!legacy.every(isValidLetter))throw new Error("invalid letters");
+  if(legacy.some(letter=>letter.id===letterId)){
+   localStorage.setItem(getLetterStorageKey(owner,"deleted",letterId),"true");
+  }
+  localStorage.removeItem(getLetterStorageKey(owner,"letter",letterId));
+ }catch(error){
+  throw new Error("书签信未能删除，请检查浏览器存储空间或权限后重试。");
+ }
+ for(const kind of ["available","read"]){
+  try{
+   localStorage.removeItem(getLetterStorageKey(owner,kind,letterId));
+  }catch(error){
+   // The letter is already deleted; leftover state cannot make it visible again.
+  }
+ }
+}
+
 /** Determine whether a letter's opening condition has been met. */
 function isLetterAvailable(letter){
- return Boolean(letter.availableAt)||letter.condition==="date"&&formatCalendarDate(new Date())>=letter.date;
+ return Boolean(letter.availableAt||letter.readAt)||letter.condition==="date"&&formatCalendarDate(new Date())>=letter.date;
 }
 
 /** Create a DOM element with optional text and a CSS class. */
@@ -4618,6 +4676,7 @@ function synchronizeOwner(){
  dismissedLetters=new Set();
  storageWarning="";
  lastRenderSignature="";
+ lastListSignature="";
  findElement("futureLetterPrivacy").textContent=(Ke?"当前账号的书签信":"访客的书签信")+"仅保存在当前浏览器，访客与各账号分别保存，不会发送给其他同学。";
  return true;
 }
@@ -4630,16 +4689,21 @@ function openLetter(letterId){
   const letter=letters.find(item=>item.id===letterId);
   if(!letter)throw new Error("这封书签信已被删除。");
   if(!isLetterAvailable(letter))throw new Error("这封书签信还没有到打开的时候。");
+  let persistenceWarning="";
   if(!letter.readAt){
    letter.availableAt=letter.availableAt||Date.now();
    letter.readAt=Date.now();
-   saveLetters(currentOwner,letters);
+   try{
+    saveLetterRecord(currentOwner,"read",letter.id,letter.readAt);
+   }catch(error){
+    persistenceWarning="可以继续阅读这封信，但已读状态未能保存。请检查浏览器存储空间或权限。";
+   }
   }
   currentLetterId=letterId;
   pendingDeleteId=null;
   findElement("futureLetterContent").textContent=letter.content;
   findElement("futureLetterWritten").textContent="写于 "+formatTimestamp(letter.createdAt);
-  showStatus();
+  showStatus(persistenceWarning);
   showView("read");
   if(!dialog.open)dialog.showModal();
   render(true);
@@ -4653,8 +4717,8 @@ function openLetter(letterId){
 function deleteLetter(letterId){
  synchronizeOwner();
  try{
-  const letters=loadLetters();
-  saveLetters(currentOwner,letters.filter(letter=>letter.id!==letterId));
+  loadLetters();
+  removeLetterRecord(currentOwner,letterId);
   pendingDeleteId=null;
   showStatus("书签信已删除。",true);
  }catch(error){
@@ -4711,9 +4775,13 @@ function render(force=false){
   findElement("futureLetterNoticeText").textContent=visibleUnread.length===1?"过去的你留下了一封信，可以打开阅读了。":"过去的你有 "+visibleUnread.length+" 封书签信等你阅读。";
  }
  const list=findElement("futureLetterList");
- list.replaceChildren();
- const priority=letter=>isLetterAvailable(letter)?letter.readAt?2:0:1;
- [...letters].sort((first,second)=>priority(first)-priority(second)||second.createdAt-first.createdAt).forEach(letter=>list.append(createLetterItem(letter)));
+ const listSignature=JSON.stringify([currentOwner,letters,letters.map(isLetterAvailable),pendingDeleteId]);
+ if(listSignature!==lastListSignature){
+  list.replaceChildren();
+  const priority=letter=>isLetterAvailable(letter)?letter.readAt?2:0:1;
+  [...letters].sort((first,second)=>priority(first)-priority(second)||second.createdAt-first.createdAt).forEach(letter=>list.append(createLetterItem(letter)));
+  lastListSignature=listSignature;
+ }
  findElement("futureLetterEmpty").hidden=letters.length>0||Boolean(readError)||restoring;
  if(readError){
   showStatus(readError);
@@ -4750,20 +4818,17 @@ function openCollection(){
 /** Unlock letters waiting for the next successful transition into a seat. */
 function handleSeating(){
  if(futureLetterRestoring){
-  pendingInitialSeating=true;
+  pendingInitialSeating.add(getOwnerKey());
   return;
  }
  synchronizeOwner();
  try{
   const letters=loadLetters();
-  let changed=false;
   for(const letter of letters){
    if(letter.condition==="seat"&&!letter.availableAt){
-    letter.availableAt=Date.now();
-    changed=true;
+    saveLetterRecord(currentOwner,"available",letter.id,Date.now());
    }
   }
-  if(changed)saveLetters(currentOwner,letters);
  }catch(error){
   mt(error.message);
  }
@@ -4804,9 +4869,8 @@ function sealLetter(event){
   letter.date=dateInput.value;
  }
  try{
-  const letters=loadLetters();
-  letters.push(letter);
-  saveLetters(currentOwner,letters);
+  loadLetters();
+  saveLetterRecord(currentOwner,"letter",letter.id,letter);
   form.reset();
   showView("home");
   showStatus(condition==="seat"?"书签信已封存，下次入座时会出现。":"书签信已封存，"+letter.date+" 起可打开。",true);
@@ -4865,7 +4929,8 @@ form.addEventListener("submit",sealLetter);
 form.addEventListener("input",updateConditionForm);
 form.addEventListener("change",updateConditionForm);
 window.addEventListener("storage",event=>{
- if(event.key===null||event.key===getOwnerKey())render(true);
+ const owner=getOwnerKey();
+ if(event.key===null||event.key===owner||event.key.startsWith(owner+":"))render();
 });
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
 window.addEventListener("pageshow",()=>render(true));
@@ -4876,12 +4941,14 @@ return {
  handleSeating,
  /** Process restored seating after the active identity is known. */
  finishRestoration(){
-  if(pendingInitialSeating&&Ue)handleSeating();
-  pendingInitialSeating=false;
+  const owner=getOwnerKey();
+  const accountSessionRestored=Ke&&Boolean(Ie.duration)&&pendingInitialSeating.size>0;
+  if(Ue&&(pendingInitialSeating.has(owner)||accountSessionRestored))handleSeating();
+  pendingInitialSeating.clear();
   render(true);
  },
  /** Refresh the interface after an account or restoration change. */
- refresh(){render(true)}
+ refresh(){render()}
 };
 })();
 
