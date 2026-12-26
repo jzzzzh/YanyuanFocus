@@ -396,6 +396,24 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 #studyDiaryStats strong{font-size:17px}
 .studyDiaryPostcardLayout{grid-template-columns:minmax(0,1fr)}
 }
+#personal #ambienceBtn{gap:6px}
+#ambience{width:min(420px,94vw)}
+#ambience::backdrop{background:#0d1b1c18;backdrop-filter:none;-webkit-backdrop-filter:none}
+#ambience h3{font-size:15px;margin:18px 0 8px}
+#ambience .choices button{white-space:normal;line-height:1.25}
+#ambience .choices button[data-ambience-lighting=auto]{flex:1.5}
+#ambienceTime{margin:4px 0 0;font-variant-numeric:tabular-nums}
+#ambience .soundRow{padding:12px 0;border-bottom:1px solid #e2ded1}
+#ambience .soundToggle{display:flex;align-items:center;gap:9px;font-weight:500;cursor:pointer;min-height:32px}
+#ambience .soundToggle input{width:18px;height:18px;margin:0;accent-color:#205649}
+#ambience .soundVolume{display:flex;align-items:center;gap:12px;margin-top:5px;font-size:13px;color:#52645c}
+#ambience input[type=range]{flex:1;min-width:0;height:32px;accent-color:#266456;cursor:pointer;touch-action:pan-y}
+#ambience output{width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+#ambienceStatus{font-size:12px;margin:12px 0}
+@media(max-width:590px){
+ #ambience{margin:auto auto max(14px,env(safe-area-inset-bottom))}
+ #personal #ambienceBtn{position:absolute;top:94px;left:-1px;min-height:36px;padding:0 12px;border:1px solid #fff4d43d;background:var(--glass);box-shadow:0 9px 29px #131a1636;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+}
 
 #chart{width:min(640px,94vw)}
 #themeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
@@ -502,7 +520,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <button class="round" id="full" aria-label="全屏" title="全屏"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#wide"/></svg></button>
 <button class="round" id="how" aria-label="操作说明" title="操作说明"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i"/></svg></button>
 </div>
-<div id="personal" class="glass"><button id="prefsBtn" title="自习设置" aria-label="自习设置"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pc"/></svg><span id="prefsText">自习设置</span></button><i class="split"></i><button id="toggleTags" aria-label="隐藏名牌"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tag"/></svg><span id="tagsText">隐藏名牌</span></button></div>
+<div id="personal" class="glass"><button id="prefsBtn" title="自习设置" aria-label="自习设置"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pc"/></svg><span id="prefsText">自习设置</span></button><i class="split"></i><button id="toggleTags" aria-label="隐藏名牌"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tag"/></svg><span id="tagsText">隐藏名牌</span></button><i class="split"></i><button id="ambienceBtn" title="光线与环境声音" aria-label="光线与环境声音" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><path d="M4 13h3v6H5a1 1 0 0 1-1-1v-5Zm16 0h-3v6h2a1 1 0 0 0 1-1v-5Z"/></svg><span>氛围</span></button></div>
 <div id="social" class="glass"><button id="liveBtn" title="联机自习"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#group"/></svg><i hidden class="dot" id="liveDot"></i><span id="liveText">联机自习</span></button><button id="speak" hidden aria-label="附近说话" title="附近说话"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#chat"/></svg><span id="talkText">附近说话</span></button><button id="mailBtn" aria-label="留言板" title="一对一留言板"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#envelope"/></svg><span>留言板</span><b id="mailCount" hidden></b></button></div>
 <div id="lens" class="glass"><button class="round" id="closer" aria-label="拉近" title="拉近"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#in"/></svg></button><button class="round" id="further" aria-label="拉远" title="拉远"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#out"/></svg></button><button class="round" id="rise" aria-label="升高" title="升高"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg></button><button class="round" id="sink" aria-label="降低" title="降低"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg></button></div>
 <div id="clock" class="glass" hidden><span id="seatLabel"></span><button class="yellow" id="pause" title="开始、暂停或继续本轮专注"></button><button class="round" id="leave" title="离座" aria-label="离座"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></div>
@@ -526,6 +544,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <dialog id="help"><header><h2>逛逛阳光大厅</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
 <h3>自由看景</h3><p>拖动旋转，滚轮缩放，右键拖动平移。触屏可双指缩放和平移。用方向键移动，Q / E 调整高度，空格回到全景。</p>
 <h3>坐下来</h3><p>A 桌是阅读桌，B 桌是写作桌，C 桌是安静自习桌，D–H 桌可自由使用。座位图会显示各桌主题和空位数，也可以直接前往主题桌。安静自习桌默认隐藏气泡，不发送附近消息。</p><p>点空椅子或打开座位图入座。桌边可以看见自己的角色，坐姿可以从自己的位置环顾四周。换座时计时继续。</p>
+<h3>光线与环境声音</h3><p>打开「氛围」，选择跟随北京时间的光线，或手动切换午后和傍晚。雨声和翻书声默认关闭，可以分别开启并调节音量。右上角的光线按钮仍可直接切换午后和傍晚。</p>
 <h3>安静自习</h3><p>入座后可开启专注计时。每专注 1 分钟，肩宠就获得 1 点经验。在「自习设置」里选择伙伴并预览成长图鉴。按 N 切换名牌，按 H 隐藏界面，拍照按钮可保存当前 3D 画面。</p>
 <hr><p>设置里可以修改昵称、目标和形象。点击自己或同学查看资料，开始专注时再填写本轮任务。切换学习方式或换座不会打断计时。手机切出页面或锁屏时自动暂停，返回后手动继续。电脑切换窗口时仍会计时。单人模式有模拟同学，点「联机自习」与真人同桌，入座后可向附近同学发气泡。一对一留言请先登录并联机入座，点对方人物发送，信封处查看未读。布局参考北大图书馆通识参阅厅实拍，家具尺寸和座号为模拟。本项目为个人作品，与实际预约无关。</p></dialog>
 <dialog id="liveDialog"><header><h2>联机自习</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
@@ -671,6 +690,14 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 </section>
 <p id="studyDiaryStorage" class="studyDiaryNote"></p>
 </dialog>
+<dialog id="ambience" aria-labelledby="ambienceTitle"><header><h2 id="ambienceTitle">大厅氛围</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
+<p id="ambienceTime"></p>
+<h3>光线</h3><div class="choices" role="group" aria-label="大厅光线"><button type="button" data-ambience-lighting="auto" aria-pressed="false">跟随北京时间</button><button type="button" data-ambience-lighting="afternoon" aria-pressed="true">午后</button><button type="button" data-ambience-lighting="evening" aria-pressed="false">傍晚</button></div>
+<p>跟随北京时间时，光线会从清晨逐渐过渡到夜晚。</p>
+<h3>环境声音</h3>
+<div class="soundRow"><label class="soundToggle"><input type="checkbox" id="ambience-rain">雨声</label><label class="soundVolume"><span>音量</span><input type="range" id="ambience-rain-volume" min="0" max="100" step="1" value="45" aria-label="雨声音量"><output id="ambience-rain-output" for="ambience-rain-volume">45%</output></label></div>
+<div class="soundRow"><label class="soundToggle"><input type="checkbox" id="ambience-pages">翻书声</label><label class="soundVolume"><span>音量</span><input type="range" id="ambience-pages-volume" min="0" max="100" step="1" value="40" aria-label="翻书声音量"><output id="ambience-pages-output" for="ambience-pages-volume">40%</output></label></div>
+<p id="ambienceStatus" role="status"></p><button type="button" class="primary close">完成</button></dialog>
 <div id="boot"><em>燕园同桌</em><p id="status">正在布置阳光大厅…</p></div>
 <script>window.addEventListener('error',e=>{const msg=document.getElementById('status');if(msg){document.getElementById('boot').hidden=false;msg.textContent='场景无法显示。'+e.message}})</script>
 <script>
@@ -6222,7 +6249,441 @@ studyDiary=createStudyDiary({
  /** Settle the existing timer before displaying the diary. */
  refreshTimer(){ui(true);}
 });
-id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>{futureLetterRestoring=false;ir(!1);futureLetterController.finishRestoration()}));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),sharedTableController?.animate(),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh);}requestAnimationFrame(Kh);
+id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>{futureLetterRestoring=false;ir(!1);futureLetterController.finishRestoration()}));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});
+/* Local lighting and ambient sound preferences. */
+(()=>{
+const STORAGE_KEY="yanyuan.ambience.v1";
+const DAY_MILLISECONDS=86400000;
+const BEIJING_OFFSET_MILLISECONDS=8*3600000;
+
+/** Return independent default settings matching the original hall. */
+function createDefaultSettings(){
+ return {lighting:"afternoon",rain:{enabled:false,volume:45},pages:{enabled:false,volume:40}};
+}
+
+/** Validate stored settings and recover each invalid field separately. */
+function normalizeSettings(stored){
+ const settings=createDefaultSettings();
+ if(!stored||typeof stored!=="object"||Array.isArray(stored))return settings;
+ if(["auto","afternoon","evening"].includes(stored.lighting))settings.lighting=stored.lighting;
+ for(const sound of ["rain","pages"]){
+  const saved=stored[sound];
+  if(!saved||typeof saved!=="object")continue;
+  if(typeof saved.enabled==="boolean")settings[sound].enabled=saved.enabled;
+  if(typeof saved.volume==="number"&&Number.isFinite(saved.volume))settings[sound].volume=Math.max(0,Math.min(100,Math.round(saved.volume)));
+ }
+ return settings;
+}
+
+let storageMessage="";
+/** Load ambience settings without changing existing guest or account data. */
+function loadSettings(){
+ try{
+  const stored=localStorage.getItem(STORAGE_KEY);
+  if(stored===null)return createDefaultSettings();
+  try{return normalizeSettings(JSON.parse(stored));}
+  catch{return createDefaultSettings();}
+ }catch{
+  storageMessage="浏览器限制了本地存储，氛围设置仅在本页有效。";
+  return createDefaultSettings();
+ }
+}
+
+let settings=loadSettings();
+let audioContext=null;
+let noiseBuffer=null;
+let pageBuffers=[];
+let rainSource=null;
+let rainGain=null;
+let pagesGain=null;
+let pageTimer=null;
+let suspendTimer=null;
+let pendingSuspension=null;
+let audioMessage="";
+let lastLightingMinute=null;
+let lastButtonState="";
+const activePageSources=new Set();
+
+const afternoon={ambient:0xe9f2ff,ambientIntensity:1.64,sun:0xffe3bc,sunIntensity:2.12,position:[6,14,5],fill:0xcfe4ff,fillIntensity:.68,lamp:0,sky:0xffffff,fog:0xf5dec6,background:0xf2dec4};
+const evening={ambient:0xb5c5ef,ambientIntensity:1.13,sun:0xffba7e,sunIntensity:1.99,position:[-11,9,6],fill:0xffceb0,fillIntensity:.44,lamp:13,sky:0xe4aadb,fog:0xe8a673,background:0xf2dec4};
+const night={ambient:0x8fa6df,ambientIntensity:.88,sun:0x9eb6ef,sunIntensity:.85,position:[-6,12,-5],fill:0x8fa8d8,fillIntensity:.38,lamp:20,sky:0x263b70,fog:0x35466d,background:0x303d60};
+const dawn={ambient:0xe8c9d8,ambientIntensity:1.16,sun:0xffc5a0,sunIntensity:1.35,position:[12,6,-3],fill:0xd9d9f5,fillIntensity:.48,lamp:7,sky:0xf4c4bd,fog:0xe8c5bd,background:0xe6c8bb};
+const morning={ambient:0xe7f0ff,ambientIntensity:1.48,sun:0xffe8c8,sunIntensity:1.85,position:[11,10,-1],fill:0xd8e8ff,fillIntensity:.62,lamp:0,sky:0xe8f5ff,fog:0xe8e6dc,background:0xe8dfd0};
+const midday={...afternoon,ambient:0xf2f6ff,ambientIntensity:1.7,sun:0xfff0d6,sunIntensity:2.2,position:[2,15,2],sky:0xffffff,fog:0xf1e5d3};
+const lateAfternoon={...afternoon,ambient:0xf3e6dc,ambientIntensity:1.48,sun:0xffd09b,sunIntensity:2.08,position:[-3,12,6],sky:0xffe8d5,fog:0xf0d0ae};
+const dusk={ambient:0x9eacdf,ambientIntensity:1,sun:0xd9a5b5,sunIntensity:1.15,position:[-12,7,2],fill:0xb9bce5,fillIntensity:.42,lamp:17,sky:0x756b9e,fog:0x8d7d9e,background:0x81758f};
+
+const LIGHTING_KEYFRAMES=[
+ [0,night],[4.5,night],[5.5,dawn],[7,morning],[9.5,afternoon],
+ [12,midday],[15,afternoon],[17,lateAfternoon],[18,evening],[19.5,dusk],[21,night],[24,night]
+].map(([hour,lighting])=>{
+ const converted={...lighting};
+ for(const property of ["ambient","sun","fill","sky","fog","background"])converted[property]=new Ye(lighting[property]);
+ return {hour,lighting:converted};
+});
+
+/** Get the current time in Beijing, independent of the device time zone. */
+function getBeijingTime(){
+ const milliseconds=((Date.now()+BEIJING_OFFSET_MILLISECONDS)%DAY_MILLISECONDS+DAY_MILLISECONDS)%DAY_MILLISECONDS;
+ return {hours:milliseconds/3600000,minute:Math.floor(milliseconds/60000)};
+}
+
+/** Describe the period of the day for a Beijing hour. */
+function getPeriodName(hours){
+ if(hours<5||hours>=20)return "夜晚";
+ if(hours<7)return "清晨";
+ if(hours<11)return "上午";
+ if(hours<13)return "正午";
+ if(hours<17.5)return "午后";
+ return "傍晚";
+}
+
+/** Apply a complete lighting state to the hall. */
+function applyLighting(lighting){
+ Xh.color.set(lighting.ambient);Xh.intensity=lighting.ambientIntensity;
+ Jn.color.set(lighting.sun);Jn.intensity=lighting.sunIntensity;
+ Jn.position.set(...lighting.position);
+ Nl.color.set(lighting.fill);Nl.intensity=lighting.fillIntensity;
+ Jh.intensity=lighting.lamp;
+ on.sky.color.set(lighting.sky);
+ Di.fog.color.set(lighting.fog);
+ Di.background.set(lighting.background);
+ qt.shadowMap.needsUpdate=true;
+}
+
+/** Interpolate lighting continuously across the Beijing day. */
+function applyAutomaticLighting(hours){
+ let index=0;
+ while(index<LIGHTING_KEYFRAMES.length-2&&hours>=LIGHTING_KEYFRAMES[index+1].hour)index++;
+ const start=LIGHTING_KEYFRAMES[index],end=LIGHTING_KEYFRAMES[index+1];
+ const fraction=Math.max(0,Math.min(1,(hours-start.hour)/(end.hour-start.hour)));
+ const blend=fraction*fraction*(3-2*fraction);
+ const first=start.lighting,second=end.lighting;
+ /** Interpolate one numeric lighting property. */
+ const interpolate=(property)=>first[property]+(second[property]-first[property])*blend;
+ const lighting={
+  ambientIntensity:interpolate("ambientIntensity"),
+  sunIntensity:interpolate("sunIntensity"),
+  fillIntensity:interpolate("fillIntensity"),
+  lamp:interpolate("lamp"),
+  position:first.position.map((value,axis)=>value+(second.position[axis]-value)*blend)
+ };
+ for(const property of ["ambient","sun","fill","sky","fog","background"])lighting[property]=new Ye().lerpColors(first[property],second[property],blend);
+ applyLighting(lighting);
+}
+
+/** Refresh lighting and its controls, optionally only when the minute changes. */
+function updateLighting(force=false){
+ const time=getBeijingTime();
+ const period=getPeriodName(time.hours);
+ const formatted=String(Math.floor(time.minute/60)).padStart(2,"0")+":"+String(time.minute%60).padStart(2,"0");
+ A("ambienceTime").textContent="北京时间 "+formatted+" · "+period;
+ if(force||(settings.lighting==="auto"&&lastLightingMinute!==time.minute)){
+  if(settings.lighting==="auto")applyAutomaticLighting(time.hours);
+  else{
+   fn=settings.lighting==="evening";
+   applyLighting(fn?evening:afternoon);
+  }
+  lastLightingMinute=time.minute;
+ }
+ const automatic=settings.lighting==="auto";
+ const label=automatic?period:settings.lighting==="evening"?"傍晚":"午后";
+ const icon=label==="傍晚"||label==="夜晚"?"moon":"sun";
+ const buttonState=[settings.lighting,label,icon].join("|");
+ if(buttonState!==lastButtonState){
+  A("light").innerHTML=Mm(icon)+"<span>"+label+"</span>";
+  A("light").setAttribute("aria-label","切换光线，当前"+label+(automatic?"（跟随北京时间）":""));
+  A("light").title=automatic?"跟随北京时间 · 点击切换为手动光线":"切换光线";
+  lastButtonState=buttonState;
+ }
+ document.querySelectorAll("[data-ambience-lighting]").forEach(button=>{
+  button.setAttribute("aria-pressed",String(button.dataset.ambienceLighting===settings.lighting));
+ });
+}
+
+/** Save only the ambience preferences in this browser. */
+function saveSettings(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(settings));
+  storageMessage="";
+ }catch{
+  storageMessage="浏览器限制了本地存储，氛围设置仅在本页有效。";
+ }
+ renderStatus();
+}
+
+/** Select automatic lighting or one of the original manual lighting modes. */
+function selectLighting(mode){
+ settings.lighting=mode;
+ updateLighting(true);
+ saveSettings();
+}
+
+/** Determine whether either ambient sound should be audible. */
+function hasAudibleSound(){
+ return ["rain","pages"].some(sound=>settings[sound].enabled&&settings[sound].volume>0);
+}
+
+/** Create a seamless stereo noise loop for rain and paper sounds. */
+function createNoiseBuffer(context){
+ const length=Math.floor(context.sampleRate*6);
+ const overlap=Math.floor(context.sampleRate*.08);
+ const buffer=context.createBuffer(2,length,context.sampleRate);
+ for(let channel=0;channel<2;channel++){
+  const samples=buffer.getChannelData(channel);
+  const generated=new Float32Array(length+overlap);
+  let smooth=0;
+  for(let index=0;index<generated.length;index++){
+   const white=Math.random()*2-1;
+   smooth=(smooth+.08*white)/1.08;
+   generated[index]=white*.28+smooth*1.8;
+  }
+  for(let index=0;index<length;index++){
+   let value=generated[index];
+   if(index<overlap){
+    const fraction=index/overlap;
+    value=generated[length+index]*Math.sqrt(1-fraction)+generated[index]*Math.sqrt(fraction);
+   }
+   samples[index]=value*(.88+.12*Math.sin(2*Math.PI*index/length));
+  }
+ }
+ return buffer;
+}
+
+/** Create a short paper rustle with several overlapping soft bursts. */
+function createPageBuffer(context,variation){
+ const duration=.65+variation*.12;
+ const length=Math.floor(context.sampleRate*duration);
+ const buffer=context.createBuffer(1,length,context.sampleRate);
+ const samples=buffer.getChannelData(0);
+ let previous=0,filtered=0;
+ for(let index=0;index<length;index++){
+  const progress=index/length;
+  const white=Math.random()*2-1;
+  filtered=.55*filtered+.45*white;
+  const crisp=filtered-previous*.65;
+  previous=filtered;
+  const first=Math.exp(-Math.pow((progress-.25)/.13,2));
+  const second=.8*Math.exp(-Math.pow((progress-.53)/.16,2));
+  const third=.45*Math.exp(-Math.pow((progress-.76)/.1,2));
+  const flutter=.72+.28*Math.sin(2*Math.PI*(progress*19+variation));
+  const fade=Math.sin(Math.PI*progress);
+  samples[index]=crisp*(first+second+third)*flutter*fade*.65;
+ }
+ return buffer;
+}
+
+/** Initialize the audio graph after the user enables or resumes sound. */
+function initializeAudio(){
+ if(audioContext)return true;
+ const Context=window.AudioContext||window.webkitAudioContext;
+ if(!Context){
+  audioMessage="当前浏览器不支持环境声音。";
+  return false;
+ }
+ try{
+  audioContext=new Context();
+  noiseBuffer=createNoiseBuffer(audioContext);
+  pageBuffers=[0,1,2].map(variation=>createPageBuffer(audioContext,variation));
+  rainGain=audioContext.createGain();rainGain.gain.value=0;rainGain.connect(audioContext.destination);
+  pagesGain=audioContext.createGain();pagesGain.gain.value=0;pagesGain.connect(audioContext.destination);
+  audioContext.onstatechange=renderStatus;
+  audioMessage="";
+  return true;
+ }catch{
+  if(audioContext)audioContext.close().catch(()=>{});
+  audioContext=null;
+  audioMessage="暂时无法播放环境声音，请重试。";
+  return false;
+ }
+}
+
+/** Smoothly change an audio parameter to avoid clicks. */
+function setAudioGain(parameter,value){
+ const now=audioContext.currentTime;
+ parameter.cancelScheduledValues(now);
+ parameter.setTargetAtTime(value,now,.025);
+}
+
+/** Start the continuous rain loop. */
+function startRain(){
+ if(rainSource)return;
+ const source=audioContext.createBufferSource();
+ source.buffer=noiseBuffer;
+ source.loop=true;
+ const highpass=audioContext.createBiquadFilter();
+ highpass.type="highpass";highpass.frequency.value=280;
+ const lowpass=audioContext.createBiquadFilter();
+ lowpass.type="lowpass";lowpass.frequency.value=4800;
+ source.connect(highpass);highpass.connect(lowpass);lowpass.connect(rainGain);
+ source.onended=()=>{source.disconnect();highpass.disconnect();lowpass.disconnect();};
+ source.start(0,0);
+ rainSource=source;
+}
+
+/** Stop the rain loop after its volume has faded out. */
+function stopRain(){
+ if(!rainSource)return;
+ const source=rainSource;
+ rainSource=null;
+ try{source.stop(audioContext.currentTime+.18);}catch{}
+}
+
+/** Play one page-turn sound and schedule the next at a varied interval. */
+function playPageTurn(){
+ pageTimer=null;
+ if(!audioContext||!settings.pages.enabled||settings.pages.volume===0)return;
+ if(audioContext.state==="running"){
+  const source=audioContext.createBufferSource();
+  source.buffer=pageBuffers[Math.floor(Math.random()*pageBuffers.length)];
+  source.connect(pagesGain);
+  activePageSources.add(source);
+  source.onended=()=>{activePageSources.delete(source);source.disconnect();};
+  source.start();
+ }
+ pageTimer=setTimeout(playPageTurn,8000+Math.random()*8000);
+}
+
+/** Stop scheduled and currently playing page-turn sounds. */
+function stopPages(){
+ clearTimeout(pageTimer);pageTimer=null;
+ for(const source of activePageSources){
+  try{source.stop(audioContext.currentTime+.18);}catch{}
+ }
+ activePageSources.clear();
+}
+
+/** Synchronize audio playback with settings; initialize only after a user gesture. */
+function syncAudio(allowStart=false){
+ clearTimeout(suspendTimer);
+ const audible=hasAudibleSound();
+ if(audible&&!audioContext&&allowStart)initializeAudio();
+ if(!audioContext){renderStatus();return;}
+ if(audible){
+  if((audioContext.state!=="running"||pendingSuspension)&&allowStart){
+   try{
+    Promise.resolve(audioContext.resume()).then(()=>{
+     audioMessage="";
+     syncAudio(false);
+    }).catch(()=>{
+     audioMessage="点击页面即可继续播放环境声音。";
+     renderStatus();
+    });
+   }catch{
+    audioMessage="点击页面即可继续播放环境声音。";
+   }
+  }
+ }
+ const rainActive=settings.rain.enabled&&settings.rain.volume>0;
+ const pagesActive=settings.pages.enabled&&settings.pages.volume>0;
+ setAudioGain(rainGain.gain,rainActive?settings.rain.volume/100*.65:0);
+ setAudioGain(pagesGain.gain,pagesActive?settings.pages.volume/100:0);
+ if(rainActive)startRain();else stopRain();
+ if(pagesActive){
+  if(pageTimer===null&&audioContext.state==="running")playPageTurn();
+ }else stopPages();
+ if(!audible){
+  suspendTimer=setTimeout(()=>{
+   if(!hasAudibleSound()&&audioContext&&audioContext.state==="running"&&!pendingSuspension){
+    let suspension;
+    try{suspension=Promise.resolve(audioContext.suspend());}
+    catch{suspension=Promise.resolve();}
+    pendingSuspension=suspension;
+    suspension.catch(()=>{}).then(()=>{
+     pendingSuspension=null;
+     if(hasAudibleSound())syncAudio(true);
+     else renderStatus();
+    });
+   }
+  },250);
+ }
+ renderStatus();
+}
+
+/** Display persistence and audio playback status. */
+function renderStatus(){
+ let message="设置自动保存在当前浏览器。";
+ if(hasAudibleSound()&&(!audioContext||audioContext.state!=="running"))message="点击页面或按键即可播放已开启的环境声音。";
+ A("ambienceStatus").textContent=[storageMessage,audioMessage].filter(Boolean).join(" ")||message;
+}
+
+/** Update sound controls to reflect the current settings. */
+function renderSoundControls(){
+ for(const sound of ["rain","pages"]){
+  A("ambience-"+sound).checked=settings[sound].enabled;
+  A("ambience-"+sound+"-volume").value=String(settings[sound].volume);
+  A("ambience-"+sound+"-output").textContent=settings[sound].volume+"%";
+  A("ambience-"+sound+"-volume").setAttribute("aria-valuetext",settings[sound].volume+"%");
+ }
+ renderStatus();
+}
+
+A("light").onclick=()=>{
+ let next;
+ if(settings.lighting==="auto"){
+  const hours=getBeijingTime().hours;
+  next=hours>=17.5||hours<6?"afternoon":"evening";
+ }else next=settings.lighting==="afternoon"?"evening":"afternoon";
+ selectLighting(next);
+};
+document.querySelectorAll("[data-ambience-lighting]").forEach(button=>{
+ button.onclick=()=>selectLighting(button.dataset.ambienceLighting);
+});
+A("ambienceBtn").onclick=()=>{
+ Rn();
+ updateLighting(false);
+ renderSoundControls();
+ A("ambience").showModal();
+};
+
+for(const sound of ["rain","pages"]){
+ A("ambience-"+sound).onchange=event=>{
+  settings[sound].enabled=event.target.checked;
+  audioMessage="";
+  saveSettings();
+  syncAudio(true);
+  renderSoundControls();
+ };
+ A("ambience-"+sound+"-volume").oninput=event=>{
+  settings[sound].volume=Number(event.target.value);
+  saveSettings();
+  syncAudio(true);
+  renderSoundControls();
+ };
+}
+
+/** Resume saved sounds on the first interaction after reloading the page. */
+function resumeSavedAudio(){
+ if(hasAudibleSound()&&(!audioContext||audioContext.state!=="running"))syncAudio(true);
+}
+for(const eventName of ["click","touchend","keydown"]){
+ document.addEventListener(eventName,event=>{
+  if(event.target instanceof Element&&event.target.closest("#ambience input, #ambience label")){
+   // Let the control apply its new setting before resuming any remaining sound.
+   if(event.type==="click")setTimeout(resumeSavedAudio,0);
+   return;
+  }
+  resumeSavedAudio();
+ },true);
+}
+
+window.addEventListener("storage",event=>{
+ if(event.key!==STORAGE_KEY&&event.key!==null)return;
+ settings=loadSettings();
+ updateLighting(true);
+ renderSoundControls();
+ syncAudio(false);
+});
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)updateLighting(false);
+});
+window.addEventListener("pageshow",()=>updateLighting(true));
+setInterval(()=>updateLighting(false),1000);
+
+updateLighting(true);
+renderSoundControls();
+})();
+var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),sharedTableController?.animate(),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh);}requestAnimationFrame(Kh);
 /** Create the shared reading sessions, table decorations, and quiet encouragement controls. */
 function createSharedTableController() {
   const FOCUS_DURATION = 25 * 60 * 1000;
