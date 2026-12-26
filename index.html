@@ -4929,7 +4929,14 @@ var recallReady=false,recallBridge={};
     if(!recallGroup.visible||mn)return false;
     Vh.setFromCamera({x:2*event.clientX/innerWidth-1,y:1-2*event.clientY/innerHeight},pn);
     if(!Vh.intersectObject(recallMesh,false).length)return false;
-    openRecallEditor(getLatestRecallPending());
+    const pending=getLatestRecallPending();
+    const owner=getRecallOwner();
+    // Open after the current click finishes so it cannot dismiss the new dialog.
+    setTimeout(()=>{
+      if(owner===getRecallOwner()&&pending&&loadRecallState().pending.some(entry=>entry.id===pending.id)&&!document.querySelector("dialog[open]")){
+        openRecallEditor(loadRecallState().pending.find(entry=>entry.id===pending.id));
+      }
+    },0);
     return true;
   };
 
