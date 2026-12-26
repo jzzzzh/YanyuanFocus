@@ -4670,8 +4670,7 @@ function initializeAudio(){
 function setAudioGain(parameter,value){
  const now=audioContext.currentTime;
  parameter.cancelScheduledValues(now);
- parameter.setValueAtTime(parameter.value,now);
- parameter.linearRampToValueAtTime(value,now+.15);
+ parameter.setTargetAtTime(value,now,.025);
 }
 
 /** Start the continuous rain loop. */
