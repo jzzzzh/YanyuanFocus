@@ -373,11 +373,8 @@ body.personal-book-view #gl{cursor:default}
  body.personal-book-view #info{display:none}
 }
 @media(max-width:590px){
- #personalBookEntry{top:calc(var(--pad) + 98px)}
+ #personalBookEntry{top:calc(var(--pad) + 143px)}
  #personalBookBtn{font-size:12px;min-height:32px;padding:0 9px;gap:4px}
-}
-@media(max-height:620px) and (min-width:591px){
- #personalBookEntry{top:calc(var(--pad) + 96px);left:auto;right:var(--pad)}
 }
 </style></head><body>
 <svg viewBox="0 0 0 0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -5038,7 +5035,7 @@ void main() {
     }
     addBox(shelfContent,3.8,.16,.8,0,2.86,0,0x805735);
     for(const x of [-1.5,1.5])addBox(shelfContent,.18,.35,.5,x,.16,0,0x69472e);
-    addLabel(shelfContent,[getGoal()||"我的个人书架"],2.5,.24,0,3.06,.415,{background:"#244c40",color:"#fff1ce",fontSize:34});
+    addLabel(shelfContent,[getGoal()||"我的个人书架"],2.5,.22,0,2.86,.415,{background:"#244c40",color:"#fff1ce",fontSize:30});
 
     const end=state.books.length-shelfPage*shelfCapacity;
     const start=Math.max(0,end-shelfCapacity);
@@ -5067,7 +5064,7 @@ void main() {
     });
 
     const front=new kt();
-    front.position.set(0,.02,1.05);
+    front.position.set(0,.02,.85);
     front.scale.setScalar(2.5);
     shelfContent.add(front);
     if(getGoal())buildOpenBook(front,state.current,getGoal());
