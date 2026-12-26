@@ -932,11 +932,12 @@ function createStudyDiary(context) {
       item.append(
         heading,
         createElement("div", "studyDiaryMeta", formatDateTime(session.startedAt) + " · " + formatDuration(session.elapsed)),
-        createElement("div", "studyDiaryMeta", "座位 " + (session.seats.join(" → ") || "未记录") + " · " + session.tools.map((tool) => STUDY_METHODS[tool] || "未知").join(" → "))
+        createElement("div", "studyDiaryMeta", "座位 " + (session.seats.join("、") || "未记录") + " · " + session.tools.map((tool) => STUDY_METHODS[tool] || "未知").join(" → "))
       );
       list.append(item);
     }
     getElement("studyDiaryGenerate").disabled = sessions.length === 0;
+    getElement("studyDiaryRefresh").disabled = sessions.length === 0;
     let message = owner === "guest" ? "访客日记仅保存在当前浏览器。" : "当前账号的日记单独保存在当前浏览器，不随账号跨设备同步。";
     if (store.blocked || postcardStore.blocked) {
       message = "浏览器中的部分日记数据无法读取，原有数据已保留。本次更改可能无法保存。";
@@ -1205,6 +1206,9 @@ function createStudyDiary(context) {
     getElement("studyDiaryMessage").textContent = "";
     const saved = savePostcard(readPostcardOptions());
     const drawn = await drawPostcard();
+    if (drawn && window.matchMedia("(max-width: 590px)").matches) {
+      getElement("studyDiaryCanvas").scrollIntoView({ block: "nearest" });
+    }
     if (drawn && saved) getElement("studyDiaryMessage").textContent = "每周明信片已保存在当前浏览器。";
     else if (drawn && !getElement("studyDiaryMessage").textContent) {
       getElement("studyDiaryMessage").textContent = "明信片已生成，但未能保存到浏览器。请下载图片。";
