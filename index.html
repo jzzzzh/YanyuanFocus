@@ -634,10 +634,11 @@ body.personal-book-view #gl{cursor:default}
  #studyFeatures{top:calc(var(--pad) + 143px)}
 }
 @media(max-width:590px){
- #personal #ambienceBtn{top:48px}
+ #overlay #studyFeatures>#ambienceBtn{position:static;inset:auto;margin:0;grid-column:span 2;border:1px solid #fff4d43d;background:var(--glass);box-shadow:0 9px 29px #131a1636}
  #studyFeatures{top:calc(var(--pad) + 143px);right:var(--pad);max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
  #studyFeatures>*{grid-column:span 2;min-width:0}
  #studyFeatures>:nth-child(n+4){grid-column:span 3}
+ #studyFeatures.with-ambience>*{grid-column:span 2}
  #overlay #studyFeatures button{width:100%;min-height:34px;padding:0 4px;font-size:12px;gap:3px}
  #overlay #studyFeatures button svg{display:none}
  #overlay #futureLetterNotice{left:var(--pad);right:var(--pad);width:auto}
@@ -8571,8 +8572,9 @@ var personalBooks=(()=>{
     deskBook.position.copy(on.tools.position);
     deskBook.rotation.copy(on.tools.rotation);
     // Display the goal book on a tilted stand behind the study supplies and pets.
-    deskContent.position.set(.34,.895,-.815);
-    deskContent.rotation.set(1.05,.22,0,"YXZ");
+    const narrow=innerWidth/innerHeight<1.08;
+    deskContent.position.set(narrow?-.30:.34,.895,-.815);
+    deskContent.rotation.set(1.05,narrow?-.12:.22,0,"YXZ");
     deskContent.scale.setScalar(.9);
     const signature=JSON.stringify([owner,goal,state.current]);
     if(signature!==deskSignature){
@@ -10966,6 +10968,23 @@ sharedTableController=createSharedTableController();
   if(control)toolbar.append(control);
  }
  document.getElementById("overlay").append(toolbar);
+ const ambience=document.getElementById("ambienceBtn");
+ const ambiencePlaceholder=document.createComment("ambience");
+ ambience.after(ambiencePlaceholder);
+ const narrowScreen=window.matchMedia("(max-width:590px)");
+ /** Place the ambience control in the combined toolbar on narrow screens. */
+ function arrangeAmbience(){
+  if(narrowScreen.matches){
+   toolbar.append(ambience);
+   toolbar.classList.add("with-ambience");
+  }else{
+   ambiencePlaceholder.after(ambience);
+   toolbar.classList.remove("with-ambience");
+  }
+ }
+ arrangeAmbience();
+ if(narrowScreen.addEventListener)narrowScreen.addEventListener("change",arrangeAmbience);
+ else narrowScreen.addListener(arrangeAmbience);
  /** Position the letter notification directly below the feature toolbar. */
  function positionLetterNotice(){
   const bounds=toolbar.getBoundingClientRect();
