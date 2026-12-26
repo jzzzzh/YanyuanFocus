@@ -302,6 +302,46 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 @media(max-width:790px){#social #mailBtn{padding:0 7px}#mailBtn span{display:none}}
 @media(max-width:395px){#social #liveBtn{max-width:98px}#social #mailBtn{width:27px;padding:0}#social #liveBtn{gap:3px}}
 @media(max-width:355px){#social #liveBtn{max-width:78px}#personal #prefsBtn{padding:0 4px}#social #liveBtn svg{display:none}}
+#studyDiaryButton{position:absolute;z-index:5;left:var(--pad);top:calc(var(--pad) + 164px);font-size:13px;min-height:36px;padding:0 13px;gap:7px}
+#studyDiaryButton svg{width:17px;height:17px}
+#studyDiary{width:min(760px,94vw);overflow-y:auto}
+#studyDiary .studyDiaryWeeks{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0}
+#studyDiary .studyDiaryWeeks strong{font-size:14px;text-align:center;font-weight:600}
+#studyDiary .studyDiaryWeeks button,#studyDiary .studyDiaryActions button,#studyDiaryAccountButton{background:#e8efe3;color:#205646;font-size:13px;padding:0 12px;min-height:36px}
+#studyDiary button:disabled{opacity:.45}
+#studyDiaryStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#e8efe3;border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
+#studyDiaryStats strong{display:block;font-size:21px;color:#173e36;font-variant-numeric:tabular-nums}
+#studyDiaryStats span{display:block;font-size:12px;color:#52645c;margin-top:3px}
+#studyDiaryList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.studyDiaryEntry{border:1px solid #e4ddcd;border-radius:14px;padding:12px 14px;background:#fffef9}
+.studyDiaryEntryHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:5px}
+.studyDiaryEntryHeading strong{overflow-wrap:anywhere;min-width:0}
+.studyDiaryStatus{flex-shrink:0;font-size:12px;color:#397565;background:#e8efe3;border-radius:8px;padding:2px 7px}
+.studyDiaryMeta{font-size:13px;color:#52645c;line-height:1.6;overflow-wrap:anywhere}
+#studyDiary .studyDiaryNote{font-size:12px;line-height:1.6;margin:8px 0}
+#studyDiary .studyDiaryEmpty{text-align:center;padding:28px 12px;background:#f4eddd;border-radius:14px}
+.studyDiaryPostcardLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.studyDiaryPostcardLayout:has(canvas[hidden]){grid-template-columns:minmax(0,1fr)}
+#studyDiaryReflection{display:block;width:100%;resize:vertical;user-select:text;font:inherit;font-size:16px;color:var(--ink);background:#fffef9;border:1px solid #d8d7ca;border-radius:11px;padding:10px}
+.studyDiaryPrivacy{display:flex;flex-direction:column;gap:10px;margin:14px 0;font-size:14px}
+.studyDiaryPrivacy label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.studyDiaryPrivacy input{accent-color:#205649;width:17px;height:17px;margin:0}
+.studyDiaryActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.studyDiaryActions button{flex:1;white-space:normal}
+#studyDiaryCanvas{display:block;width:100%;height:auto;border:1px solid #ddd5c8;border-radius:8px;box-shadow:0 5px 18px #17211218}
+#studyDiary #studyDiaryMessage{font-size:12px;margin:8px 0 0}
+#studyDiary #studyDiaryMessage:empty{display:none}
+#studyDiaryAccountButton{width:100%;margin-top:10px}
+@media(max-width:790px){#studyDiaryButton{top:calc(var(--pad) + 142px)}}
+@media(max-width:590px){
+#studyDiaryButton{top:calc(var(--pad) + 96px);min-height:32px;padding:0 10px;font-size:12px;gap:5px}
+#studyDiary{padding:15px;max-height:92dvh}
+#studyDiary .studyDiaryWeeks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+#studyDiaryWeek{grid-column:1/-1;grid-row:1;padding:3px 0}
+#studyDiaryStats{padding:10px 5px}
+#studyDiaryStats strong{font-size:17px}
+.studyDiaryPostcardLayout{grid-template-columns:minmax(0,1fr)}
+}
 </style></head><body>
 <svg viewBox="0 0 0 0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="tower" viewBox="0 0 48 48"><path d="M24 3l2 5Q33 14 42 14l-7 4H13l-7-4Q16 14 22 8ZM16 20h16l6 4H10ZM15 26h18l5 4H10ZM14 32h20l5 4H9ZM15 38h18v5H15Z" fill="currentColor"/></symbol>
@@ -351,7 +391,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <nav id="dock" class="glass">
 <button id="overview" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#all"/></svg>全景</button><button id="top"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#high"/></svg>俯瞰</button><button id="roof"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#sun"/></svg>穹顶</button><button id="desk"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>桌边</button><button id="eyes" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#eye"/></svg>坐姿</button>
 <i class="split"></i><button id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#chair"/></svg><span>选座入座</span></button></nav>
-<div id="follow" hidden></div></div>
+<div id="follow" hidden></div><button type="button" id="studyDiaryButton" class="glass" aria-label="自习日记"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>自习日记</button></div>
 <button id="showui" class="glass round" hidden title="显示界面" aria-label="显示界面"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#eye"/></svg></button>
 <dialog id="chart"><header><h2>选一个座位</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><p id="seatsLeft"></p><div id="grid"></div>
 <div id="key"><span>空座</span><span id="occupiedKey">模拟同学</span><span>我的座位</span></div>
@@ -414,6 +454,7 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <div class="line"><button class="light" id="forceSync">立即同步</button><button id="signout">退出登录</button></div>
 <p class="explain">访客记录单独保存。电脑退出后仍会计时，手机退出会暂停本机发起的计时。</p></div>
 <p id="accountHint" role="status"></p>
+<button type="button" id="studyDiaryAccountButton"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>自习日记与每周明信片</button>
 <button class="light" style="width:100%;margin-top:10px" id="myCard"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#personIcon"/></svg>查看我的资料</button></dialog>
 <dialog id="card"><header><h2>个人资料</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
 <div id="cardBody"><img id="cardPortrait" alt=""><div><b id="cardName"></b><p id="cardSeat"></p><p id="cardTime"></p></div></div>
@@ -437,8 +478,817 @@ dialog .fieldLabel{font-size:14px;font-weight:550;display:block;margin:12px 0 5p
 <dialog id="focus"><form id="focusForm"><header><h2>开始专注</h2><button type="button" class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><label class="fieldLabel" for="activity">正在做什么</label><input id="activity" type="text" maxlength="24" placeholder="例如，精读一篇论文" autocomplete="off">
 <p id="sessionSummary"></p><div class="fieldLabel">学习方式</div><div class="choices" role="group" aria-label="学习方式"><button type="button" data-tool="1"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#near"/></svg>看书</button><button type="button" data-tool="2"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pad"/></svg>平板</button><button type="button" data-tool="0"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pc"/></svg>电脑</button></div><div class="line"><label for="duration">本轮时长</label><select id="duration"><option value="25">25 分钟</option><option value="50">50 分钟</option><option value="90">90 分钟</option></select></div><p id="pauseHint" class="explain"></p><p id="focusError" role="status"></p><button type="submit" class="primary" id="begin">开始专注</button></form></dialog>
 <dialog id="confirm"><header><h2>本轮自习尚未结束</h2><button class="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header><p>离座会结束本轮，已专注的时间会保留并计入宠物成长。</p><div class="line"><button id="exitSeat">结束并离座</button><button class="primary close2">继续自习</button></div></dialog>
+<dialog id="studyDiary" aria-labelledby="studyDiaryTitle">
+<header><h2 id="studyDiaryTitle">自习日记</h2><button type="button" class="close" id="studyDiaryClose" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#x"/></svg></button></header>
+<div class="studyDiaryWeeks">
+<button type="button" id="studyDiaryPrevious" aria-label="上一周">上一周</button>
+<strong id="studyDiaryWeek" aria-live="polite"></strong>
+<button type="button" id="studyDiaryNext" aria-label="下一周">下一周</button>
+<button type="button" id="studyDiaryCurrent">本周</button>
+</div>
+<div id="studyDiaryStats"></div>
+<div class="choices studyDiaryTabs" role="group" aria-label="日记视图">
+<button type="button" id="studyDiaryRecordsTab" aria-pressed="true" aria-controls="studyDiaryRecords">学习记录</button>
+<button type="button" id="studyDiaryPostcardTab" aria-pressed="false" aria-controls="studyDiaryPostcard">每周明信片</button>
+</div>
+<section id="studyDiaryRecords">
+<p class="studyDiaryNote">按开始自习的日期归档，每周从周一开始，使用北京时间。</p>
+<ol id="studyDiaryList"></ol>
+</section>
+<section id="studyDiaryPostcard" hidden>
+<div class="studyDiaryPostcardLayout">
+<div class="studyDiaryEditor">
+<label class="fieldLabel" for="studyDiaryReflection">一句学习心得</label>
+<textarea id="studyDiaryReflection" rows="3" maxlength="60" placeholder="这一周，你记住了什么？"></textarea>
+<div class="studyDiaryPrivacy">
+<label><input type="checkbox" id="studyDiaryNickname">在明信片上显示昵称</label>
+<label><input type="checkbox" id="studyDiaryTasks">在明信片上显示任务</label>
+</div>
+<button type="button" class="primary" id="studyDiaryGenerate">生成并保存明信片</button>
+<div class="studyDiaryActions">
+<button type="button" id="studyDiaryRefresh">使用当前场景重新生成</button>
+<button type="button" id="studyDiaryDownload" disabled>下载 PNG</button>
+</div>
+<p id="studyDiaryMessage" role="status"></p>
+<p class="studyDiaryNote">明信片只保存在本机或下载到你的设备，不会自动分享。</p>
+</div>
+<canvas id="studyDiaryCanvas" width="1080" height="1440" aria-label="每周自习明信片预览" role="img" hidden></canvas>
+</div>
+</section>
+<p id="studyDiaryStorage" class="studyDiaryNote"></p>
+</dialog>
 <div id="boot"><em>燕园同桌</em><p id="status">正在布置阳光大厅…</p></div>
 <script>window.addEventListener('error',e=>{const msg=document.getElementById('status');if(msg){document.getElementById('boot').hidden=false;msg.textContent='场景无法显示。'+e.message}})</script>
+<script>
+/** Create the local weekly study diary and its postcard interface. */
+function createStudyDiary(context) {
+  /** Return a diary element by its identifier. */
+  const getElement = (identifier) => document.getElementById(identifier);
+  const DAY_MILLISECONDS = 86400000;
+  const BEIJING_OFFSET = 8 * 3600000;
+  const STUDY_METHODS = ["电脑", "看书", "平板"];
+  const STATUS_LABELS = { running: "进行中", paused: "已暂停", completed: "已完成", ended: "提前结束" };
+  const WEEKDAY_LABELS = ["一", "二", "三", "四", "五", "六", "日"];
+  const dialog = getElement("studyDiary");
+  const memoryStores = new Map();
+  let owner = null;
+  let trackedIdentifier = null;
+  let pendingStart = null;
+  let selectedWeek = getWeekStart(Date.now());
+  let lastRenderSignature = "";
+  let postcardScene = null;
+  let postcardGenerated = false;
+  let lastWeekCheck = selectedWeek;
+
+  /** Convert a timestamp to a Beijing calendar date. */
+  function formatDate(timestamp) {
+    return new Date(timestamp + BEIJING_OFFSET).toISOString().slice(0, 10);
+  }
+
+  /** Convert a calendar date to midnight in Beijing. */
+  function parseDate(date) {
+    return Date.parse(date + "T00:00:00+08:00");
+  }
+
+  /** Return the Monday of the Beijing week containing a timestamp. */
+  function getWeekStart(timestamp) {
+    const shifted = new Date(timestamp + BEIJING_OFFSET);
+    const offset = (shifted.getUTCDay() + 6) % 7;
+    return formatDate(timestamp - offset * DAY_MILLISECONDS);
+  }
+
+  /** Shift a calendar date by a number of days. */
+  function addDays(date, days) {
+    return formatDate(parseDate(date) + days * DAY_MILLISECONDS);
+  }
+
+  /** Format the inclusive date range of a week. */
+  function formatWeek(week) {
+    return week.replaceAll("-", ".") + " – " + addDays(week, 6).replaceAll("-", ".");
+  }
+
+  /** Format a timestamp as a Beijing date and time. */
+  function formatDateTime(timestamp) {
+    const shifted = new Date(timestamp + BEIJING_OFFSET).toISOString();
+    return shifted.slice(0, 10) + " " + shifted.slice(11, 16);
+  }
+
+  /** Format focused time for diary entries and summaries. */
+  function formatDuration(milliseconds) {
+    const seconds = Math.max(0, Math.floor((milliseconds || 0) / 1000));
+    if (seconds < 60) return seconds + " 秒";
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) return minutes + " 分钟";
+    return Math.floor(minutes / 60) + " 小时" + (minutes % 60 ? " " + minutes % 60 + " 分钟" : "");
+  }
+
+  /** Create a unique identifier, including when the page is opened as a file. */
+  function createIdentifier() {
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+  }
+
+  /** Build the storage key for one owner's diary or postcards. */
+  function buildStorageKey(kind, storageOwner = owner) {
+    return "yanyuan.studyDiary.v1." + kind + "." + storageOwner;
+  }
+
+  /** Load and validate stored diary data without overwriting unreadable content. */
+  function loadStore(kind, storageOwner = owner) {
+    const key = buildStorageKey(kind, storageOwner);
+    const cached = memoryStores.get(key);
+    if (cached && (cached.memoryOnly || cached.blocked)) return cached;
+    let raw;
+    try {
+      raw = localStorage.getItem(key);
+    } catch {
+      const fallback = cached || { value: createEmptyStore(kind), raw: null };
+      fallback.memoryOnly = true;
+      memoryStores.set(key, fallback);
+      return fallback;
+    }
+    if (cached && cached.raw === raw) return cached;
+    let value = createEmptyStore(kind);
+    let blocked = false;
+    if (raw !== null) {
+      try {
+        value = JSON.parse(raw);
+        if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Invalid diary");
+        if (kind === "sessions") {
+          if (!Array.isArray(value.sessions)) throw new Error("Invalid sessions");
+          for (const session of value.sessions) {
+            if (!session || typeof session.id !== "string" || !Number.isFinite(session.startedAt) ||
+                typeof session.date !== "string" || !Array.isArray(session.seats) || !Array.isArray(session.tools)) {
+              throw new Error("Invalid session");
+            }
+          }
+        } else if (!value.weeks || typeof value.weeks !== "object" || Array.isArray(value.weeks)) {
+          throw new Error("Invalid postcards");
+        }
+      } catch {
+        value = createEmptyStore(kind);
+        blocked = true;
+      }
+    }
+    const store = { value, raw, blocked, memoryOnly: false };
+    memoryStores.set(key, store);
+    return store;
+  }
+
+  /** Create an empty storage value for the requested kind. */
+  function createEmptyStore(kind) {
+    return kind === "sessions" ? { activeId: null, sessions: [] } : { weeks: {} };
+  }
+
+  /** Persist a storage value and retain it in memory if browser storage fails. */
+  function saveStore(kind, store = loadStore(kind), storageOwner = owner) {
+    if (store.blocked) return false;
+    const key = buildStorageKey(kind, storageOwner);
+    try {
+      const raw = JSON.stringify(store.value);
+      localStorage.setItem(key, raw);
+      store.raw = raw;
+      store.memoryOnly = false;
+      return true;
+    } catch {
+      store.memoryOnly = true;
+      memoryStores.set(key, store);
+      return false;
+    }
+  }
+
+  /** Check whether a diary entry still represents an unfinished round. */
+  function isActive(session) {
+    return !!session && (session.status === "running" || session.status === "paused");
+  }
+
+  /** Calculate elapsed focus time from the existing timer. */
+  function measureTimer(timer, now = Date.now()) {
+    if (!timer || !timer.duration) return { elapsed: 0, done: false };
+    const remaining = timer.deadline ? Math.min(timer.remaining, Math.max(0, timer.deadline - now)) : timer.remaining;
+    return { elapsed: Math.max(0, timer.duration - remaining), done: remaining <= 0 };
+  }
+
+  /** Determine whether a diary entry corresponds to an existing timer. */
+  function matchesTimer(session, timer) {
+    if (!session || !timer || !timer.duration) return false;
+    const task = timer.task || context.getDefaultTask();
+    return session.duration === timer.duration && session.task === task && session.baseTotal === timer.total;
+  }
+
+  /** Find a session by its identifier. */
+  function findSession(diary, identifier) {
+    return identifier ? diary.sessions.find((session) => session.id === identifier) || null : null;
+  }
+
+  /** Append a value to a history list when it has not been recorded. */
+  function appendUnique(values, value) {
+    if (value !== null && value !== undefined && value !== "" && !values.includes(value)) {
+      values.push(value);
+      return true;
+    }
+    return false;
+  }
+
+  /** Finish a diary entry while preserving the time actually studied. */
+  function finishSession(session, previous, current, now) {
+    let elapsed = session.elapsed || 0;
+    let completed = false;
+    let endedAt = now;
+    if (matchesTimer(session, previous)) {
+      const timing = measureTimer(previous, now);
+      elapsed = timing.elapsed;
+      completed = timing.done;
+      if (completed && previous.deadline) endedAt = previous.deadline;
+    } else if (session.status === "running" && session.deadline && now >= session.deadline) {
+      elapsed = session.duration;
+      completed = true;
+      endedAt = session.deadline;
+    }
+    if (current && !current.duration && Number.isFinite(current.total) && Number.isFinite(session.baseTotal)) {
+      const difference = current.total - session.baseTotal;
+      if (difference >= 0 && difference <= session.duration) {
+        elapsed = difference;
+        if (difference === session.duration) completed = true;
+      }
+    }
+    session.elapsed = completed ? session.duration : elapsed;
+    session.status = completed ? "completed" : "ended";
+    session.endedAt = endedAt;
+    session.deadline = 0;
+  }
+
+  /** Remember the choices submitted for a new focus round. */
+  function prepareStart(task, tool, seat) {
+    pendingStart = { task, tool, seat };
+  }
+
+  /** Discard choices if starting a focus round failed. */
+  function cancelStart() {
+    pendingStart = null;
+  }
+
+  /** Synchronize diary entries with timer, seat, study method, and account changes. */
+  function synchronize(previous = null, forceSave = false) {
+    try {
+      const state = context.readState();
+      const now = Date.now();
+      const switched = owner !== state.owner;
+      if (switched) {
+        const hadOwner = owner !== null;
+        owner = state.owner;
+        trackedIdentifier = loadStore("sessions").value.activeId;
+        if (hadOwner) {
+          previous = null;
+          closeForAccountChange();
+        }
+      }
+      const store = loadStore("sessions");
+      const diary = store.value;
+      const timer = state.timer;
+      let session = findSession(diary, trackedIdentifier);
+      let changed = false;
+
+      if (timer && timer.duration) {
+        const timing = measureTimer(timer, now);
+        const starting = !!pendingStart;
+        const otherActive = findSession(diary, diary.activeId);
+        const replacedByAnotherTab = session && !isActive(session) && isActive(otherActive) && otherActive.id !== session.id;
+        if (starting || replacedByAnotherTab || !session || !matchesTimer(session, timer)) {
+          if (isActive(session)) {
+            finishSession(session, switched ? null : previous, null, now);
+            changed = true;
+          }
+          const storedActive = findSession(diary, diary.activeId);
+          if (!starting && isActive(storedActive) && matchesTimer(storedActive, timer)) {
+            session = storedActive;
+          } else {
+            const tool = starting ? pendingStart.tool : state.tool;
+            const seat = starting ? pendingStart.seat : state.initialSeat || state.seat || timer.seat;
+            const startedAt = Math.max(0, now - timing.elapsed);
+            session = {
+              id: createIdentifier(),
+              startedAt,
+              date: formatDate(startedAt),
+              endedAt: null,
+              seats: seat ? [seat] : [],
+              tools: [STUDY_METHODS[tool] ? tool : 0],
+              task: starting ? pendingStart.task : (timer.task || context.getDefaultTask()),
+              duration: timer.duration,
+              baseTotal: timer.total,
+              elapsed: timing.elapsed,
+              status: timer.deadline ? "running" : "paused",
+              deadline: timer.deadline || 0
+            };
+            if (isActive(storedActive) && storedActive !== session) {
+              finishSession(storedActive, null, null, now);
+            }
+            diary.sessions.push(session);
+            diary.activeId = session.id;
+            changed = true;
+          }
+          trackedIdentifier = session.id;
+          pendingStart = null;
+        }
+
+        if (isActive(session)) {
+          const seat = switched ? (state.initialSeat || state.seat || timer.seat) : (state.seat || timer.seat);
+          changed = appendUnique(session.seats, seat) || changed;
+          if (!starting) changed = appendUnique(session.tools, state.tool) || changed;
+          const status = timer.deadline ? "running" : "paused";
+          if (session.status !== status) {
+            session.status = status;
+            changed = true;
+          }
+          // Account synchronization can shift deadlines by a few milliseconds.
+          if (!!session.deadline !== !!timer.deadline || Math.abs((session.deadline || 0) - (timer.deadline || 0)) > 2000) {
+            session.deadline = timer.deadline || 0;
+            changed = true;
+          }
+          if (timing.elapsed !== session.elapsed) {
+            if (changed || forceSave || Math.abs(timing.elapsed - session.elapsed) >= 15000 || status === "paused") {
+              session.elapsed = timing.elapsed;
+              changed = true;
+            }
+          }
+        }
+      } else if (session) {
+        if (isActive(session)) {
+          finishSession(session, switched ? null : previous, timer, now);
+          if (diary.activeId === session.id) diary.activeId = null;
+          changed = true;
+        }
+        trackedIdentifier = null;
+      }
+
+      if (changed) saveStore("sessions", store);
+      if (dialog.open) renderDiary(false);
+    } catch (error) {
+      console.warn("自习日记暂时无法更新", error);
+    }
+  }
+
+  /** Clear private diary content when the current user changes. */
+  function closeForAccountChange() {
+    drawingRevision++;
+    if (dialog.open) dialog.close();
+    postcardScene = null;
+    postcardGenerated = false;
+    getElement("studyDiaryReflection").value = "";
+    getElement("studyDiaryList").replaceChildren();
+    const canvas = getElement("studyDiaryCanvas");
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    lastRenderSignature = "";
+  }
+
+  /** Return the selected week's sessions with up-to-date elapsed time. */
+  function getWeeklySessions() {
+    const state = context.readState();
+    const diary = loadStore("sessions").value;
+    return diary.sessions
+      .filter((session) => session.date >= selectedWeek && session.date <= addDays(selectedWeek, 6))
+      .map((session) => {
+        if (isActive(session) && session.id === trackedIdentifier && matchesTimer(session, state.timer)) {
+          return { ...session, elapsed: measureTimer(state.timer).elapsed };
+        }
+        return session;
+      })
+      .sort((first, second) => first.startedAt - second.startedAt);
+  }
+
+  /** Summarize a week's focus time, seats, study methods, and tasks. */
+  function summarizeSessions(sessions) {
+    const seats = new Map();
+    const methods = new Map();
+    const tasks = [];
+    const daily = Array(7).fill(0);
+    let elapsed = 0;
+    for (const session of sessions) {
+      elapsed += session.elapsed || 0;
+      for (const seat of session.seats) seats.set(seat, (seats.get(seat) || 0) + 1);
+      for (const tool of session.tools) methods.set(tool, (methods.get(tool) || 0) + 1);
+      appendUnique(tasks, session.task);
+      const day = Math.round((parseDate(session.date) - parseDate(selectedWeek)) / DAY_MILLISECONDS);
+      if (day >= 0 && day < 7) daily[day] += session.elapsed || 0;
+    }
+    /** Sort counted values by frequency while preserving insertion order for ties. */
+    const sortCounts = (counts) => [...counts.entries()].sort((first, second) => second[1] - first[1]);
+    return {
+      elapsed,
+      completed: sessions.filter((session) => session.status === "completed").length,
+      seats: sortCounts(seats),
+      methods: sortCounts(methods),
+      tasks,
+      daily
+    };
+  }
+
+  /** Create a DOM element with optional text and styling. */
+  function createElement(tag, className = "", text = "") {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  /** Render the selected week's records and summary. */
+  function renderDiary(force = false) {
+    const sessions = getWeeklySessions();
+    const currentWeek = getWeekStart(Date.now());
+    const store = loadStore("sessions");
+    const postcardStore = loadStore("postcards");
+    const signature = JSON.stringify([
+      owner, selectedWeek, currentWeek,
+      sessions.map((session) => [session.id, session.status, session.seats, session.tools, Math.floor(session.elapsed / 1000)]),
+      store.blocked, store.memoryOnly, postcardStore.blocked, postcardStore.memoryOnly
+    ]);
+    if (!force && signature === lastRenderSignature) return;
+    lastRenderSignature = signature;
+    const summary = summarizeSessions(sessions);
+    getElement("studyDiaryWeek").textContent = formatWeek(selectedWeek) + (selectedWeek === currentWeek ? "（本周）" : "");
+    getElement("studyDiaryNext").disabled = selectedWeek >= currentWeek;
+    getElement("studyDiaryCurrent").disabled = selectedWeek === currentWeek;
+
+    const statistics = getElement("studyDiaryStats");
+    statistics.replaceChildren();
+    for (const [value, label] of [
+      [formatDuration(summary.elapsed), "专注时长"],
+      [String(sessions.length), "自习轮数"],
+      [String(summary.completed), "完成轮数"]
+    ]) {
+      const item = createElement("div");
+      item.append(createElement("strong", "", value), createElement("span", "", label));
+      statistics.append(item);
+    }
+
+    const list = getElement("studyDiaryList");
+    list.replaceChildren();
+    if (!sessions.length) {
+      list.append(createElement("p", "studyDiaryEmpty", "这一周还没有自习记录。入座并开始一轮专注后，这里会记下日期、座位、学习方式和任务。"));
+    }
+    for (const session of [...sessions].reverse()) {
+      const item = createElement("li", "studyDiaryEntry");
+      const heading = createElement("div", "studyDiaryEntryHeading");
+      heading.append(createElement("strong", "", session.task), createElement("span", "studyDiaryStatus", STATUS_LABELS[session.status] || ""));
+      item.append(
+        heading,
+        createElement("div", "studyDiaryMeta", formatDateTime(session.startedAt) + " · " + formatDuration(session.elapsed)),
+        createElement("div", "studyDiaryMeta", "座位 " + (session.seats.join(" → ") || "未记录") + " · " + session.tools.map((tool) => STUDY_METHODS[tool] || "未知").join(" → "))
+      );
+      list.append(item);
+    }
+    getElement("studyDiaryGenerate").disabled = sessions.length === 0;
+    let message = owner === "guest" ? "访客日记仅保存在当前浏览器。" : "当前账号的日记单独保存在当前浏览器，不随账号跨设备同步。";
+    if (store.blocked || postcardStore.blocked) {
+      message = "浏览器中的部分日记数据无法读取，原有数据已保留。本次更改可能无法保存。";
+    } else if (store.memoryOnly || postcardStore.memoryOnly) {
+      message = "浏览器存储空间不足或存储受限，部分日记仅在本页有效。请及时下载明信片。";
+    }
+    getElement("studyDiaryStorage").textContent = message;
+  }
+
+  /** Read the saved postcard settings for the selected week. */
+  function loadPostcard() {
+    return loadStore("postcards").value.weeks[selectedWeek] || null;
+  }
+
+  /** Read the postcard options currently selected by the user. */
+  function readPostcardOptions() {
+    return {
+      reflection: getElement("studyDiaryReflection").value.trim(),
+      showNickname: getElement("studyDiaryNickname").checked,
+      showTasks: getElement("studyDiaryTasks").checked
+    };
+  }
+
+  /** Save the selected week's postcard settings and captured scene. */
+  function savePostcard(options) {
+    const store = loadStore("postcards");
+    store.value.weeks[selectedWeek] = { ...options, scene: postcardScene, generated: postcardGenerated };
+    const saved = saveStore("postcards", store);
+    if (!saved && postcardScene && !store.blocked) {
+      // Keep the text and privacy choices even if the image exceeds the storage quota.
+      store.value.weeks[selectedWeek] = { ...options, scene: null, generated: postcardGenerated };
+      const fallbackSaved = saveStore("postcards", store);
+      if (fallbackSaved) {
+        getElement("studyDiaryMessage").textContent = "明信片文字已保存，但空间不足，场景图片未能保存。请下载明信片保留完整图片。";
+      }
+    }
+    renderDiary(false);
+    return saved;
+  }
+
+  /** Capture the current three-dimensional scene as a compact image. */
+  function captureScene() {
+    try {
+      const source = context.captureScene();
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 440;
+      const drawing = canvas.getContext("2d");
+      const scale = Math.max(canvas.width / source.width, canvas.height / source.height);
+      const width = source.width * scale;
+      const height = source.height * scale;
+      drawing.drawImage(source, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+      return canvas.toDataURL("image/jpeg", 0.78);
+    } catch (error) {
+      console.warn("无法获取场景图片", error);
+      return null;
+    }
+  }
+
+  /** Wrap canvas text into lines, including long words and Chinese text. */
+  function wrapText(drawing, text, maximumWidth) {
+    const lines = [];
+    let line = "";
+    for (const character of Array.from(text)) {
+      if (character === "\n") {
+        lines.push(line);
+        line = "";
+      } else if (line && drawing.measureText(line + character).width > maximumWidth) {
+        lines.push(line);
+        line = character;
+      } else {
+        line += character;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  /** Draw wrapped text and return the vertical position after the last line. */
+  function drawWrappedText(drawing, text, horizontal, vertical, maximumWidth, lineHeight, maximumLines = Infinity) {
+    const lines = wrapText(drawing, text, maximumWidth);
+    const visible = lines.slice(0, maximumLines);
+    if (lines.length > maximumLines && visible.length) {
+      let last = visible[visible.length - 1];
+      while (last && drawing.measureText(last + "…").width > maximumWidth) {
+        last = Array.from(last).slice(0, -1).join("");
+      }
+      visible[visible.length - 1] = last + "…";
+    }
+    for (const line of visible) {
+      drawing.fillText(line, horizontal, vertical);
+      vertical += lineHeight;
+    }
+    return vertical;
+  }
+
+  let drawingRevision = 0;
+
+  /** Draw the single weekly summary postcard from the selected week's records. */
+  async function drawPostcard() {
+    const revision = ++drawingRevision;
+    const sessions = getWeeklySessions();
+    const summary = summarizeSessions(sessions);
+    const options = readPostcardOptions();
+    const week = selectedWeek;
+    const nickname = context.readState().nickname;
+    let sceneImage = null;
+    if (postcardScene) {
+      sceneImage = await new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = postcardScene;
+      });
+    }
+    if (revision !== drawingRevision || week !== selectedWeek) return false;
+
+    const canvas = getElement("studyDiaryCanvas");
+    const drawing = canvas.getContext("2d");
+    const fontFamily = '"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif';
+    /** Set the canvas font for subsequent text. */
+    const setFont = (size, weight = 400) => { drawing.font = `${weight} ${size}px ${fontFamily}`; };
+
+    canvas.width = 1080;
+    canvas.height = 1440;
+    drawing.fillStyle = "#fffaf0";
+    drawing.fillRect(0, 0, canvas.width, canvas.height);
+    drawing.textBaseline = "top";
+    drawing.textAlign = "left";
+    drawing.fillStyle = "#173e36";
+    drawing.fillRect(0, 0, 1080, 150);
+    drawing.fillStyle = "#fffaf0";
+    setFont(48, 700);
+    drawing.fillText("燕园同桌 · 每周自习明信片", 60, 30);
+    setFont(25);
+    drawing.fillStyle = "#f8e8c7";
+    drawing.fillText(formatWeek(week) + "  （北京时间）", 60, 98);
+
+    if (sceneImage) {
+      drawing.drawImage(sceneImage, 60, 180, 960, 440);
+    } else {
+      drawing.fillStyle = "#e8efe3";
+      drawing.fillRect(60, 180, 960, 440);
+      drawing.fillStyle = "#52645c";
+      setFont(32);
+      drawing.fillText("阳光大厅", 90, 370);
+    }
+
+    const statistics = [
+      [formatDuration(summary.elapsed), "本周专注"],
+      [sessions.length + " 轮", "自习记录"],
+      [summary.completed + " 轮", "完整完成"]
+    ];
+    statistics.forEach(([value, label], index) => {
+      const horizontal = 60 + index * 330;
+      drawing.fillStyle = "#173e36";
+      setFont(38, 700);
+      drawing.fillText(value, horizontal, 650, 310);
+      drawing.fillStyle = "#52645c";
+      setFont(23);
+      drawing.fillText(label, horizontal, 700);
+    });
+
+    const maximumDaily = Math.max(1, ...summary.daily);
+    summary.daily.forEach((elapsed, index) => {
+      const horizontal = 60 + index * 139;
+      const height = elapsed > 0 ? Math.max(5, 78 * elapsed / maximumDaily) : 3;
+      drawing.fillStyle = elapsed > 0 ? "#397565" : "#e4dfd1";
+      drawing.fillRect(horizontal, 830 - height, 112, height);
+      drawing.fillStyle = "#52645c";
+      setFont(21);
+      drawing.fillText("周" + WEEKDAY_LABELS[index], horizontal + 32, 840);
+    });
+
+    drawing.strokeStyle = "#ddd5c8";
+    drawing.lineWidth = 2;
+    drawing.beginPath();
+    drawing.moveTo(60, 888);
+    drawing.lineTo(1020, 888);
+    drawing.stroke();
+
+    let vertical = 910;
+    drawing.fillStyle = "#27362d";
+    setFont(26);
+    const seatText = summary.seats.map(([seat, count]) => `${seat}（${count} 轮）`).join("、") || "暂无";
+    const methodText = summary.methods.map(([tool, count]) => `${STUDY_METHODS[tool] || "未知"}（${count} 轮）`).join("、") || "暂无";
+    vertical = drawWrappedText(drawing, "常坐座位：" + seatText, 60, vertical, 960, 36, 2) + 8;
+    vertical = drawWrappedText(drawing, "学习方式：" + methodText, 60, vertical, 960, 36, 1) + 8;
+    if (options.showTasks) {
+      vertical = drawWrappedText(drawing, "本周任务：" + (summary.tasks.join("、") || "暂无"), 60, vertical, 960, 36, 3) + 8;
+    }
+
+    drawing.fillStyle = "#f4eddd";
+    drawing.fillRect(60, 1160, 960, 190);
+    drawing.fillStyle = "#52645c";
+    setFont(22);
+    drawing.fillText("本周学习心得", 86, 1178);
+    drawing.fillStyle = "#27362d";
+    setFont(32);
+    drawWrappedText(drawing, options.reflection || "把每一次专注，留在阳光大厅。", 86, 1215, 908, 42, 3);
+
+    drawing.fillStyle = "#52645c";
+    setFont(23);
+    drawing.fillText("北京大学图书馆 · 阳光大厅", 60, 1380);
+    if (options.showNickname) {
+      drawing.textAlign = "right";
+      drawing.fillText(nickname, 1020, 1380);
+      drawing.textAlign = "left";
+    }
+    canvas.hidden = false;
+    getElement("studyDiaryDownload").disabled = false;
+    return true;
+  }
+
+  /** Restore postcard options when opening the diary or changing weeks. */
+  function restorePostcard() {
+    drawingRevision++;
+    const saved = loadPostcard();
+    getElement("studyDiaryReflection").value = saved?.reflection || "";
+    getElement("studyDiaryNickname").checked = !!saved?.showNickname;
+    getElement("studyDiaryTasks").checked = !!saved?.showTasks;
+    postcardScene = saved?.scene || null;
+    postcardGenerated = !!saved?.generated;
+    getElement("studyDiaryMessage").textContent = "";
+    getElement("studyDiaryCanvas").hidden = true;
+    getElement("studyDiaryDownload").disabled = true;
+    if (postcardGenerated && getWeeklySessions().length) {
+      if (!postcardScene) postcardScene = captureScene();
+      drawPostcard();
+    }
+  }
+
+  /** Switch between the weekly record list and the postcard editor. */
+  function selectView(view) {
+    getElement("studyDiaryRecords").hidden = view !== "records";
+    getElement("studyDiaryPostcard").hidden = view !== "postcard";
+    getElement("studyDiaryRecordsTab").setAttribute("aria-pressed", String(view === "records"));
+    getElement("studyDiaryPostcardTab").setAttribute("aria-pressed", String(view === "postcard"));
+  }
+
+  /** Change the displayed week and restore its postcard. */
+  function selectWeek(week) {
+    selectedWeek = week;
+    restorePostcard();
+    renderDiary(true);
+  }
+
+  /** Open the diary for the current user. */
+  function openDiary() {
+    context.refreshTimer();
+    synchronize();
+    selectedWeek = getWeekStart(Date.now());
+    selectView("records");
+    restorePostcard();
+    renderDiary(true);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  /** Generate a postcard and save it for the selected week. */
+  async function generatePostcard(refreshScene = false) {
+    synchronize();
+    if (!getWeeklySessions().length) return;
+    if (refreshScene || !postcardScene) postcardScene = captureScene();
+    postcardGenerated = true;
+    getElement("studyDiaryMessage").textContent = "";
+    const saved = savePostcard(readPostcardOptions());
+    const drawn = await drawPostcard();
+    if (drawn && saved) getElement("studyDiaryMessage").textContent = "每周明信片已保存在当前浏览器。";
+    else if (drawn && !getElement("studyDiaryMessage").textContent) {
+      getElement("studyDiaryMessage").textContent = "明信片已生成，但未能保存到浏览器。请下载图片。";
+    }
+  }
+
+  /** Persist edits to the postcard text and privacy settings. */
+  function updatePostcardOptions() {
+    const saved = savePostcard(readPostcardOptions());
+    getElement("studyDiaryMessage").textContent = saved ? "" : (getElement("studyDiaryMessage").textContent || "更改未能保存到浏览器。");
+    if (postcardGenerated && getWeeklySessions().length) drawPostcard();
+  }
+
+  /** Download the displayed weekly postcard as a PNG image. */
+  async function downloadPostcard() {
+    const downloadButton = getElement("studyDiaryDownload");
+    downloadButton.disabled = true;
+    const downloadOwner = owner;
+    const week = selectedWeek;
+    try {
+      if (!await drawPostcard() || downloadOwner !== owner) return;
+      const canvas = getElement("studyDiaryCanvas");
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("Image export failed");
+      if (downloadOwner !== owner) return;
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "燕园同桌-每周自习-" + week + ".png";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      getElement("studyDiaryMessage").textContent = "明信片已下载。";
+    } catch {
+      getElement("studyDiaryMessage").textContent = "下载失败，请重试。";
+    } finally {
+      downloadButton.disabled = !postcardGenerated || getElement("studyDiaryCanvas").hidden;
+    }
+  }
+
+  getElement("studyDiaryButton").onclick = openDiary;
+  getElement("studyDiaryAccountButton").onclick = () => {
+    getElement("account").close();
+    openDiary();
+  };
+  getElement("studyDiaryClose").onclick = () => dialog.close();
+  getElement("studyDiaryRecordsTab").onclick = () => selectView("records");
+  getElement("studyDiaryPostcardTab").onclick = () => selectView("postcard");
+  getElement("studyDiaryPrevious").onclick = () => selectWeek(addDays(selectedWeek, -7));
+  getElement("studyDiaryNext").onclick = () => {
+    if (selectedWeek < getWeekStart(Date.now())) selectWeek(addDays(selectedWeek, 7));
+  };
+  getElement("studyDiaryCurrent").onclick = () => selectWeek(getWeekStart(Date.now()));
+  getElement("studyDiaryGenerate").onclick = () => generatePostcard(false);
+  getElement("studyDiaryRefresh").onclick = () => generatePostcard(true);
+  getElement("studyDiaryDownload").onclick = downloadPostcard;
+  getElement("studyDiaryNickname").onchange = updatePostcardOptions;
+  getElement("studyDiaryTasks").onchange = updatePostcardOptions;
+
+  // Save reflection changes immediately so closing or reloading cannot discard them.
+  getElement("studyDiaryReflection").oninput = () => {
+    const options = readPostcardOptions();
+    savePostcard(options);
+    if (postcardGenerated && getWeeklySessions().length) drawPostcard();
+  };
+
+  window.addEventListener("storage", (event) => {
+    if (event.key && event.key.startsWith("yanyuan.studyDiary.v1.") && dialog.open) {
+      renderDiary(true);
+      if (event.key === buildStorageKey("postcards")) restorePostcard();
+    }
+  });
+  window.addEventListener("pagehide", () => synchronize(null, true));
+  setInterval(() => {
+    const currentWeek = getWeekStart(Date.now());
+    if (currentWeek !== lastWeekCheck) {
+      if (dialog.open && selectedWeek === lastWeekCheck) selectWeek(currentWeek);
+      lastWeekCheck = currentWeek;
+    }
+  }, 1000);
+
+  synchronize();
+  return { synchronize, prepareStart, cancelStart };
+}
+
+</script>
 <script>/*! Three.js
 The MIT License
 
@@ -4388,5 +5238,25 @@ void main() {
     float light=1.-.21*(rim+lattice*smoothstep(1.0,3.,r));
     outgoingLight*=mix(vec3(.78,.81,.87),vec3(1.0,.989,.96),skylit)*bounce*(1.-.4*band*gallery);
     outgoingLight+=outgoingLight*vec3(.35,.27,.15)*sunDisk*light*(1.-smoothstep(3.,9.,atriumP.y));
-    #include <opaque_fragment>`)})}),{sky:c,player:l,tools:v,switchTool:P,showPeers:p,anim:E=>{a.visible?g(E):y(E),l.visible&&x(E)}}}function _m(i,e=0){let n=new Xn(192,192);n.texture.colorSpace=bn;let r=new xs(-.43,.43,.43,-.43,.02,8);r.position.set(.66,1.54,-2.85),r.lookAt(0,1.172,-.06),e&&(r.zoom=2.23,r.updateProjectionMatrix(),r.position.set(.46,.53,-2),r.lookAt(0,.118,0));let s=new bs,o=new Dr(16774106,2.08);o.position.set(-1,3,-3),s.add(new Ts(16775924,16766157,2.18),o);let a=We(s),l=i.getRenderTarget(),c=[];try{i.setRenderTarget(n);for(let u=0;u<(e?di.length:Ul.length);u++){let h=new kt,d=e?pm(h,u,e):Fh(h,u,0);d.head.rotation.x=.01,d.head.rotation.y=-.04,Ps(h,a,!1),s.background=new Ye([16771275,14807513,14478325,16113628,14872029,16244690,14872569,16375784,16771268,14934775,15462101,16638657,15392760,15266518,16769996][u]),i.render(s,r);let f=new Uint8Array(192*192*4);i.readRenderTargetPixels(n,0,0,192,192,f);let g=document.createElement("canvas");g.width=g.height=192;let y=g.getContext("2d"),m=y.createImageData(192,192);for(let p=0;p<192;p++)m.data.set(f.subarray(p*192*4,(p+1)*192*4),(191-p)*192*4);y.putImageData(m,0,0),c.push(g.toDataURL()),a.children.forEach(p=>p.dispose()),a.clear()}}finally{i.setRenderTarget(l),n.dispose(),i.shadowMap.needsUpdate=!0}return c}var A=i=>document.getElementById(i),Us=Math.PI,D1=2*Us,{sin:Uo,cos:Ds}=Math,kn=(i,e,t)=>Math.max(e,Math.min(t,i));var Mm=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#'+i+'"/></svg>',an=A("gl"),Em=an.getContext("webgl2",{alpha:!1,antialias:!0,powerPreference:"high-performance"});if(!Em)throw Error("\u8BF7\u5728\u542F\u7528\u4E86 WebGL 2 \u7684 Safari \u6216 Chrome \u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u3002");var qt=new ul({canvas:an,context:Em,antialias:!0});qt.shadowMap.enabled=!0;qt.shadowMap.type=ph;qt.shadowMap.autoUpdate=!1;qt.shadowMap.needsUpdate=!0;var Di=new bs,pn=new jt(57,1,.035,74);Di.background=new Ye(15916740);Di.fog=new hl(16113350,.014);var Xh=new Ts(15332095,16767941,1.64),Jn=new Dr(16769980,2.12),Nl=new Dr(13624575,.68);Nl.position.set(-6,9,-5);Jn.position.set(6,14,5);Jn.castShadow=!0;Jn.shadow.mapSize.set(2048,2048);Object.assign(Jn.shadow.camera,{top:11,bottom:-11,left:-11,right:11,near:1,far:35});Jn.shadow.camera.updateProjectionMatrix();Jn.shadow.bias=-21e-5;Jn.shadow.normalBias=.015;Di.add(Xh,Jn,Nl);var on=gm(Di),Jh=new wl(16762251,0,8);Jh.position.set(0,4,0);Di.add(Jh);var fn=!1;function Ww(){fn=!fn,Xh.color.set(fn?11912687:15332095),Xh.intensity=fn?1.13:1.64,Jn.position.set(...fn?[-11,9,6]:[6,14,5]),Jn.color.set(fn?16759422:16769980),Jn.intensity=fn?1.99:2.12,Nl.color.set(fn?16764592:13624575),Nl.intensity=fn?.44:.68,Jh.intensity=fn?13:0,on.sky.color.set(fn?14985947:16777215),Di.fog.color.set(fn?15246963:16113350),qt.shadowMap.needsUpdate=!0,A("light").innerHTML=Mm(fn?"moon":"sun")+"<span>"+(fn?"\u508D\u665A":"\u5348\u540E")+"</span>"}var Ns=new Ot(new Ir(.314,.019,8,40),new Ri({color:16766326,depthWrite:!1}));Ns.rotation.x=-Us/2;Ns.visible=!1;Di.add(Ns);var Ue=null,Ii="overview",Tn=!1,mn=null,Zh=null,ut={x:0,y:1.05,z:0,yaw:.75,pitch:.57,dist:14.68,fov:58},Qh=["overview","top","roof","desk","eyes"];function qw(i){let e=innerWidth/innerHeight<1.08;if(i==="overview")return{x:0,y:1.54,z:0,yaw:.782,pitch:e?.638:.508,dist:e?15.36:14.39,fov:e?75:59};if(i==="top")return{x:0,y:.35,z:0,yaw:0,pitch:1.569,dist:12.85,fov:kn(2*Math.atan(9.92/10.7/Math.min(1,pn.aspect))*180/Us,73,121)};if(i==="roof")return{x:0,y:5.12,z:0,yaw:.684,pitch:-.18,dist:10.7,fov:e?78:82};if(i==="eyes")return{x:Ue.x,y:1.348,z:Ue.z-Ue.side*.052,yaw:(Ue.side===1?0:Us)+Math.sign(Ue.x)*Ue.side*.268,pitch:.185,dist:0,fov:e?85:77};if(Ue){let t=Ue.side,n=Ue.x>0?1:-1;return{x:Ue.x-.04*n,y:1.034,z:Ue.z-t*.27,yaw:(t===1?0:Us)+1.065,pitch:.69,dist:e?1.98:1.87,fov:e?69:56}}return{x:3.27,y:1.12,z:2.45,yaw:1.87,pitch:.24,dist:2.61,fov:e?66:52}}function Nn(i,e=!1){if(i==="eyes"&&!Ue)return;Ii=i,Tn=Ii==="eyes",on.player.visible=!!Ue&&!Tn,Qh.forEach(r=>A(r).classList.toggle("active",r===i));let t=qw(i),n=t.yaw-ut.yaw;t.yaw=ut.yaw+Math.atan2(Uo(n),Ds(n)),e||window.matchMedia("(prefers-reduced-motion: reduce)").matches?(ut=t,mn=null):mn={from:{...ut},to:t,start:performance.now(),ms:Math.abs(t.dist-ut.dist)>4?900:590},Rn()}function Xw(i){if(mn){let d=kn((i-mn.start)/mn.ms,0,1),f=d*d*(3-2*d);for(let g in ut)ut[g]=Wp.lerp(mn.from[g],mn.to[g],f);d===1&&(mn=null)}let{x:e,y:t,z:n,dist:r,yaw:s,pitch:o,fov:a}=ut,l=Uo(s)*Ds(o),c=Ds(s)*Ds(o),u=Uo(o),h=r;for(let[d,f,g,y]of[[e,l,-10.55,9.04],[n,c,-9.04,9.04],[t,u,.32,11.04]])Math.abs(f)>1e-5&&(h=Math.min(h,((f>0?y:g)-d)/f));pn.position.set(e+l*h,t+u*h,n+c*h),pn.lookAt(e-l,t-u,n-c),Math.abs(pn.fov-a)>.001&&(pn.fov=a,pn.updateProjectionMatrix()),pn.updateMatrixWorld()}function Tm(){qt.setPixelRatio(Math.min(devicePixelRatio||1,1.75,Math.sqrt(34e5/(innerWidth*innerHeight)))),qt.setSize(innerWidth,innerHeight,!1),pn.aspect=innerWidth/innerHeight,pn.updateProjectionMatrix(),(Ii==="top"||Ii==="overview"||Ii==="desk"||Ii==="eyes")&&Nn(Ii,!0)}Tm();window.addEventListener("resize",Tm);var ed=[],Vh=new Sl;for(let i of sn){let e=new Ot(new $n(.59,i.busy?1.49:.93,.611));e.position.set(i.x,i.busy?.755:.492,i.z),e.updateMatrixWorld(),e.userData.seat=i,ed.push(e)}var $h;function mt(i,e=4200){clearTimeout($h),A("info").textContent=i,A("info").style.opacity=1,$h=setTimeout(()=>{A("info").style.opacity=0},e)}function Rn(){Zh=null,A("follow").hidden=!0,Ns.visible=!1,an.style.cursor="grab"}function Am(i,e){if(Tn||mn)return null;Vh.setFromCamera({x:2*i/innerWidth-1,y:1-2*e/innerHeight},pn);let t=Vh.intersectObjects(ed,!1)[0];if(!t)return null;let n=pn.position,r=Vh.ray.direction,s=t.distance,o=kn(-(n.x*r.x+n.z*r.z)/(r.x**2+r.z**2+1e-6),0,s);return Math.hypot(n.x+r.x*o,n.z+r.z*o)<.815&&n.y+r.y*o<5.28?null:t.object.userData.seat}function $w(i,e){let t=Am(i,e);if(!t||A("overlay").hidden)return Rn();Zh=t,an.style.cursor="pointer",A("follow").hidden=!1,A("follow").textContent=t.id+(t===Ue?" \xB7 \u6211\u7684\u8D44\u6599":t.busy?" \xB7 \u70B9\u51FB\u67E5\u770B\u8D44\u6599":" \xB7 \u70B9\u51FB\u5165\u5EA7"),A("follow").style.left=kn(i,75,innerWidth-75)+"px",A("follow").style.top=Math.max(e-10,52)+"px",Ns.visible=!t.busy,Ns.position.set(t.x,.515,t.z)}var li=new Map,Li=null,td=!1;function Bo(){mn&&(ut={...mn.to},mn=null),Tn||(Ii="free",Qh.forEach(i=>A(i).classList.remove("active"))),Rn()}function Yh(i,e){if(Tn)return;let t=ut.dist*.00165;ut.x=kn(ut.x+(-Ds(ut.yaw)*i-Uo(ut.yaw)*e)*t,-8.28,8.28),ut.z=kn(ut.z+(Uo(ut.yaw)*i-Ds(ut.yaw)*e)*t,-8.21,8.21)}function Os(i){Bo(),Tn?ut.fov=kn(ut.fov*i,36,102):ut.dist=kn(ut.dist*i,.57,18.6)}function nd(i){Bo(),Tn?ut.pitch=kn(ut.pitch-i*.17,-1.45,1.2):ut.y=kn(ut.y+i*.465,.48,9.3)}function Rm(i,e){Bo(),ut.yaw-=i*.0053*(Tn?-1:1),ut.pitch=kn(ut.pitch+(Tn?-1:1)*e*.0045,Tn?-1.46:-1.16,1.569)}an.oncontextmenu=i=>i.preventDefault();an.addEventListener("pointerdown",i=>{an.setPointerCapture(i.pointerId),li.set(i.pointerId,i),Li=li.size===1&&i.button===0?i:null,td=!1,Rn()});function ym(){let[i,e]=[...li.values()];return Math.max(4,Math.hypot(i.clientX-e.clientX,i.clientY-e.clientY))}an.addEventListener("pointermove",i=>{let e=li.get(i.pointerId);if(!e){i.pointerType==="mouse"&&$w(i.clientX,i.clientY);return}let t=i.clientX-e.clientX,n=i.clientY-e.clientY;if(li.size===2){let r=ym();li.set(i.pointerId,i),Os(r/ym()),Yh(t/2,n/2);return}Li&&Math.hypot(i.clientX-Li.clientX,i.clientY-Li.clientY)<5||(Li=null,td=!0,li.set(i.pointerId,i),(i.buttons&2||i.shiftKey)&&!Tn?(Bo(),Yh(t,n)):Rm(t,n),an.style.cursor="grabbing")});an.addEventListener("pointerup",i=>{if(Li&&!td&&Li.pointerId===i.pointerId&&!A("overlay").hidden){let e=Am(i.clientX,i.clientY);e&&(e.busy||e===Ue?Xm(e):cd(e))}Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointercancel",i=>{Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointerleave",Rn);an.addEventListener("wheel",i=>{i.preventDefault(),Os(Math.exp(kn(i.deltaY*(i.deltaMode?24:1)*.0014,-.37,.37)))},{passive:!1});var Cm=A("grid");Po.forEach(i=>{let e=document.createElement("div");e.className="desk",Cm.append(e),i.seats.forEach((t,n)=>{if(n===4){let s=document.createElement("i");s.textContent=i.id,e.append(s)}let r=document.createElement("button");r.textContent=String(t.num).padStart(2,"0"),r.disabled=t.busy,r.setAttribute("aria-label",t.id+(t.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7")),r.title=t.id,r.onclick=()=>{t.busy||(A("chart").close(),cd(t))},e.append(r),t.button=r})});Cm.insertAdjacentHTML("beforeend",'<svg class="towericon" viewBox="0 0 48 48" aria-hidden="true"><use href="#tower"/></svg>');var vm=sn.filter(i=>!i.busy),Pm=["pubNick","pubTask","pubTime","pubPet","pubGoal"],Im=sn.map(i=>i.busy),zl=!1,Do,No,je=null,Ui=[],On=!1,An=!1,Lm=()=>Ke?"yanyuan.sharing.v1."+ct.id:"yanyuan.sharing.v1";function id(){let i=Fo(Lm())||{},e=Array.isArray(i.share)?i.share:[];Do=e.length>=4?[!!e[0],!!e[1],!!e[2],e.length===5?!!e[3]:!0,e[4]===!0]:[!0,!1,!1,!0,!1],No=!!i.muted,A("liveDialog").open&&ld()}var rd=i=>sn.find(e=>e.id===i),Ol=()=>sn.filter(i=>!i.busy&&i!==Ue),Um=()=>Pd(ze,Wl()||null,Mn(Ie),Do),kl=()=>Ui.filter(i=>i.id!==Ue?.id&&Cd(Ue,rd(i.id)));function sd(){A("seatsLeft").textContent="\u5171 64 \u5EA7\uFF0C\u4F59 "+Ol().length+" \u4E2A\u7A7A\u4F4D\u3002\u70B9\u51FB\u6D45\u7EFF\u8272\u5EA7\u53F7\u5165\u5EA7\u3002",A("occupiedKey").textContent=je?"\u5728\u7EBF\u540C\u5B66":"\u6A21\u62DF\u540C\u5B66",A("lucky").disabled=!Ol().length;for(let i of sn)i.button.classList.toggle("mine",Ue===i),i.button.disabled=i.busy,i.button.setAttribute("aria-label",i.id+(i.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7"))}function od(){Rn(),sd(),A("chart").open||A("chart").showModal()}function ci(){let i=!!je,e=!!je?.errors;if(A("social").classList.toggle("off",e),A("liveDot").hidden=!i,A("liveText").textContent=On?"\u8FDE\u63A5\u4E2D\u2026":i?e?"\u91CD\u8FDE\u4E2D\u2026":Ui.length+" \u4EBA\u5165\u5EA7":"\u8054\u673A\u81EA\u4E60",A("liveBtn").title=i?"\u8054\u673A\u8BBE\u7F6E":"\u8054\u673A\u81EA\u4E60",A("speak").hidden=!i||!Ue||je.mine!==Ue.id,A("speak").disabled=e,A("networkStatus").textContent=i?e?"\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\uFF0C\u6B63\u5728\u91CD\u8BD5\u3002\u5355\u4EBA\u8BA1\u65F6\u4E0D\u53D7\u5F71\u54CD\u3002":"\u9633\u5149\u5927\u5385 \xB7 "+Ui.length+" \u4EBA\u5165\u5EA7"+(Ue?" \xB7 \u9644\u8FD1 "+kl().length+" \u4EBA":" \xB7 \u9009\u5EA7\u540E\u53EF\u53D1\u9644\u8FD1\u6D88\u606F"):"\u548C\u670B\u53CB\u6253\u5F00\u540C\u4E00\u4E2A\u5927\u5385\uFF0C\u9009\u4E24\u4E2A\u76F8\u90BB\u7684\u5EA7\u4F4D\u3002\u8054\u673A\u540E\u4EC5\u663E\u793A\u771F\u4EBA\u3002",A("connect").textContent=i?"\u4FDD\u5B58\u8054\u673A\u8BBE\u7F6E":"\u52A0\u5165\u5927\u5385",A("alone").hidden=!i,A("sayDialog").open){if(!i||!Ue||je.mine!==Ue.id){A("sayDialog").close();return}let t=kl().map(n=>n.id);A("listeners").textContent=t.length?"\u9644\u8FD1 "+t.length+" \u4EBA \xB7 "+t.join("\u3001"):"\u9644\u8FD1\u6682\u65F6\u6CA1\u6709\u540C\u5B66\uFF0C\u53EF\u4EE5\u5148\u8BD5\u53D1\u4E00\u6761\u3002"}}function ad(){for(let i of sn){let e=ed[i.index],t=i.busy||i===Ue;e.scale.y=(t?1.56:.93)/(Im[i.index]?1.49:.93),e.scale.x=t?1.24:1,e.position.y=t?.79:.492,e.updateMatrixWorld()}}function Oo(i){Ui=i?.people||[];let e=i?Ui.filter(t=>t.id!==i.mine):null;on.showPeers(e)&&(qt.shadowMap.needsUpdate=!0);for(let t of sn)t.busy=e?e.some(n=>n.id===t.id):Im[t.index];ad(),Hl.online(i?Ui:null,i?.mine,No),sd(),ui(!0),ci()}function Dm(i,e){if(i.code==="invalid"){mt("\u63D0\u4EA4\u7684\u8D44\u6599\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5\u540E\u91CD\u8BD5\u3002");return}if(i.code==="ok"&&!i.people){Oo({mine:null,people:Ui.filter(t=>t.id!==e)});return}Oo(i),Yl.arrival(i.mine),i.mine&&Ue?.id!==i.mine&&(Vl(rd(i.mine)),ci(),sd()),!i.mine&&Ue&&!An&&(Ie.duration&&!Ke&&Oi(Rs(Ie)),ql(),mt("\u5EA7\u4F4D\u5DF2\u91CA\u653E\uFF0C\u4E4B\u524D\u7684\u65F6\u957F\u5DF2\u4FDD\u5B58\u3002\u8BF7\u91CD\u65B0\u9009\u5EA7\u3002")),i.code==="taken"&&mt("\u8FD9\u628A\u6905\u5B50\u521A\u521A\u6709\u4EBA\u5750\u4E0B\u4E86\uFF0C\u8BF7\u6362\u4E2A\u4F4D\u7F6E\u3002")}function Ni(){je&&!On&&!An&&je.sync().catch(()=>{})}function ld(){Pm.forEach((i,e)=>A(i).checked=Do[e]),A("mute").checked=No,ci(),Rn(),A("liveDialog").open||A("liveDialog").showModal()}A("liveBtn").onclick=ld;A("connect").onclick=async()=>{if(On||An||Fn)return;if(Do=Pm.map(e=>A(e).checked),No=A("mute").checked,Fs(Lm(),{share:Do,muted:No}),je){A("liveDialog").close(),Ni(),mt("\u8054\u673A\u8BBE\u7F6E\u5DF2\u66F4\u65B0",2200);return}On=!0,A("connect").disabled=!0,A("liveBtn").disabled=!0,ci();let i=Ue;try{je=new Vs({profile:Um,change:Dm,failure:(n,r)=>{r===1&&!On&&mt("\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u6B63\u5728\u5C1D\u8BD5\u91CD\u8FDE\u2026"),ci()}}),An=!0;let t=await(i?je.sit(i.id):je.sync());if(!t||t.code==="invalid")throw Error("join");t.code==="taken"&&!t.mine&&i&&(Ke||Oi(Rs(Ie)),ql()),A("liveDialog").close(),Ue?mt("\u5DF2\u52A0\u5165\u9633\u5149\u5927\u5385 \xB7 "+Ue.id+" \u5EA7 \xB7 \u70B9\u51FB\u300C\u9644\u8FD1\u8BF4\u8BDD\u300D",3400):od()}catch{je?.stop(),je=null,A("liveDialog").open&&(A("networkStatus").textContent="\u8FDE\u63A5\u5931\u8D25\uFF0C\u4ECD\u5728\u5355\u4EBA\u6A21\u5F0F\u3002\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u7A0D\u540E\u518D\u8BD5\u3002"),mt("\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\u8054\u673A\u5927\u5385\uFF0C\u5355\u4EBA\u6A21\u5F0F\u4ECD\u53EF\u4F7F\u7528\u3002")}finally{An=!1,On=!1,A("connect").disabled=!1,A("liveBtn").disabled=!1;let e=A("networkStatus").textContent;ci(),je||(A("networkStatus").textContent=e)}};A("alone").onclick=()=>{if(On||An)return;let i=Ue;je?.stop(),je=null,A("liveDialog").close(),Oo(null),i?.busy&&Vl(Ol()[0]),mt("\u5DF2\u56DE\u5230\u5355\u4EBA\u6A21\u5F0F\uFF0C\u5176\u4ED6\u540C\u5B66\u4E3A\u6A21\u62DF\u89D2\u8272\u3002")};A("copyLink").onclick=async()=>{let i="https://yuling-wu.github.io/YanyuanFocus/?room=sun";try{await navigator.clipboard.writeText(i),A("networkStatus").textContent="\u9080\u8BF7\u94FE\u63A5\u5DF2\u590D\u5236\u3002\u670B\u53CB\u6253\u5F00\u540E\u70B9\u300C\u52A0\u5165\u5927\u5385\u300D\u5373\u53EF\u3002"}catch{window.prompt("\u590D\u5236\u8054\u673A\u9080\u8BF7\u94FE\u63A5",i)}};function cd(i){if(!i||i.busy||On||An)return;if(!je||je.mine===i.id){Vl(i);return}An=!0,je.sit(i.id).then(t=>{t?.code==="taken"&&!t.mine&&!document.querySelector("dialog[open]")&&od()}).catch(()=>mt("\u6682\u65F6\u65E0\u6CD5\u786E\u8BA4\u5EA7\u4F4D\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002")).finally(()=>{An=!1,ci()})}async function Nm(){if(!(On||An||Fn)&&!(Ke&&Ie.duration&&!await qo("finish"))&&(Ke?Fs("yanyuan.seat."+ct.id,null):Oi(Rs(Ie)),ql(),ci(),je)){let i=je;je=new Vs({profile:Um,change:Dm,failure:(t,n)=>{n===1&&mt("\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u6B63\u5728\u91CD\u8FDE\u2026"),ci()}});let e=je;Oo({mine:null,people:Ui.filter(t=>t.id!==i.mine)}),i.stop().then(()=>{je===e&&Ni()})}}A("speak").onclick=()=>{!Ue||Ue.id!==je?.mine||An||(A("sayText").value="",A("sayStatus").textContent="",A("sayDialog").showModal(),ci(),A("sayText").focus())};document.querySelectorAll(".quick button").forEach(i=>i.onclick=()=>{A("sayText").value=i.textContent,A("sayText").focus()});A("sayForm").onsubmit=async i=>{i.preventDefault();let e=A("sayText").value.trim();if(!(!e||!Ue||je?.mine!==Ue.id||A("saySubmit").disabled)){A("saySubmit").disabled=!0,A("sayStatus").textContent="\u6B63\u5728\u53D1\u9001\u2026";try{let t=await je.talk(e);t?.code==="ok"?(A("sayDialog").close(),A("sayText").value="",Ii!=="desk"&&Nn("desk"),mt(kl().length?"\u5DF2\u53D1\u9001\u7ED9\u9644\u8FD1 "+kl().length+" \u4F4D\u540C\u5B66":"\u9644\u8FD1\u6682\u65E0\u540C\u5B66\uFF0C\u8FD9\u6761\u6C14\u6CE1\u53EA\u6709\u4F60\u53EF\u89C1",2100)):A("sayStatus").textContent=t?.code==="slow"?"\u6B47\u4E00\u4E0B\uFF0C\u6BCF 6 \u79D2\u53EF\u4EE5\u53D1\u4E00\u6761\u3002":"\u8BF7\u786E\u8BA4\u5DF2\u5165\u5EA7\u540E\u518D\u8BD5\u3002"}catch{A("sayStatus").textContent="\u672A\u6536\u5230\u53D1\u9001\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u3002"}finally{A("saySubmit").disabled=!1}}};document.addEventListener("visibilitychange",()=>{document.hidden||Ni()});window.addEventListener("pagehide",i=>{je&&!i.persisted&&(je.stop(),je=null)});window.addEventListener("pageshow",i=>{i.persisted&&Ni()});new URLSearchParams(location.search).get("room")==="sun"&&setTimeout(ld,0);function Vl(i){!i||i.busy||(!Ke&&Ie.duration&&Ie.seat!==i.id&&Oi({...Ie,seat:i.id}),Ke&&Fs("yanyuan.seat."+ct.id,i.id),Ue=i,ad(),on.player.position.set(i.x,0,i.z),on.player.rotation.y=i.side===1?0:Us,on.player.visible=!0,on.tools.visible=!0,on.tools.position.copy(on.player.position),on.tools.rotation.copy(on.player.rotation),qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u6362\u5EA7",A("eyes").hidden=!1,A("clock").hidden=!1,A("seatLabel").textContent=i.id+" \u5EA7",Nn("desk"),mt("\u5DF2\u5165\u5EA7 "+i.id+"  \xB7  \u8BD5\u8BD5\u300C\u5750\u59FF\u300D\u73AF\u987E\u5927\u5385",3600))}var Hl=om(A("tags"),sn),Gl="yanyuan.profile.v1",ud="yanyuan.clock.v1",hd=["\u7528\u7535\u8111\u5B66\u4E60","\u770B\u4E66","\u5E73\u677F\u7B14\u8BB0"],ko=["nickFlag","timeFlag","taskFlag"],Hh=["auto","all","self","others"],Fl=(i,e)=>typeof i=="string"?i.trim().slice(0,e):"",Om=[...document.querySelectorAll("[data-tool]")],Yw=A("prefNote").textContent,zo=mf(navigator),ct,Ke=!1,Fn=!1,Lo=!1,Gh=!1,rr=!1,km,xm=0;try{isSecureContext&&crypto.randomUUID&&/^https?:$/.test(location.protocol)&&(ct=new pa(sessionStorage,zo))}catch{}function Fm(){zl=!0,A("prefNote").textContent="\u6D4F\u89C8\u5668\u9650\u5236\u4E86\u672C\u5730\u5B58\u50A8\uFF0C\u8BBF\u5BA2\u8BBE\u7F6E\u548C\u65F6\u957F\u53EA\u5728\u672C\u9875\u6709\u6548\u3002"}function Fo(i){try{return JSON.parse(localStorage.getItem(i))}catch{return Fm(),null}}function Fs(i,e){try{localStorage.setItem(i,JSON.stringify(e))}catch{Fm()}}function Vo(i=Fo(Gl)||{}){let e=[...Hh,"none"].includes(i.range)?i.range:"auto",t=ko.map((n,r)=>i.flags?.[r]!==!1);return{nick:Fl(i.nick,12)||"\u71D5\u56ED\u540C\u5B66",goal:Fl(i.goal,80),tool:[0,1,2].includes(i.tool)?i.tool:0,avatar:Ul[i.avatar]&&Number.isInteger(i.avatar)?i.avatar:0,pet:Rd(i.pet),flags:[...t,!1],range:t.some(Boolean)?e:"none",lastRange:Hh.includes(e)?e:Hh.includes(i.lastRange)?i.lastRange:"auto"}}function dd(){let i=im(Fo(ud),e=>!!rd(e));return i.duration&&(i.task=Fl(i.task??Fo(Gl)?.activity,24)),i}var ze=Vo(),Ie=dd(),Or=ze.tool,Dl=ze.avatar,ks=ze.pet,Wl=()=>Ie.duration?Ie.task||hd[ze.tool]:"";function Oi(i){Ie=i,Ke||Fs(ud,Ie)}var bm="",wm="",Ls=0,Bl="",Wh=new Map;function nr(i=0){return Wh.has(i)||Wh.set(i,_m(qt,i)),Wh.get(i)}function Bm(i,e,t,n,r){i.replaceChildren(),e.forEach((s,o)=>{let a=document.createElement("button");if(a.type="button",a.setAttribute("aria-pressed",String(o===n)),t[o]){let l=new Image;l.alt="",l.src=t[o],a.append(l)}else{let l=document.createElement("span");l.setAttribute("aria-hidden","true"),l.textContent="\u2205",a.append(l)}i.id==="avatars"?a.setAttribute("aria-label",s):a.append(s),a.onclick=()=>{for(let l of i.children)l.setAttribute("aria-pressed",String(l===a));r(o)},i.append(a)})}function jh(){if(!A("petBox").querySelector("details").open)return;let i=Bi(Mn(Ie).total).level,e=ks===-1?Fi[0]:ks;A("stages").replaceChildren(),zs.forEach((t,n)=>{let r=document.createElement("div"),s=new Image;r.classList.toggle("earned",n<i),s.src=nr(n+1)[e],s.alt="",r.append("Lv."+(n+1),s,t,document.createElement("br"),n<i?"\u5DF2\u89E3\u9501":Bs[n]+" \u70B9"),A("stages").append(r)})}A("petBox").querySelector("details").ontoggle=jh;function zm(i){if(A("myLevel").textContent="\u4F19\u4F34 Lv."+i.level+" \xB7 "+i.xp+" \u70B9\u7ECF\u9A8C",A("xp").textContent=i.next?i.xp+" / "+i.next+" \u70B9":"\u5DF2\u6EE1\u7EA7",A("progress").firstElementChild.style.width=i.progress*100+"%",A("nextGift").textContent=i.next?"\u518D\u4E13\u6CE8 "+(i.next-i.xp)+" \u5206\u949F\uFF0C\u89E3\u9501\u300C"+zs[i.level]+"\u300D":"\u5168\u90E8\u88C5\u626E\u5DF2\u89E3\u9501 \xB7 \u661F\u5149\u738B\u51A0",Bl!==i.level){Bl=i.level;let e=nr(i.level);Bm(A("pets"),Fi.map(t=>di[t]||"\u4E0D\u4F69\u6234"),Fi.map(t=>e[t]),Fi.indexOf(ks),t=>{ks=Fi[t],jh()}),jh()}}function Ho(){A("prefsBtn").querySelector("use").setAttribute("href","#"+["pc","near","pad"][ze.tool]);let i=ze.range!=="none",e=i?"\u9690\u85CF\u540D\u724C":"\u663E\u793A\u540D\u724C";A("toggleTags").title=e+" \xB7 N",A("toggleTags").setAttribute("aria-pressed",String(i)),A("toggleTags").setAttribute("aria-label",e),A("tagsText").textContent=e,A("toggleTags").querySelector("use").setAttribute("href",i?"#tag":"#eye"),ui(!0)}async function fd(i,e){let t=Vo(i);return Ke?qo("save",{prefs:t,rev:e}):((t.tool!==ze.tool||t.avatar!==ze.avatar||t.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),ze=t,Fs(Gl,ze),Ho(),Ni(),!0)}function pd(i){Or=i;for(let e of Om)e.setAttribute("aria-pressed",String(+e.dataset.tool===Or));A("sessionSummary").textContent="\u7559\u7A7A\u65F6\u5C06\u663E\u793A\u300C"+hd[Or]+"\u300D"}Om.forEach(i=>i.onclick=()=>pd(+i.dataset.tool));A("prefsBtn").onclick=()=>{Rn(),pd(ze.tool),km=Ke?ct.state.rev:null,A("nickname").value=ze.nick,A("goal").value=ze.goal,Dl=ze.avatar,ks=ze.pet,Bl="",Bm(A("avatars"),Ul,nr(),Dl,i=>{Dl=i}),zm(Bi(Mn(Ie).total)),A("range").value=ze.range,ko.forEach((i,e)=>A(i).checked=ze.flags[e]),A("prefError").textContent="",zl||(A("prefNote").textContent=Yw),A("prefs").showModal(),A("prefs").scrollTop=0};A("editProfile").onsubmit=async i=>{i.preventDefault();let e={...ze,nick:A("nickname").value,goal:A("goal").value,avatar:Dl,pet:ks,tool:Or,flags:ko.map(t=>A(t).checked),range:A("range").value};if(!await fd(e,km)){A("prefError").textContent=rr?"\u6682\u672A\u4FDD\u5B58\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5176\u4ED6\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u8BBE\u7F6E\u540E\u518D\u8BD5\u3002";return}A("prefs").close(),mt(!Ke&&zl?"\u8BBE\u7F6E\u5DF2\u5E94\u7528\uFF0C\u672C\u9875\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002":Ue?"\u81EA\u4E60\u8BBE\u7F6E\u5DF2\u4FDD\u5B58":"\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9009\u4E2A\u7A7A\u5EA7\u770B\u770B\u81EA\u5DF1\u5427\u3002",2500)};A("range").onchange=()=>{A("range").value!=="none"&&!ko.some(i=>A(i).checked)&&ko.forEach(i=>A(i).checked=!0)};function Vm(){if(Fn)return;let i={...ze,range:ze.range==="none"?ze.lastRange:"none"};ze.flags.slice(0,3).some(Boolean)||(i.flags=[!0,!0,!0,!1]),fd(i,ct?.state?.rev)}A("toggleTags").onclick=Vm;function ql(){Ue=null,ad(),ui(!0),on.player.visible=!1,on.tools.visible=!1,qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u9009\u5EA7\u5165\u5EA7",A("eyes").hidden=!0,A("clock").hidden=!0,Nn("overview")}function ui(i=!1){let e=Date.now(),t=Mn(Ie,e),n=t.done;n&&(Oi(Rs(Ie,e)),t=Mn(Ie,e),Ke&&setTimeout($l,0),A("confirm").open&&A("confirm").close());let r=Ie.duration?(t.running?"\u6682\u505C ":"\u7EE7\u7EED ")+Ci(t.left,!1):"\u5F00\u59CB\u4E13\u6CE8";bm!==r&&(bm=r,A("pause").innerHTML=Mm("focusIcon")+r,document.title=Ie.duration?r.slice(3)+" \xB7 \u71D5\u56ED\u540C\u684C":"\u71D5\u56ED\u540C\u684C \xB7 \u9633\u5149\u5927\u5385 3D");let s=[Math.floor(e/1e3),Math.floor(t.elapsed/1e3),Math.floor(t.total/1e3)].join("-");if(!i&&s===wm)return;wm=s;let o=Bi(t.total);o.level!==Ls||i?(on.switchTool(ze.tool,ze.avatar,ze.pet,o.level),Ls&&o.level>Ls&&ze.pet!==-1?mt((n?"\u672C\u8F6E\u5B8C\u6210 \xB7 ":"")+di[ze.pet]+"\u5347\u5230 Lv."+o.level+"\uFF0C\u89E3\u9501"+zs[o.level]+"\uFF01",5200):n&&mt("\u672C\u8F6E\u5B8C\u6210\uFF01\u5DF2\u83B7\u5F97 "+o.xp+" \u70B9\u603B\u7ECF\u9A8C\u3002",4600),Ls!==o.level&&(qt.shadowMap.needsUpdate=!0),Ls=o.level):n&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF01",4600),A("roundTime").textContent=Ci(t.elapsed),A("prefs").open&&zm(o),A("account").open&&Ke&&Gm(),Hl.update(ze,Wl(),t,!!Ie.duration&&!t.running)}A("pause").onclick=async()=>{if(!Fn){if(!Ie.duration){A("activity").value="",A("focusError").textContent="",pd(ze.tool),A("pauseHint").textContent=zo?"\u5207\u51FA\u9875\u9762\u6216\u9501\u5C4F\u4F1A\u81EA\u52A8\u6682\u505C\uFF0C\u56DE\u6765\u540E\u70B9\u300C\u7EE7\u7EED\u300D\u3002":"\u6BCF\u4E13\u6CE8\u6EE1 1 \u5206\u949F\uFF0C\u80A9\u5BA0\u5C31\u83B7\u5F97 1 \u70B9\u7ECF\u9A8C\u3002",A("focus").showModal(),A("activity").focus();return}if(Mn(Ie).done){ui(!0);return}if(Ke){await qo(Ie.deadline?"pause":"resume");return}Oi(Rl(Ie)),ui(!0),Ni()}};A("focusForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!Ue||Ie.duration)return;let e=Number(A("duration").value),t=Fl(A("activity").value,24)||hd[Or];if(Ke){if(!await qo("begin",{task:t,minutes:e,tool:Or,seat:Ue.id})){A("focusError").textContent=rr?"\u6682\u65F6\u65E0\u6CD5\u5F00\u59CB\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5DF2\u540C\u6B65\u53E6\u4E00\u53F0\u8BBE\u5907\u7684\u8FDB\u5EA6\u3002";return}}else Oi({...rm(Ie,Ue.id,e*6e4),task:t}),await fd({...ze,tool:Or});A("focus").close(),mt(!Ke&&zl?"\u8BA1\u65F6\u4E2D\uFF0C\u672C\u9875\u5173\u95ED\u540E\u8BB0\u5F55\u4F1A\u4E22\u5931\u3002":"\u4E13\u6CE8\u5F00\u59CB \xB7 "+t,2800)};A("leave").onclick=()=>{ui(!0),Ie.duration?A("confirm").showModal():Nm()};A("exitSeat").onclick=()=>{A("confirm").close(),Nm()};function Go(i){if(!gf(zo,i,Ie,Ke?ct.state:null))return;let e=Rl(Ie);Ke&&e.duration&&ct.hide(e.remaining),Oi(e),ui(!0),Ni()}function Hm(){if(document.hidden){Go(!0);return}ui(!0),$l()}document.addEventListener("visibilitychange",Hm);document.addEventListener("freeze",()=>Go(!0));window.addEventListener("pagehide",()=>Go(!0));window.addEventListener("pageshow",i=>{i.persisted&&Hm()});window.addEventListener("storage",i=>{Ke||(i.key===Gl&&(ze=Vo(),Ho(),Ni()),i.key===ud&&!je&&(Ie=dd(),Xl(),ui(!0)))});function Xl(){if(!je&&Ie.duration&&!Ue){let i=Ke?Fo("yanyuan.seat."+ct.id):null;Vl(vm.find(e=>e.id===(i||Ie.seat))||vm[0])}!Ie.duration&&A("confirm").open&&A("confirm").close(),Ie.duration&&A("focus").open&&A("focus").close()}function Gm(){let i=Mn(Ie),e=Bi(i.total);A("accountAvatar").src=nr()[ze.avatar],A("authName").textContent=ct.name,A("authTime").textContent="\u4F19\u4F34 Lv."+e.level+" \xB7 "+e.xp+" \u70B9\u7ECF\u9A8C",A("syncLabel").textContent=rr?"\u8FDE\u63A5\u5F02\u5E38\uFF0C\u6B63\u5728\u91CD\u8BD5":"\u5DF2\u540C\u6B65 \xB7 "+(Ie.duration?Ie.deadline?ct.state.mine?"\u672C\u673A\u8BA1\u65F6\u4E2D":"\u5176\u4ED6\u8BBE\u5907\u8BA1\u65F6\u4E2D":"\u5DF2\u6682\u505C":"\u6682\u65E0\u8FDB\u884C\u4E2D\u7684\u4E13\u6CE8"),A("activeSummary").textContent=Ie.duration?Wl()+" \xB7 \u5269\u4F59 "+Ci(i.left,!1):"\u5165\u5EA7\u540E\u70B9\u300C\u5F00\u59CB\u4E13\u6CE8\u300D\u586B\u5199\u672C\u8F6E\u4EFB\u52A1\u3002"}function Wo(){A("accountText").textContent=Ke?"\u6211\u7684":"\u767B\u5F55",A("accountBtn").title=Ke?"\u6211\u7684\u8D26\u53F7":"\u767B\u5F55\u6216\u6CE8\u518C",A("accountBtn").setAttribute("aria-label",Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u767B\u5F55"),A("accountBtn").classList.toggle("synced",Ke),A("accountBtn").classList.toggle("problem",rr),A("accountTitle").textContent=Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u540C\u6B65",A("accessForm").hidden=Ke,A("signedPanel").hidden=!Ke,Ke&&A("account").open&&Gm()}function ir(i){Fn=i;for(let e of["submitAccess","forceSync","signout","loginMode","registerMode","pause","begin","savePrefs","leave","exitSeat","toggleTags"])A(e).disabled=i;A("connect").disabled=i||On,A("submitAccess").disabled=i||!ct}function md(i){let e=ze,t=Ie;ze=Vo(i.prefs),Ie=_f(i),rr=!1,(e.avatar!==ze.avatar||e.tool!==ze.tool||e.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),Ie.duration&&zo&&document.hidden&&Go(!0),Xl(),Ho(),Wo(),t.duration&&!Ie.duration&&t.deadline&&Mn(t).left<2e3&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF0C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65\u3002",4e3)}function Wm(){Yl.reset(),je&&(je.stop(),je=null,ql(),Oo(null),A("liveDialog").open&&A("liveDialog").close());for(let i of["focus","prefs","confirm","card"])A(i).open&&A(i).close();Ls=0,Bl="",rr=!1,qt.shadowMap.needsUpdate=!0}async function qm(i=!1){let e=await ct.send("init",i?{prefs:ze,importMs:Ie.total}:{},!document.hidden);Ie.deadline&&Oi(Rl(Ie)),Wm(),Ke=!0,id(),Ue&&Fs("yanyuan.seat."+ct.id,Ue.id),md(e),Yl.arrival(null,!0)}async function qo(i,e={}){if(!Ke||Fn)return!1;ir(!0);try{let t=await ct.send(i,{rev:ct.state.rev,...e},!document.hidden);return md(t),Ni(),t.code!=="ok"?(mt("\u53E6\u4E00\u53F0\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u5DF2\u540C\u6B65\u6700\u65B0\u8FDB\u5EA6\u3002"),!1):!0}catch(t){return rr=!0,Wo(),mt(t.message==="expired"?"\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002":"\u672A\u6536\u5230\u540C\u6B65\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"),!1}finally{ir(!1)}}async function $l(){if(!Ke||Gh||Fn||document.hidden)return;let i=ct.serial;Gh=!0;try{let e=await ct.send("read");Ke&&ct.serial===i&&!Fn&&md(e)}catch(e){Ke&&ct.serial===i&&(rr=!0,Wo(),e.message==="expired"&&(A("accountHint").textContent="\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002"))}finally{Gh=!1}}function gd(i){Lo=i,A("loginMode").classList.toggle("selected",!i),A("registerMode").classList.toggle("selected",i),A("signupFields").hidden=!i,A("confirmPassword").required=i,A("accountPassword").autocomplete=i?"new-password":"current-password",A("accountPassword").placeholder=i?"\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u5EFA\u8BAE\u4F7F\u7528\u72EC\u7ACB\u5BC6\u7801":"\u8F93\u5165\u8D26\u53F7\u5BC6\u7801",A("submitAccess").textContent=i?"\u6CE8\u518C\u5E76\u767B\u5F55":"\u767B\u5F55\u5E76\u540C\u6B65",A("accountHint").textContent=ct?"":"\u8BF7\u4F7F\u7528 HTTPS \u7F51\u9875\u5E76\u5141\u8BB8\u6807\u7B7E\u9875\u5B58\u50A8\uFF0C\u5F53\u524D\u53EF\u7528\u8BBF\u5BA2\u6A21\u5F0F\u3002",A("submitAccess").disabled=Fn||!ct}A("loginMode").onclick=()=>gd(!1);A("registerMode").onclick=()=>gd(!0);A("accountBtn").onclick=()=>{Rn(),gd(!1),A("account").showModal(),Wo(),Ke&&$l()};A("account").onclose=()=>{A("accessForm").reset()};A("accessForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!ct||Ke||On||An)return;let e=A("accountName").value.trim().toLowerCase(),t=A("accountPassword").value,n=Lo&&A("importLocal").checked,r=A("accountHint");if(!ma(e)){r.textContent="\u8BF7\u586B\u5199\u6709\u6548\u7684\u90AE\u7BB1\u5730\u5740\u3002";return}if(Lo&&(!t.trim()||t.length<10||new TextEncoder().encode(t).length>72)){r.textContent="\u5BC6\u7801\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u6700\u591A 72 \u5B57\u8282\u3002";return}if(Lo&&t!==A("confirmPassword").value){r.textContent="\u4E24\u6B21\u5BC6\u7801\u4E0D\u4E00\u81F4\u3002";return}ir(!0),r.textContent="\u6B63\u5728\u8FDE\u63A5\u2026";try{await ct.sign(e,t,Lo),await qm(n),r.textContent="",A("accessForm").reset(),mt("\u5DF2\u767B\u5F55 \xB7 \u4E2A\u4EBA\u8BBE\u7F6E\u548C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65")}catch(s){ct.id&&!Ke&&await ct.logout().catch(()=>{});let o={login:"\u90AE\u7BB1\u6216\u5BC6\u7801\u6709\u8BEF\u3002",unavailable:"\u6B64\u90AE\u7BB1\u65E0\u6CD5\u518D\u6B21\u6CE8\u518C\uFF0C\u8BF7\u5C1D\u8BD5\u767B\u5F55\u3002",weak:"\u8BF7\u4F7F\u7528\u66F4\u5F3A\u7684\u5BC6\u7801\u3002",created:"\u6CE8\u518C\u6210\u529F\uFF0C\u8BF7\u5207\u6362\u5230\u767B\u5F55\u540E\u91CD\u8BD5\u3002",limit:"\u5C1D\u8BD5\u6B21\u6570\u8F83\u591A\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",invalid:"\u8BF7\u68C0\u67E5\u90AE\u7BB1\u548C\u5BC6\u7801\u683C\u5F0F\u3002"};r.textContent=o[s.message]||"\u6682\u65F6\u65E0\u6CD5\u540C\u6B65\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"}finally{ir(!1)}};A("forceSync").onclick=async()=>{await qo("read")&&(A("accountHint").textContent="\u5DF2\u66F4\u65B0\u81F3\u6700\u65B0\u8FDB\u5EA6\u3002")};A("signout").onclick=async()=>{if(!(!Ke||Fn||On||An)){ir(!0),zo&&Go(!0),Wm(),Ke=!1,id(),ze=Vo(),Ie=dd(),Xl(),Ho(),Wo();for(let i of["authName","authTime","syncLabel","activeSummary","cardName","cardTask","goalValue"])A(i).textContent="";for(let i of["goal","nickname","activity"])A(i).value="";A("account").close();try{await ct.logout()}catch{mt("\u672C\u673A\u5DF2\u9000\u51FA\uFF0C\u7F51\u7EDC\u5F02\u5E38\uFF0C\u8BF7\u7A0D\u540E\u68C0\u67E5\u5176\u4ED6\u8BBE\u5907\u3002")}finally{ir(!1)}}};A("myCard").onclick=()=>{A("account").close(),Xm(Ue,!0)};A("editCard").onclick=()=>{A("card").close(),A("prefsBtn").click()};async function Xm(i,e=i===Ue){let t=++xm,n=je,r=!e&&!je,s=e?ze:r?Hl.simInfo(i):Ui.find(f=>f.id===i.id);if(!s)return;let o=Bi(Mn(Ie).total),{pet:a,level:l}=e?{pet:ze.pet,level:o.level}:r?Yo(i.index):s,c=e?Mn(Ie).elapsed:s.elapsed;A("cardName").textContent=s.nick||"\u540C\u5B66",A("cardSeat").textContent=(i?i.id+" \u5EA7 \xB7 ":"")+(e?"\u6211":r?"\u6A21\u62DF\u540C\u5B66":"\u5728\u7EBF\u540C\u5B66"),A("cardPortrait").hidden=r,r||(A("cardPortrait").src=nr()[s.avatar||0]),A("cardTime").textContent=c==null||e&&!Ie.duration?"":"\u672C\u8F6E\u5DF2\u4E13\u6CE8 "+Ci(c);let u=!!di[a];A("cardPet").hidden=!u,u&&(A("cardPet").querySelector("img").src=nr(l||1)[a],A("cardPet").querySelector("span").textContent=di[a]+" \xB7 Lv."+(l||1)+" "+zs[(l||1)-1]+(e?" \xB7 "+o.xp+" \u70B9\u7ECF\u9A8C":""));let h=e?Wl():s.task;A("cardTask").textContent=h?"\u672C\u8F6E\u4EFB\u52A1\u3000"+h:"",A("editCard").hidden=!e,Yl.card(!e&&!r?s:null);let d=A("goalValue");if(d.textContent=e?ze.goal||"\u8FD8\u6CA1\u6709\u8BBE\u7F6E\u76EE\u6807":r?["\u6BCF\u5468\u8BFB\u4E00\u672C\u4E66","\u575A\u6301\u6BCF\u5929\u81EA\u4E60","\u5B8C\u6210\u8FD9\u5B66\u671F\u7684\u8BFE\u7A0B\u9879\u76EE"][i.index%3]:n?.mine?"\u6B63\u5728\u67E5\u770B\u2026":"\u5165\u5EA7\u540E\u53EF\u67E5\u770B\u5BF9\u65B9\u5206\u4EAB\u7684\u76EE\u6807",Rn(),A("card").showModal(),!e&&n?.mine){let f=await Ko(n.token,"card",i.id).catch(()=>null);t===xm&&A("card").open&&je===n&&(d.textContent=f?f.goal||"\u5BF9\u65B9\u672A\u5206\u4EAB\u76EE\u6807":"\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u76EE\u6807")}}var Yl=Ad({session:()=>Ke?{cloud:ct,guest:je?.mine?je.token:null}:null,portrait:i=>nr()[i]||nr()[0]});id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>ir(!1)));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh)}requestAnimationFrame(Kh);})();
+    #include <opaque_fragment>`)})}),{sky:c,player:l,tools:v,switchTool:P,showPeers:p,anim:E=>{a.visible?g(E):y(E),l.visible&&x(E)}}}function _m(i,e=0){let n=new Xn(192,192);n.texture.colorSpace=bn;let r=new xs(-.43,.43,.43,-.43,.02,8);r.position.set(.66,1.54,-2.85),r.lookAt(0,1.172,-.06),e&&(r.zoom=2.23,r.updateProjectionMatrix(),r.position.set(.46,.53,-2),r.lookAt(0,.118,0));let s=new bs,o=new Dr(16774106,2.08);o.position.set(-1,3,-3),s.add(new Ts(16775924,16766157,2.18),o);let a=We(s),l=i.getRenderTarget(),c=[];try{i.setRenderTarget(n);for(let u=0;u<(e?di.length:Ul.length);u++){let h=new kt,d=e?pm(h,u,e):Fh(h,u,0);d.head.rotation.x=.01,d.head.rotation.y=-.04,Ps(h,a,!1),s.background=new Ye([16771275,14807513,14478325,16113628,14872029,16244690,14872569,16375784,16771268,14934775,15462101,16638657,15392760,15266518,16769996][u]),i.render(s,r);let f=new Uint8Array(192*192*4);i.readRenderTargetPixels(n,0,0,192,192,f);let g=document.createElement("canvas");g.width=g.height=192;let y=g.getContext("2d"),m=y.createImageData(192,192);for(let p=0;p<192;p++)m.data.set(f.subarray(p*192*4,(p+1)*192*4),(191-p)*192*4);y.putImageData(m,0,0),c.push(g.toDataURL()),a.children.forEach(p=>p.dispose()),a.clear()}}finally{i.setRenderTarget(l),n.dispose(),i.shadowMap.needsUpdate=!0}return c}var A=i=>document.getElementById(i),Us=Math.PI,D1=2*Us,{sin:Uo,cos:Ds}=Math,kn=(i,e,t)=>Math.max(e,Math.min(t,i));var Mm=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#'+i+'"/></svg>',an=A("gl"),Em=an.getContext("webgl2",{alpha:!1,antialias:!0,powerPreference:"high-performance"});if(!Em)throw Error("\u8BF7\u5728\u542F\u7528\u4E86 WebGL 2 \u7684 Safari \u6216 Chrome \u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u3002");var qt=new ul({canvas:an,context:Em,antialias:!0});qt.shadowMap.enabled=!0;qt.shadowMap.type=ph;qt.shadowMap.autoUpdate=!1;qt.shadowMap.needsUpdate=!0;var Di=new bs,pn=new jt(57,1,.035,74);Di.background=new Ye(15916740);Di.fog=new hl(16113350,.014);var Xh=new Ts(15332095,16767941,1.64),Jn=new Dr(16769980,2.12),Nl=new Dr(13624575,.68);Nl.position.set(-6,9,-5);Jn.position.set(6,14,5);Jn.castShadow=!0;Jn.shadow.mapSize.set(2048,2048);Object.assign(Jn.shadow.camera,{top:11,bottom:-11,left:-11,right:11,near:1,far:35});Jn.shadow.camera.updateProjectionMatrix();Jn.shadow.bias=-21e-5;Jn.shadow.normalBias=.015;Di.add(Xh,Jn,Nl);var on=gm(Di),Jh=new wl(16762251,0,8);Jh.position.set(0,4,0);Di.add(Jh);var fn=!1;function Ww(){fn=!fn,Xh.color.set(fn?11912687:15332095),Xh.intensity=fn?1.13:1.64,Jn.position.set(...fn?[-11,9,6]:[6,14,5]),Jn.color.set(fn?16759422:16769980),Jn.intensity=fn?1.99:2.12,Nl.color.set(fn?16764592:13624575),Nl.intensity=fn?.44:.68,Jh.intensity=fn?13:0,on.sky.color.set(fn?14985947:16777215),Di.fog.color.set(fn?15246963:16113350),qt.shadowMap.needsUpdate=!0,A("light").innerHTML=Mm(fn?"moon":"sun")+"<span>"+(fn?"\u508D\u665A":"\u5348\u540E")+"</span>"}var Ns=new Ot(new Ir(.314,.019,8,40),new Ri({color:16766326,depthWrite:!1}));Ns.rotation.x=-Us/2;Ns.visible=!1;Di.add(Ns);var Ue=null,Ii="overview",Tn=!1,mn=null,Zh=null,ut={x:0,y:1.05,z:0,yaw:.75,pitch:.57,dist:14.68,fov:58},Qh=["overview","top","roof","desk","eyes"];function qw(i){let e=innerWidth/innerHeight<1.08;if(i==="overview")return{x:0,y:1.54,z:0,yaw:.782,pitch:e?.638:.508,dist:e?15.36:14.39,fov:e?75:59};if(i==="top")return{x:0,y:.35,z:0,yaw:0,pitch:1.569,dist:12.85,fov:kn(2*Math.atan(9.92/10.7/Math.min(1,pn.aspect))*180/Us,73,121)};if(i==="roof")return{x:0,y:5.12,z:0,yaw:.684,pitch:-.18,dist:10.7,fov:e?78:82};if(i==="eyes")return{x:Ue.x,y:1.348,z:Ue.z-Ue.side*.052,yaw:(Ue.side===1?0:Us)+Math.sign(Ue.x)*Ue.side*.268,pitch:.185,dist:0,fov:e?85:77};if(Ue){let t=Ue.side,n=Ue.x>0?1:-1;return{x:Ue.x-.04*n,y:1.034,z:Ue.z-t*.27,yaw:(t===1?0:Us)+1.065,pitch:.69,dist:e?1.98:1.87,fov:e?69:56}}return{x:3.27,y:1.12,z:2.45,yaw:1.87,pitch:.24,dist:2.61,fov:e?66:52}}function Nn(i,e=!1){if(i==="eyes"&&!Ue)return;Ii=i,Tn=Ii==="eyes",on.player.visible=!!Ue&&!Tn,Qh.forEach(r=>A(r).classList.toggle("active",r===i));let t=qw(i),n=t.yaw-ut.yaw;t.yaw=ut.yaw+Math.atan2(Uo(n),Ds(n)),e||window.matchMedia("(prefers-reduced-motion: reduce)").matches?(ut=t,mn=null):mn={from:{...ut},to:t,start:performance.now(),ms:Math.abs(t.dist-ut.dist)>4?900:590},Rn()}function Xw(i){if(mn){let d=kn((i-mn.start)/mn.ms,0,1),f=d*d*(3-2*d);for(let g in ut)ut[g]=Wp.lerp(mn.from[g],mn.to[g],f);d===1&&(mn=null)}let{x:e,y:t,z:n,dist:r,yaw:s,pitch:o,fov:a}=ut,l=Uo(s)*Ds(o),c=Ds(s)*Ds(o),u=Uo(o),h=r;for(let[d,f,g,y]of[[e,l,-10.55,9.04],[n,c,-9.04,9.04],[t,u,.32,11.04]])Math.abs(f)>1e-5&&(h=Math.min(h,((f>0?y:g)-d)/f));pn.position.set(e+l*h,t+u*h,n+c*h),pn.lookAt(e-l,t-u,n-c),Math.abs(pn.fov-a)>.001&&(pn.fov=a,pn.updateProjectionMatrix()),pn.updateMatrixWorld()}function Tm(){qt.setPixelRatio(Math.min(devicePixelRatio||1,1.75,Math.sqrt(34e5/(innerWidth*innerHeight)))),qt.setSize(innerWidth,innerHeight,!1),pn.aspect=innerWidth/innerHeight,pn.updateProjectionMatrix(),(Ii==="top"||Ii==="overview"||Ii==="desk"||Ii==="eyes")&&Nn(Ii,!0)}Tm();window.addEventListener("resize",Tm);var ed=[],Vh=new Sl;for(let i of sn){let e=new Ot(new $n(.59,i.busy?1.49:.93,.611));e.position.set(i.x,i.busy?.755:.492,i.z),e.updateMatrixWorld(),e.userData.seat=i,ed.push(e)}var $h;function mt(i,e=4200){clearTimeout($h),A("info").textContent=i,A("info").style.opacity=1,$h=setTimeout(()=>{A("info").style.opacity=0},e)}function Rn(){Zh=null,A("follow").hidden=!0,Ns.visible=!1,an.style.cursor="grab"}function Am(i,e){if(Tn||mn)return null;Vh.setFromCamera({x:2*i/innerWidth-1,y:1-2*e/innerHeight},pn);let t=Vh.intersectObjects(ed,!1)[0];if(!t)return null;let n=pn.position,r=Vh.ray.direction,s=t.distance,o=kn(-(n.x*r.x+n.z*r.z)/(r.x**2+r.z**2+1e-6),0,s);return Math.hypot(n.x+r.x*o,n.z+r.z*o)<.815&&n.y+r.y*o<5.28?null:t.object.userData.seat}function $w(i,e){let t=Am(i,e);if(!t||A("overlay").hidden)return Rn();Zh=t,an.style.cursor="pointer",A("follow").hidden=!1,A("follow").textContent=t.id+(t===Ue?" \xB7 \u6211\u7684\u8D44\u6599":t.busy?" \xB7 \u70B9\u51FB\u67E5\u770B\u8D44\u6599":" \xB7 \u70B9\u51FB\u5165\u5EA7"),A("follow").style.left=kn(i,75,innerWidth-75)+"px",A("follow").style.top=Math.max(e-10,52)+"px",Ns.visible=!t.busy,Ns.position.set(t.x,.515,t.z)}var li=new Map,Li=null,td=!1;function Bo(){mn&&(ut={...mn.to},mn=null),Tn||(Ii="free",Qh.forEach(i=>A(i).classList.remove("active"))),Rn()}function Yh(i,e){if(Tn)return;let t=ut.dist*.00165;ut.x=kn(ut.x+(-Ds(ut.yaw)*i-Uo(ut.yaw)*e)*t,-8.28,8.28),ut.z=kn(ut.z+(Uo(ut.yaw)*i-Ds(ut.yaw)*e)*t,-8.21,8.21)}function Os(i){Bo(),Tn?ut.fov=kn(ut.fov*i,36,102):ut.dist=kn(ut.dist*i,.57,18.6)}function nd(i){Bo(),Tn?ut.pitch=kn(ut.pitch-i*.17,-1.45,1.2):ut.y=kn(ut.y+i*.465,.48,9.3)}function Rm(i,e){Bo(),ut.yaw-=i*.0053*(Tn?-1:1),ut.pitch=kn(ut.pitch+(Tn?-1:1)*e*.0045,Tn?-1.46:-1.16,1.569)}an.oncontextmenu=i=>i.preventDefault();an.addEventListener("pointerdown",i=>{an.setPointerCapture(i.pointerId),li.set(i.pointerId,i),Li=li.size===1&&i.button===0?i:null,td=!1,Rn()});function ym(){let[i,e]=[...li.values()];return Math.max(4,Math.hypot(i.clientX-e.clientX,i.clientY-e.clientY))}an.addEventListener("pointermove",i=>{let e=li.get(i.pointerId);if(!e){i.pointerType==="mouse"&&$w(i.clientX,i.clientY);return}let t=i.clientX-e.clientX,n=i.clientY-e.clientY;if(li.size===2){let r=ym();li.set(i.pointerId,i),Os(r/ym()),Yh(t/2,n/2);return}Li&&Math.hypot(i.clientX-Li.clientX,i.clientY-Li.clientY)<5||(Li=null,td=!0,li.set(i.pointerId,i),(i.buttons&2||i.shiftKey)&&!Tn?(Bo(),Yh(t,n)):Rm(t,n),an.style.cursor="grabbing")});an.addEventListener("pointerup",i=>{if(Li&&!td&&Li.pointerId===i.pointerId&&!A("overlay").hidden){let e=Am(i.clientX,i.clientY);e&&(e.busy||e===Ue?Xm(e):cd(e))}Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointercancel",i=>{Li=null,li.delete(i.pointerId),Rn()});an.addEventListener("pointerleave",Rn);an.addEventListener("wheel",i=>{i.preventDefault(),Os(Math.exp(kn(i.deltaY*(i.deltaMode?24:1)*.0014,-.37,.37)))},{passive:!1});var Cm=A("grid");Po.forEach(i=>{let e=document.createElement("div");e.className="desk",Cm.append(e),i.seats.forEach((t,n)=>{if(n===4){let s=document.createElement("i");s.textContent=i.id,e.append(s)}let r=document.createElement("button");r.textContent=String(t.num).padStart(2,"0"),r.disabled=t.busy,r.setAttribute("aria-label",t.id+(t.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7")),r.title=t.id,r.onclick=()=>{t.busy||(A("chart").close(),cd(t))},e.append(r),t.button=r})});Cm.insertAdjacentHTML("beforeend",'<svg class="towericon" viewBox="0 0 48 48" aria-hidden="true"><use href="#tower"/></svg>');var vm=sn.filter(i=>!i.busy),Pm=["pubNick","pubTask","pubTime","pubPet","pubGoal"],Im=sn.map(i=>i.busy),zl=!1,Do,No,je=null,Ui=[],On=!1,An=!1,Lm=()=>Ke?"yanyuan.sharing.v1."+ct.id:"yanyuan.sharing.v1";function id(){let i=Fo(Lm())||{},e=Array.isArray(i.share)?i.share:[];Do=e.length>=4?[!!e[0],!!e[1],!!e[2],e.length===5?!!e[3]:!0,e[4]===!0]:[!0,!1,!1,!0,!1],No=!!i.muted,A("liveDialog").open&&ld()}var rd=i=>sn.find(e=>e.id===i),Ol=()=>sn.filter(i=>!i.busy&&i!==Ue),Um=()=>Pd(ze,Wl()||null,Mn(Ie),Do),kl=()=>Ui.filter(i=>i.id!==Ue?.id&&Cd(Ue,rd(i.id)));function sd(){A("seatsLeft").textContent="\u5171 64 \u5EA7\uFF0C\u4F59 "+Ol().length+" \u4E2A\u7A7A\u4F4D\u3002\u70B9\u51FB\u6D45\u7EFF\u8272\u5EA7\u53F7\u5165\u5EA7\u3002",A("occupiedKey").textContent=je?"\u5728\u7EBF\u540C\u5B66":"\u6A21\u62DF\u540C\u5B66",A("lucky").disabled=!Ol().length;for(let i of sn)i.button.classList.toggle("mine",Ue===i),i.button.disabled=i.busy,i.button.setAttribute("aria-label",i.id+(i.busy?" \u5DF2\u5360\u7528":" \u5165\u5EA7"))}function od(){Rn(),sd(),A("chart").open||A("chart").showModal()}function ci(){let i=!!je,e=!!je?.errors;if(A("social").classList.toggle("off",e),A("liveDot").hidden=!i,A("liveText").textContent=On?"\u8FDE\u63A5\u4E2D\u2026":i?e?"\u91CD\u8FDE\u4E2D\u2026":Ui.length+" \u4EBA\u5165\u5EA7":"\u8054\u673A\u81EA\u4E60",A("liveBtn").title=i?"\u8054\u673A\u8BBE\u7F6E":"\u8054\u673A\u81EA\u4E60",A("speak").hidden=!i||!Ue||je.mine!==Ue.id,A("speak").disabled=e,A("networkStatus").textContent=i?e?"\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\uFF0C\u6B63\u5728\u91CD\u8BD5\u3002\u5355\u4EBA\u8BA1\u65F6\u4E0D\u53D7\u5F71\u54CD\u3002":"\u9633\u5149\u5927\u5385 \xB7 "+Ui.length+" \u4EBA\u5165\u5EA7"+(Ue?" \xB7 \u9644\u8FD1 "+kl().length+" \u4EBA":" \xB7 \u9009\u5EA7\u540E\u53EF\u53D1\u9644\u8FD1\u6D88\u606F"):"\u548C\u670B\u53CB\u6253\u5F00\u540C\u4E00\u4E2A\u5927\u5385\uFF0C\u9009\u4E24\u4E2A\u76F8\u90BB\u7684\u5EA7\u4F4D\u3002\u8054\u673A\u540E\u4EC5\u663E\u793A\u771F\u4EBA\u3002",A("connect").textContent=i?"\u4FDD\u5B58\u8054\u673A\u8BBE\u7F6E":"\u52A0\u5165\u5927\u5385",A("alone").hidden=!i,A("sayDialog").open){if(!i||!Ue||je.mine!==Ue.id){A("sayDialog").close();return}let t=kl().map(n=>n.id);A("listeners").textContent=t.length?"\u9644\u8FD1 "+t.length+" \u4EBA \xB7 "+t.join("\u3001"):"\u9644\u8FD1\u6682\u65F6\u6CA1\u6709\u540C\u5B66\uFF0C\u53EF\u4EE5\u5148\u8BD5\u53D1\u4E00\u6761\u3002"}}function ad(){for(let i of sn){let e=ed[i.index],t=i.busy||i===Ue;e.scale.y=(t?1.56:.93)/(Im[i.index]?1.49:.93),e.scale.x=t?1.24:1,e.position.y=t?.79:.492,e.updateMatrixWorld()}}function Oo(i){Ui=i?.people||[];let e=i?Ui.filter(t=>t.id!==i.mine):null;on.showPeers(e)&&(qt.shadowMap.needsUpdate=!0);for(let t of sn)t.busy=e?e.some(n=>n.id===t.id):Im[t.index];ad(),Hl.online(i?Ui:null,i?.mine,No),sd(),ui(!0),ci()}function Dm(i,e){if(i.code==="invalid"){mt("\u63D0\u4EA4\u7684\u8D44\u6599\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5\u540E\u91CD\u8BD5\u3002");return}if(i.code==="ok"&&!i.people){Oo({mine:null,people:Ui.filter(t=>t.id!==e)});return}Oo(i),Yl.arrival(i.mine),i.mine&&Ue?.id!==i.mine&&(Vl(rd(i.mine)),ci(),sd()),!i.mine&&Ue&&!An&&(Ie.duration&&!Ke&&Oi(Rs(Ie)),ql(),mt("\u5EA7\u4F4D\u5DF2\u91CA\u653E\uFF0C\u4E4B\u524D\u7684\u65F6\u957F\u5DF2\u4FDD\u5B58\u3002\u8BF7\u91CD\u65B0\u9009\u5EA7\u3002")),i.code==="taken"&&mt("\u8FD9\u628A\u6905\u5B50\u521A\u521A\u6709\u4EBA\u5750\u4E0B\u4E86\uFF0C\u8BF7\u6362\u4E2A\u4F4D\u7F6E\u3002")}function Ni(){je&&!On&&!An&&je.sync().catch(()=>{})}function ld(){Pm.forEach((i,e)=>A(i).checked=Do[e]),A("mute").checked=No,ci(),Rn(),A("liveDialog").open||A("liveDialog").showModal()}A("liveBtn").onclick=ld;A("connect").onclick=async()=>{if(On||An||Fn)return;if(Do=Pm.map(e=>A(e).checked),No=A("mute").checked,Fs(Lm(),{share:Do,muted:No}),je){A("liveDialog").close(),Ni(),mt("\u8054\u673A\u8BBE\u7F6E\u5DF2\u66F4\u65B0",2200);return}On=!0,A("connect").disabled=!0,A("liveBtn").disabled=!0,ci();let i=Ue;try{je=new Vs({profile:Um,change:Dm,failure:(n,r)=>{r===1&&!On&&mt("\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u6B63\u5728\u5C1D\u8BD5\u91CD\u8FDE\u2026"),ci()}}),An=!0;let t=await(i?je.sit(i.id):je.sync());if(!t||t.code==="invalid")throw Error("join");t.code==="taken"&&!t.mine&&i&&(Ke||Oi(Rs(Ie)),ql()),A("liveDialog").close(),Ue?mt("\u5DF2\u52A0\u5165\u9633\u5149\u5927\u5385 \xB7 "+Ue.id+" \u5EA7 \xB7 \u70B9\u51FB\u300C\u9644\u8FD1\u8BF4\u8BDD\u300D",3400):od()}catch{je?.stop(),je=null,A("liveDialog").open&&(A("networkStatus").textContent="\u8FDE\u63A5\u5931\u8D25\uFF0C\u4ECD\u5728\u5355\u4EBA\u6A21\u5F0F\u3002\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u7A0D\u540E\u518D\u8BD5\u3002"),mt("\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5\u8054\u673A\u5927\u5385\uFF0C\u5355\u4EBA\u6A21\u5F0F\u4ECD\u53EF\u4F7F\u7528\u3002")}finally{An=!1,On=!1,A("connect").disabled=!1,A("liveBtn").disabled=!1;let e=A("networkStatus").textContent;ci(),je||(A("networkStatus").textContent=e)}};A("alone").onclick=()=>{if(On||An)return;let i=Ue;je?.stop(),je=null,A("liveDialog").close(),Oo(null),i?.busy&&Vl(Ol()[0]),mt("\u5DF2\u56DE\u5230\u5355\u4EBA\u6A21\u5F0F\uFF0C\u5176\u4ED6\u540C\u5B66\u4E3A\u6A21\u62DF\u89D2\u8272\u3002")};A("copyLink").onclick=async()=>{let i="https://yuling-wu.github.io/YanyuanFocus/?room=sun";try{await navigator.clipboard.writeText(i),A("networkStatus").textContent="\u9080\u8BF7\u94FE\u63A5\u5DF2\u590D\u5236\u3002\u670B\u53CB\u6253\u5F00\u540E\u70B9\u300C\u52A0\u5165\u5927\u5385\u300D\u5373\u53EF\u3002"}catch{window.prompt("\u590D\u5236\u8054\u673A\u9080\u8BF7\u94FE\u63A5",i)}};function cd(i){if(!i||i.busy||On||An)return;if(!je||je.mine===i.id){Vl(i);return}An=!0,je.sit(i.id).then(t=>{t?.code==="taken"&&!t.mine&&!document.querySelector("dialog[open]")&&od()}).catch(()=>mt("\u6682\u65F6\u65E0\u6CD5\u786E\u8BA4\u5EA7\u4F4D\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002")).finally(()=>{An=!1,ci()})}async function Nm(){if(!(On||An||Fn)&&!(Ke&&Ie.duration&&!await qo("finish"))&&(Ke?Fs("yanyuan.seat."+ct.id,null):Oi(Rs(Ie)),ql(),ci(),je)){let i=je;je=new Vs({profile:Um,change:Dm,failure:(t,n)=>{n===1&&mt("\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u6B63\u5728\u91CD\u8FDE\u2026"),ci()}});let e=je;Oo({mine:null,people:Ui.filter(t=>t.id!==i.mine)}),i.stop().then(()=>{je===e&&Ni()})}}A("speak").onclick=()=>{!Ue||Ue.id!==je?.mine||An||(A("sayText").value="",A("sayStatus").textContent="",A("sayDialog").showModal(),ci(),A("sayText").focus())};document.querySelectorAll(".quick button").forEach(i=>i.onclick=()=>{A("sayText").value=i.textContent,A("sayText").focus()});A("sayForm").onsubmit=async i=>{i.preventDefault();let e=A("sayText").value.trim();if(!(!e||!Ue||je?.mine!==Ue.id||A("saySubmit").disabled)){A("saySubmit").disabled=!0,A("sayStatus").textContent="\u6B63\u5728\u53D1\u9001\u2026";try{let t=await je.talk(e);t?.code==="ok"?(A("sayDialog").close(),A("sayText").value="",Ii!=="desk"&&Nn("desk"),mt(kl().length?"\u5DF2\u53D1\u9001\u7ED9\u9644\u8FD1 "+kl().length+" \u4F4D\u540C\u5B66":"\u9644\u8FD1\u6682\u65E0\u540C\u5B66\uFF0C\u8FD9\u6761\u6C14\u6CE1\u53EA\u6709\u4F60\u53EF\u89C1",2100)):A("sayStatus").textContent=t?.code==="slow"?"\u6B47\u4E00\u4E0B\uFF0C\u6BCF 6 \u79D2\u53EF\u4EE5\u53D1\u4E00\u6761\u3002":"\u8BF7\u786E\u8BA4\u5DF2\u5165\u5EA7\u540E\u518D\u8BD5\u3002"}catch{A("sayStatus").textContent="\u672A\u6536\u5230\u53D1\u9001\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u3002"}finally{A("saySubmit").disabled=!1}}};document.addEventListener("visibilitychange",()=>{document.hidden||Ni()});window.addEventListener("pagehide",i=>{je&&!i.persisted&&(je.stop(),je=null)});window.addEventListener("pageshow",i=>{i.persisted&&Ni()});new URLSearchParams(location.search).get("room")==="sun"&&setTimeout(ld,0);function Vl(i){!i||i.busy||(!Ke&&Ie.duration&&Ie.seat!==i.id&&Oi({...Ie,seat:i.id}),Ke&&Fs("yanyuan.seat."+ct.id,i.id),Ue=i,ad(),on.player.position.set(i.x,0,i.z),on.player.rotation.y=i.side===1?0:Us,on.player.visible=!0,on.tools.visible=!0,on.tools.position.copy(on.player.position),on.tools.rotation.copy(on.player.rotation),qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u6362\u5EA7",A("eyes").hidden=!1,A("clock").hidden=!1,A("seatLabel").textContent=i.id+" \u5EA7",studyDiary&&studyDiary.synchronize(),Nn("desk"),mt("\u5DF2\u5165\u5EA7 "+i.id+"  \xB7  \u8BD5\u8BD5\u300C\u5750\u59FF\u300D\u73AF\u987E\u5927\u5385",3600))}var Hl=om(A("tags"),sn),Gl="yanyuan.profile.v1",ud="yanyuan.clock.v1",hd=["\u7528\u7535\u8111\u5B66\u4E60","\u770B\u4E66","\u5E73\u677F\u7B14\u8BB0"],ko=["nickFlag","timeFlag","taskFlag"],Hh=["auto","all","self","others"],Fl=(i,e)=>typeof i=="string"?i.trim().slice(0,e):"",Om=[...document.querySelectorAll("[data-tool]")],Yw=A("prefNote").textContent,zo=mf(navigator),ct,Ke=!1,Fn=!1,Lo=!1,Gh=!1,rr=!1,km,xm=0;try{isSecureContext&&crypto.randomUUID&&/^https?:$/.test(location.protocol)&&(ct=new pa(sessionStorage,zo))}catch{}function Fm(){zl=!0,A("prefNote").textContent="\u6D4F\u89C8\u5668\u9650\u5236\u4E86\u672C\u5730\u5B58\u50A8\uFF0C\u8BBF\u5BA2\u8BBE\u7F6E\u548C\u65F6\u957F\u53EA\u5728\u672C\u9875\u6709\u6548\u3002"}function Fo(i){try{return JSON.parse(localStorage.getItem(i))}catch{return Fm(),null}}function Fs(i,e){try{localStorage.setItem(i,JSON.stringify(e))}catch{Fm()}}function Vo(i=Fo(Gl)||{}){let e=[...Hh,"none"].includes(i.range)?i.range:"auto",t=ko.map((n,r)=>i.flags?.[r]!==!1);return{nick:Fl(i.nick,12)||"\u71D5\u56ED\u540C\u5B66",goal:Fl(i.goal,80),tool:[0,1,2].includes(i.tool)?i.tool:0,avatar:Ul[i.avatar]&&Number.isInteger(i.avatar)?i.avatar:0,pet:Rd(i.pet),flags:[...t,!1],range:t.some(Boolean)?e:"none",lastRange:Hh.includes(e)?e:Hh.includes(i.lastRange)?i.lastRange:"auto"}}function dd(){let i=im(Fo(ud),e=>!!rd(e));return i.duration&&(i.task=Fl(i.task??Fo(Gl)?.activity,24)),i}var ze=Vo(),Ie=dd(),Or=ze.tool,Dl=ze.avatar,ks=ze.pet,Wl=()=>Ie.duration?Ie.task||hd[ze.tool]:"";var studyDiary=null;function Oi(i){let previousTimer=Ie;Ie=i,Ke||Fs(ud,Ie);studyDiary&&studyDiary.synchronize(previousTimer,true)}var bm="",wm="",Ls=0,Bl="",Wh=new Map;function nr(i=0){return Wh.has(i)||Wh.set(i,_m(qt,i)),Wh.get(i)}function Bm(i,e,t,n,r){i.replaceChildren(),e.forEach((s,o)=>{let a=document.createElement("button");if(a.type="button",a.setAttribute("aria-pressed",String(o===n)),t[o]){let l=new Image;l.alt="",l.src=t[o],a.append(l)}else{let l=document.createElement("span");l.setAttribute("aria-hidden","true"),l.textContent="\u2205",a.append(l)}i.id==="avatars"?a.setAttribute("aria-label",s):a.append(s),a.onclick=()=>{for(let l of i.children)l.setAttribute("aria-pressed",String(l===a));r(o)},i.append(a)})}function jh(){if(!A("petBox").querySelector("details").open)return;let i=Bi(Mn(Ie).total).level,e=ks===-1?Fi[0]:ks;A("stages").replaceChildren(),zs.forEach((t,n)=>{let r=document.createElement("div"),s=new Image;r.classList.toggle("earned",n<i),s.src=nr(n+1)[e],s.alt="",r.append("Lv."+(n+1),s,t,document.createElement("br"),n<i?"\u5DF2\u89E3\u9501":Bs[n]+" \u70B9"),A("stages").append(r)})}A("petBox").querySelector("details").ontoggle=jh;function zm(i){if(A("myLevel").textContent="\u4F19\u4F34 Lv."+i.level+" \xB7 "+i.xp+" \u70B9\u7ECF\u9A8C",A("xp").textContent=i.next?i.xp+" / "+i.next+" \u70B9":"\u5DF2\u6EE1\u7EA7",A("progress").firstElementChild.style.width=i.progress*100+"%",A("nextGift").textContent=i.next?"\u518D\u4E13\u6CE8 "+(i.next-i.xp)+" \u5206\u949F\uFF0C\u89E3\u9501\u300C"+zs[i.level]+"\u300D":"\u5168\u90E8\u88C5\u626E\u5DF2\u89E3\u9501 \xB7 \u661F\u5149\u738B\u51A0",Bl!==i.level){Bl=i.level;let e=nr(i.level);Bm(A("pets"),Fi.map(t=>di[t]||"\u4E0D\u4F69\u6234"),Fi.map(t=>e[t]),Fi.indexOf(ks),t=>{ks=Fi[t],jh()}),jh()}}function Ho(){A("prefsBtn").querySelector("use").setAttribute("href","#"+["pc","near","pad"][ze.tool]);let i=ze.range!=="none",e=i?"\u9690\u85CF\u540D\u724C":"\u663E\u793A\u540D\u724C";A("toggleTags").title=e+" \xB7 N",A("toggleTags").setAttribute("aria-pressed",String(i)),A("toggleTags").setAttribute("aria-label",e),A("tagsText").textContent=e,A("toggleTags").querySelector("use").setAttribute("href",i?"#tag":"#eye"),ui(!0)}async function fd(i,e){let t=Vo(i);return Ke?qo("save",{prefs:t,rev:e}):((t.tool!==ze.tool||t.avatar!==ze.avatar||t.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),ze=t,Fs(Gl,ze),Ho(),Ni(),!0)}function pd(i){Or=i;for(let e of Om)e.setAttribute("aria-pressed",String(+e.dataset.tool===Or));A("sessionSummary").textContent="\u7559\u7A7A\u65F6\u5C06\u663E\u793A\u300C"+hd[Or]+"\u300D"}Om.forEach(i=>i.onclick=()=>pd(+i.dataset.tool));A("prefsBtn").onclick=()=>{Rn(),pd(ze.tool),km=Ke?ct.state.rev:null,A("nickname").value=ze.nick,A("goal").value=ze.goal,Dl=ze.avatar,ks=ze.pet,Bl="",Bm(A("avatars"),Ul,nr(),Dl,i=>{Dl=i}),zm(Bi(Mn(Ie).total)),A("range").value=ze.range,ko.forEach((i,e)=>A(i).checked=ze.flags[e]),A("prefError").textContent="",zl||(A("prefNote").textContent=Yw),A("prefs").showModal(),A("prefs").scrollTop=0};A("editProfile").onsubmit=async i=>{i.preventDefault();let e={...ze,nick:A("nickname").value,goal:A("goal").value,avatar:Dl,pet:ks,tool:Or,flags:ko.map(t=>A(t).checked),range:A("range").value};if(!await fd(e,km)){A("prefError").textContent=rr?"\u6682\u672A\u4FDD\u5B58\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5176\u4ED6\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u8BBE\u7F6E\u540E\u518D\u8BD5\u3002";return}A("prefs").close(),mt(!Ke&&zl?"\u8BBE\u7F6E\u5DF2\u5E94\u7528\uFF0C\u672C\u9875\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002":Ue?"\u81EA\u4E60\u8BBE\u7F6E\u5DF2\u4FDD\u5B58":"\u8BBE\u7F6E\u5DF2\u4FDD\u5B58\uFF0C\u9009\u4E2A\u7A7A\u5EA7\u770B\u770B\u81EA\u5DF1\u5427\u3002",2500)};A("range").onchange=()=>{A("range").value!=="none"&&!ko.some(i=>A(i).checked)&&ko.forEach(i=>A(i).checked=!0)};function Vm(){if(Fn)return;let i={...ze,range:ze.range==="none"?ze.lastRange:"none"};ze.flags.slice(0,3).some(Boolean)||(i.flags=[!0,!0,!0,!1]),fd(i,ct?.state?.rev)}A("toggleTags").onclick=Vm;function ql(){Ue=null,ad(),ui(!0),on.player.visible=!1,on.tools.visible=!1,qt.shadowMap.needsUpdate=!0,A("choose").querySelector("span").textContent="\u9009\u5EA7\u5165\u5EA7",A("eyes").hidden=!0,A("clock").hidden=!0,Nn("overview")}function ui(i=!1){let e=Date.now(),t=Mn(Ie,e),n=t.done;n&&(Oi(Rs(Ie,e)),t=Mn(Ie,e),Ke&&setTimeout($l,0),A("confirm").open&&A("confirm").close());studyDiary&&studyDiary.synchronize();let r=Ie.duration?(t.running?"\u6682\u505C ":"\u7EE7\u7EED ")+Ci(t.left,!1):"\u5F00\u59CB\u4E13\u6CE8";bm!==r&&(bm=r,A("pause").innerHTML=Mm("focusIcon")+r,document.title=Ie.duration?r.slice(3)+" \xB7 \u71D5\u56ED\u540C\u684C":"\u71D5\u56ED\u540C\u684C \xB7 \u9633\u5149\u5927\u5385 3D");let s=[Math.floor(e/1e3),Math.floor(t.elapsed/1e3),Math.floor(t.total/1e3)].join("-");if(!i&&s===wm)return;wm=s;let o=Bi(t.total);o.level!==Ls||i?(on.switchTool(ze.tool,ze.avatar,ze.pet,o.level),Ls&&o.level>Ls&&ze.pet!==-1?mt((n?"\u672C\u8F6E\u5B8C\u6210 \xB7 ":"")+di[ze.pet]+"\u5347\u5230 Lv."+o.level+"\uFF0C\u89E3\u9501"+zs[o.level]+"\uFF01",5200):n&&mt("\u672C\u8F6E\u5B8C\u6210\uFF01\u5DF2\u83B7\u5F97 "+o.xp+" \u70B9\u603B\u7ECF\u9A8C\u3002",4600),Ls!==o.level&&(qt.shadowMap.needsUpdate=!0),Ls=o.level):n&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF01",4600),A("roundTime").textContent=Ci(t.elapsed),A("prefs").open&&zm(o),A("account").open&&Ke&&Gm(),Hl.update(ze,Wl(),t,!!Ie.duration&&!t.running)}A("pause").onclick=async()=>{if(!Fn){if(!Ie.duration){A("activity").value="",A("focusError").textContent="",pd(ze.tool),A("pauseHint").textContent=zo?"\u5207\u51FA\u9875\u9762\u6216\u9501\u5C4F\u4F1A\u81EA\u52A8\u6682\u505C\uFF0C\u56DE\u6765\u540E\u70B9\u300C\u7EE7\u7EED\u300D\u3002":"\u6BCF\u4E13\u6CE8\u6EE1 1 \u5206\u949F\uFF0C\u80A9\u5BA0\u5C31\u83B7\u5F97 1 \u70B9\u7ECF\u9A8C\u3002",A("focus").showModal(),A("activity").focus();return}if(Mn(Ie).done){ui(!0);return}if(Ke){await qo(Ie.deadline?"pause":"resume");return}Oi(Rl(Ie)),ui(!0),Ni()}};A("focusForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!Ue||Ie.duration)return;let e=Number(A("duration").value),t=Fl(A("activity").value,24)||hd[Or];if(Ke){if(!await qo("begin",{task:t,minutes:e,tool:Or,seat:Ue.id})){A("focusError").textContent=rr?"\u6682\u65F6\u65E0\u6CD5\u5F00\u59CB\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002":"\u5DF2\u540C\u6B65\u53E6\u4E00\u53F0\u8BBE\u5907\u7684\u8FDB\u5EA6\u3002";return}}else studyDiary&&studyDiary.prepareStart(t,Or,Ue.id),Oi({...rm(Ie,Ue.id,e*6e4),task:t}),await fd({...ze,tool:Or});A("focus").close(),mt(!Ke&&zl?"\u8BA1\u65F6\u4E2D\uFF0C\u672C\u9875\u5173\u95ED\u540E\u8BB0\u5F55\u4F1A\u4E22\u5931\u3002":"\u4E13\u6CE8\u5F00\u59CB \xB7 "+t,2800)};A("leave").onclick=()=>{ui(!0),Ie.duration?A("confirm").showModal():Nm()};A("exitSeat").onclick=()=>{A("confirm").close(),Nm()};function Go(i){if(!gf(zo,i,Ie,Ke?ct.state:null))return;let e=Rl(Ie);Ke&&e.duration&&ct.hide(e.remaining),Oi(e),ui(!0),Ni()}function Hm(){if(document.hidden){Go(!0);return}ui(!0),$l()}document.addEventListener("visibilitychange",Hm);document.addEventListener("freeze",()=>Go(!0));window.addEventListener("pagehide",()=>Go(!0));window.addEventListener("pageshow",i=>{i.persisted&&Hm()});window.addEventListener("storage",i=>{Ke||(i.key===Gl&&(ze=Vo(),Ho(),Ni()),i.key===ud&&!je&&(Ie=dd(),Xl(),ui(!0)))});function Xl(){if(!je&&Ie.duration&&!Ue){let i=Ke?Fo("yanyuan.seat."+ct.id):null;Vl(vm.find(e=>e.id===(i||Ie.seat))||vm[0])}!Ie.duration&&A("confirm").open&&A("confirm").close(),Ie.duration&&A("focus").open&&A("focus").close()}function Gm(){let i=Mn(Ie),e=Bi(i.total);A("accountAvatar").src=nr()[ze.avatar],A("authName").textContent=ct.name,A("authTime").textContent="\u4F19\u4F34 Lv."+e.level+" \xB7 "+e.xp+" \u70B9\u7ECF\u9A8C",A("syncLabel").textContent=rr?"\u8FDE\u63A5\u5F02\u5E38\uFF0C\u6B63\u5728\u91CD\u8BD5":"\u5DF2\u540C\u6B65 \xB7 "+(Ie.duration?Ie.deadline?ct.state.mine?"\u672C\u673A\u8BA1\u65F6\u4E2D":"\u5176\u4ED6\u8BBE\u5907\u8BA1\u65F6\u4E2D":"\u5DF2\u6682\u505C":"\u6682\u65E0\u8FDB\u884C\u4E2D\u7684\u4E13\u6CE8"),A("activeSummary").textContent=Ie.duration?Wl()+" \xB7 \u5269\u4F59 "+Ci(i.left,!1):"\u5165\u5EA7\u540E\u70B9\u300C\u5F00\u59CB\u4E13\u6CE8\u300D\u586B\u5199\u672C\u8F6E\u4EFB\u52A1\u3002"}function Wo(){A("accountText").textContent=Ke?"\u6211\u7684":"\u767B\u5F55",A("accountBtn").title=Ke?"\u6211\u7684\u8D26\u53F7":"\u767B\u5F55\u6216\u6CE8\u518C",A("accountBtn").setAttribute("aria-label",Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u767B\u5F55"),A("accountBtn").classList.toggle("synced",Ke),A("accountBtn").classList.toggle("problem",rr),A("accountTitle").textContent=Ke?"\u6211\u7684\u8D26\u53F7":"\u8D26\u53F7\u540C\u6B65",A("accessForm").hidden=Ke,A("signedPanel").hidden=!Ke,Ke&&A("account").open&&Gm()}function ir(i){Fn=i;for(let e of["submitAccess","forceSync","signout","loginMode","registerMode","pause","begin","savePrefs","leave","exitSeat","toggleTags"])A(e).disabled=i;A("connect").disabled=i||On,A("submitAccess").disabled=i||!ct}function md(i){let e=ze,t=Ie;ze=Vo(i.prefs),Ie=_f(i),rr=!1;studyDiary&&studyDiary.synchronize(t,true);(e.avatar!==ze.avatar||e.tool!==ze.tool||e.pet!==ze.pet)&&(qt.shadowMap.needsUpdate=!0),Ie.duration&&zo&&document.hidden&&Go(!0),Xl(),Ho(),Wo(),t.duration&&!Ie.duration&&t.deadline&&Mn(t).left<2e3&&mt("\u672C\u8F6E\u4E13\u6CE8\u5B8C\u6210\uFF0C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65\u3002",4e3)}function Wm(){Yl.reset(),je&&(je.stop(),je=null,ql(),Oo(null),A("liveDialog").open&&A("liveDialog").close());for(let i of["focus","prefs","confirm","card"])A(i).open&&A(i).close();Ls=0,Bl="",rr=!1,qt.shadowMap.needsUpdate=!0}async function qm(i=!1){let e=await ct.send("init",i?{prefs:ze,importMs:Ie.total}:{},!document.hidden);Ie.deadline&&Oi(Rl(Ie)),Wm(),Ke=!0,id(),Ue&&Fs("yanyuan.seat."+ct.id,Ue.id),md(e),Yl.arrival(null,!0)}async function qo(i,e={}){if(!Ke||Fn)return!1;ir(!0);try{let t=await ct.send(i,{rev:ct.state.rev,...e},!document.hidden);if(studyDiary&&i==="begin"&&t.code==="ok")studyDiary.prepareStart(e.task,e.tool,e.seat);try{md(t)}finally{studyDiary&&studyDiary.cancelStart()}return Ni(),t.code!=="ok"?(mt("\u53E6\u4E00\u53F0\u8BBE\u5907\u5DF2\u66F4\u65B0\uFF0C\u5DF2\u540C\u6B65\u6700\u65B0\u8FDB\u5EA6\u3002"),!1):!0}catch(t){return rr=!0,Wo(),mt(t.message==="expired"?"\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002":"\u672A\u6536\u5230\u540C\u6B65\u786E\u8BA4\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"),!1}finally{ir(!1)}}async function $l(){if(!Ke||Gh||Fn||document.hidden)return;let i=ct.serial;Gh=!0;try{let e=await ct.send("read");Ke&&ct.serial===i&&!Fn&&md(e)}catch(e){Ke&&ct.serial===i&&(rr=!0,Wo(),e.message==="expired"&&(A("accountHint").textContent="\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u9000\u51FA\u540E\u91CD\u65B0\u767B\u5F55\u3002"))}finally{Gh=!1}}function gd(i){Lo=i,A("loginMode").classList.toggle("selected",!i),A("registerMode").classList.toggle("selected",i),A("signupFields").hidden=!i,A("confirmPassword").required=i,A("accountPassword").autocomplete=i?"new-password":"current-password",A("accountPassword").placeholder=i?"\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u5EFA\u8BAE\u4F7F\u7528\u72EC\u7ACB\u5BC6\u7801":"\u8F93\u5165\u8D26\u53F7\u5BC6\u7801",A("submitAccess").textContent=i?"\u6CE8\u518C\u5E76\u767B\u5F55":"\u767B\u5F55\u5E76\u540C\u6B65",A("accountHint").textContent=ct?"":"\u8BF7\u4F7F\u7528 HTTPS \u7F51\u9875\u5E76\u5141\u8BB8\u6807\u7B7E\u9875\u5B58\u50A8\uFF0C\u5F53\u524D\u53EF\u7528\u8BBF\u5BA2\u6A21\u5F0F\u3002",A("submitAccess").disabled=Fn||!ct}A("loginMode").onclick=()=>gd(!1);A("registerMode").onclick=()=>gd(!0);A("accountBtn").onclick=()=>{Rn(),gd(!1),A("account").showModal(),Wo(),Ke&&$l()};A("account").onclose=()=>{A("accessForm").reset()};A("accessForm").onsubmit=async i=>{if(i.preventDefault(),Fn||!ct||Ke||On||An)return;let e=A("accountName").value.trim().toLowerCase(),t=A("accountPassword").value,n=Lo&&A("importLocal").checked,r=A("accountHint");if(!ma(e)){r.textContent="\u8BF7\u586B\u5199\u6709\u6548\u7684\u90AE\u7BB1\u5730\u5740\u3002";return}if(Lo&&(!t.trim()||t.length<10||new TextEncoder().encode(t).length>72)){r.textContent="\u5BC6\u7801\u81F3\u5C11 10 \u4E2A\u5B57\u7B26\uFF0C\u6700\u591A 72 \u5B57\u8282\u3002";return}if(Lo&&t!==A("confirmPassword").value){r.textContent="\u4E24\u6B21\u5BC6\u7801\u4E0D\u4E00\u81F4\u3002";return}ir(!0),r.textContent="\u6B63\u5728\u8FDE\u63A5\u2026";try{await ct.sign(e,t,Lo),await qm(n),r.textContent="",A("accessForm").reset(),mt("\u5DF2\u767B\u5F55 \xB7 \u4E2A\u4EBA\u8BBE\u7F6E\u548C\u5BA0\u7269\u7ECF\u9A8C\u5DF2\u540C\u6B65")}catch(s){ct.id&&!Ke&&await ct.logout().catch(()=>{});let o={login:"\u90AE\u7BB1\u6216\u5BC6\u7801\u6709\u8BEF\u3002",unavailable:"\u6B64\u90AE\u7BB1\u65E0\u6CD5\u518D\u6B21\u6CE8\u518C\uFF0C\u8BF7\u5C1D\u8BD5\u767B\u5F55\u3002",weak:"\u8BF7\u4F7F\u7528\u66F4\u5F3A\u7684\u5BC6\u7801\u3002",created:"\u6CE8\u518C\u6210\u529F\uFF0C\u8BF7\u5207\u6362\u5230\u767B\u5F55\u540E\u91CD\u8BD5\u3002",limit:"\u5C1D\u8BD5\u6B21\u6570\u8F83\u591A\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",invalid:"\u8BF7\u68C0\u67E5\u90AE\u7BB1\u548C\u5BC6\u7801\u683C\u5F0F\u3002"};r.textContent=o[s.message]||"\u6682\u65F6\u65E0\u6CD5\u540C\u6B65\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002"}finally{ir(!1)}};A("forceSync").onclick=async()=>{await qo("read")&&(A("accountHint").textContent="\u5DF2\u66F4\u65B0\u81F3\u6700\u65B0\u8FDB\u5EA6\u3002")};A("signout").onclick=async()=>{if(!(!Ke||Fn||On||An)){ir(!0),zo&&Go(!0),Wm(),Ke=!1,id(),ze=Vo(),Ie=dd(),Xl(),Ho(),Wo();for(let i of["authName","authTime","syncLabel","activeSummary","cardName","cardTask","goalValue"])A(i).textContent="";for(let i of["goal","nickname","activity"])A(i).value="";A("account").close();try{await ct.logout()}catch{mt("\u672C\u673A\u5DF2\u9000\u51FA\uFF0C\u7F51\u7EDC\u5F02\u5E38\uFF0C\u8BF7\u7A0D\u540E\u68C0\u67E5\u5176\u4ED6\u8BBE\u5907\u3002")}finally{ir(!1)}}};A("myCard").onclick=()=>{A("account").close(),Xm(Ue,!0)};A("editCard").onclick=()=>{A("card").close(),A("prefsBtn").click()};async function Xm(i,e=i===Ue){let t=++xm,n=je,r=!e&&!je,s=e?ze:r?Hl.simInfo(i):Ui.find(f=>f.id===i.id);if(!s)return;let o=Bi(Mn(Ie).total),{pet:a,level:l}=e?{pet:ze.pet,level:o.level}:r?Yo(i.index):s,c=e?Mn(Ie).elapsed:s.elapsed;A("cardName").textContent=s.nick||"\u540C\u5B66",A("cardSeat").textContent=(i?i.id+" \u5EA7 \xB7 ":"")+(e?"\u6211":r?"\u6A21\u62DF\u540C\u5B66":"\u5728\u7EBF\u540C\u5B66"),A("cardPortrait").hidden=r,r||(A("cardPortrait").src=nr()[s.avatar||0]),A("cardTime").textContent=c==null||e&&!Ie.duration?"":"\u672C\u8F6E\u5DF2\u4E13\u6CE8 "+Ci(c);let u=!!di[a];A("cardPet").hidden=!u,u&&(A("cardPet").querySelector("img").src=nr(l||1)[a],A("cardPet").querySelector("span").textContent=di[a]+" \xB7 Lv."+(l||1)+" "+zs[(l||1)-1]+(e?" \xB7 "+o.xp+" \u70B9\u7ECF\u9A8C":""));let h=e?Wl():s.task;A("cardTask").textContent=h?"\u672C\u8F6E\u4EFB\u52A1\u3000"+h:"",A("editCard").hidden=!e,Yl.card(!e&&!r?s:null);let d=A("goalValue");if(d.textContent=e?ze.goal||"\u8FD8\u6CA1\u6709\u8BBE\u7F6E\u76EE\u6807":r?["\u6BCF\u5468\u8BFB\u4E00\u672C\u4E66","\u575A\u6301\u6BCF\u5929\u81EA\u4E60","\u5B8C\u6210\u8FD9\u5B66\u671F\u7684\u8BFE\u7A0B\u9879\u76EE"][i.index%3]:n?.mine?"\u6B63\u5728\u67E5\u770B\u2026":"\u5165\u5EA7\u540E\u53EF\u67E5\u770B\u5BF9\u65B9\u5206\u4EAB\u7684\u76EE\u6807",Rn(),A("card").showModal(),!e&&n?.mine){let f=await Ko(n.token,"card",i.id).catch(()=>null);t===xm&&A("card").open&&je===n&&(d.textContent=f?f.goal||"\u5BF9\u65B9\u672A\u5206\u4EAB\u76EE\u6807":"\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u76EE\u6807")}}var Yl=Ad({session:()=>Ke?{cloud:ct,guest:je?.mine?je.token:null}:null,portrait:i=>nr()[i]||nr()[0]});studyDiary=createStudyDiary({
+ /** Read the current user's timer and study context. */
+ readState(){
+   const savedAccountSeat=Ke?Fo("yanyuan.seat."+ct.id):null;
+   return {
+     owner:Ke&&ct?.id?"account."+ct.id:"guest",
+     timer:Ie,
+     seat:Ke?(Ue?.id||savedAccountSeat||Ie.seat):(Ie.duration?Ie.seat:Ue?.id),
+     initialSeat:Ke?(savedAccountSeat||Ie.seat||Ue?.id):(Ie.seat||Ue?.id),
+     tool:ze.tool,
+     nickname:ze.nick
+   };
+ },
+ /** Return the default task label for the current study method. */
+ getDefaultTask(){return hd[ze.tool];},
+ /** Render and return the current scene without interface overlays. */
+ captureScene(){qt.render(Di,pn);return an;},
+ /** Settle the existing timer before displaying the diary. */
+ refreshTimer(){ui(true);}
+});
+id();Ho();Xl();Ie.duration&&Ue&&Nn("desk",!0);setInterval(()=>ui(),300);setInterval($l,8e3);ct&&(ir(!0),ct.restore().then(async i=>{i&&await qm()}).catch(()=>{mt("\u8D26\u53F7\u6682\u672A\u6062\u590D\uFF0C\u5F53\u524D\u4E3A\u8BBF\u5BA2\u6A21\u5F0F\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u767B\u5F55\u3002")}).finally(()=>ir(!1)));A("choose").onclick=od;A("lucky").onclick=()=>{let i=Ol();i.length&&(A("chart").close(),cd(i[Math.floor(Math.random()*i.length)]))};A("light").onclick=Ww;A("how").onclick=()=>A("help").showModal();A("closer").onclick=()=>Os(.81);A("further").onclick=()=>Os(1.23);A("rise").onclick=()=>nd(1);A("sink").onclick=()=>nd(-1);A("full").hidden=!document.fullscreenEnabled;A("full").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{mt("\u5F53\u524D\u6D4F\u89C8\u5668\u672A\u5F00\u542F\u5168\u5C4F\uFF0C\u8BF7\u4F7F\u7528\u7A97\u53E3\u5168\u5C4F\u3002")}};A("snap").onclick=()=>{qt.render(Di,pn),an.toBlob(i=>{if(!i)return;let e=document.createElement("a");e.href=URL.createObjectURL(i),e.download="\u71D5\u56ED\u540C\u684C-"+(Ue?.id||"\u9633\u5149\u5927\u5385")+".png",e.click(),setTimeout(()=>URL.revokeObjectURL(e.href),5e3)})};function $m(){A("overlay").hidden=!A("overlay").hidden,A("showui").hidden=!A("overlay").hidden,Rn()}A("showui").onclick=A("hideUI").onclick=$m;document.querySelectorAll(".close,.close2").forEach(i=>i.onclick=()=>i.closest("dialog").close());document.querySelectorAll("dialog").forEach(i=>i.addEventListener("click",e=>{let t=i.getBoundingClientRect();e.target===i&&(e.clientX<t.left||e.clientX>t.right||e.clientY<t.top||e.clientY>t.bottom)&&i.close()}));Qh.forEach(i=>A(i).onclick=()=>Nn(i));window.addEventListener("keydown",i=>{if(document.querySelector("dialog[open]")||i.metaKey||i.ctrlKey||i.altKey)return;let e=i.key.toLowerCase();if(e==="h"||e==="escape"&&A("overlay").hidden)$m();else if(e==="n"&&!i.repeat)Vm();else if(e===" "&&(document.activeElement===document.body||i.target===an))i.preventDefault(),Nn("overview");else if(e==="q"||e==="e")nd(e==="e"?1:-1);else if(e==="+"||e==="=")Os(.86);else if(e==="-")Os(1.16);else if(e==="1")Nn("overview");else if(e==="2")Nn("top");else if(e==="3")Nn("desk");else if(e==="4"&&Ue)Nn("eyes");else if(e==="5")Nn("roof");else if(e.startsWith("arrow")){let t=e==="arrowright"?-1:e==="arrowleft"?1:0,n=e==="arrowup"?1:e==="arrowdown"?-1:0;i.preventDefault(),Tn?Rm(t*24,-n*24):(Bo(),Yh(t*34,n*34))}});var Sm=0,qh=!0;function Kh(i){if(!qh&&!mn&&!li.size&&i-Sm<40){requestAnimationFrame(Kh);return}Sm=i,Xw(i),Hl.layout(pn,Ue,Tn,Zh,!!mn),on.anim(i/1e3),qt.render(Di,pn),qh&&(qh=!1,A("boot").hidden=!0,!Ie.duration&&!$h&&mt("\u62D6\u52A8\u65CB\u8F6C  \xB7  \u70B9\u51FB\u7A7A\u6905\u5B50\u5165\u5EA7  \xB7  N \u5207\u6362\u540D\u724C",5700)),requestAnimationFrame(Kh)}requestAnimationFrame(Kh);})();
 </script></body></html>
